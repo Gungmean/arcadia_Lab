@@ -116,7 +116,6 @@ function syncControlsFromState() {
     btn.setAttribute('aria-pressed', String(btn.dataset.scenario === sc.id));
   });
 
-  $('principle-kicker').textContent = info.badge;
   $('principle-title').textContent = sc.title;
   $('principle-caption').textContent = info.guide;
   $('main-formula').textContent = sc.formula;
@@ -140,7 +139,7 @@ function syncControlsFromState() {
 
   $('follow-check').checked = followSelected;
   $('play-btn').setAttribute('aria-pressed', String(playing));
-  $('play-btn').textContent = playing ? 'Ⅱ 일시정지' : '▶ 재생';
+  $('play-btn').textContent = playing ? '일시정지' : '재생';
 
   $('stage').dataset.dragMode = dragMode;
   $('mode-slingshot').setAttribute('aria-pressed', String(dragMode === 'slingshot'));
@@ -543,13 +542,13 @@ document.querySelectorAll('.tabs button[data-scenario]').forEach(btn => {
 $('play-btn').addEventListener('click', () => {
   playing = !playing;
   $('play-btn').setAttribute('aria-pressed', String(playing));
-  $('play-btn').textContent = playing ? 'Ⅱ 일시정지' : '▶ 재생';
+  $('play-btn').textContent = playing ? '일시정지' : '재생';
 });
 
 $('step-btn').addEventListener('click', () => {
   playing = false;
   $('play-btn').setAttribute('aria-pressed', 'false');
-  $('play-btn').textContent = '▶ 재생';
+  $('play-btn').textContent = '재생';
   stepSimulation(sim, sim.dt * 12);
   recordHistorySample(true);
   renderAll();

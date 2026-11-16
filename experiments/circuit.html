@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>전기 회로 실험실 (Circuit Lab Pro) | Arcadia Lab</title>
+<title>전기 회로 실험실 | Arcadia Lab</title>
 <link rel="stylesheet" href="../assets/arcadia.css">
 <link rel="stylesheet" href="../assets/arcadia-experiments.css">
 <script src="../assets/arcadia-experiments.js" defer></script>
@@ -249,8 +249,8 @@
         }
     }
 </style>
-</head>
-<body class="arcadia-experiment">
+<link rel="stylesheet" href="../assets/arcadia-focused-labs.css"></head>
+<body class="arcadia-experiment focused-circuit">
 
 <nav class="ar-lab-nav" aria-label="아르카디아 실험실">
     <a class="brand-lockup" href="../index.html">
@@ -258,8 +258,6 @@
         <span>ARCADIA / LAB</span>
     </a>
     <div class="nav-actions">
-        <span class="nav-badge">CIRCUIT LAB PRO</span>
-        <button class="reset-nav-btn" type="button" onclick="location.reload()">새로고침</button>
         <a class="ar-return" href="../2d.html">실험 목록</a>
     </div>
 </nav>
@@ -267,21 +265,20 @@
 <div class="workspace" id="workspace">
     <div class="interface">
         <div class="panel">
-            <div class="panel-title">소자 배치 (Components)</div>
-            <div class="toolbar">
-                <button class="tool" type="button" onclick="addComp('battery')">🔋 DC 전원</button>
-                <button class="tool" type="button" onclick="addComp('resistor')">🟦 고정 저항</button>
-                <button class="tool" type="button" onclick="addComp('rheostat')">🎛 가변 저항</button>
-                <button class="tool" type="button" onclick="addComp('bulb')">💡 필라멘트 전구</button>
-                <button class="tool" type="button" onclick="addComp('switch')">⏻ 토글 스위치</button>
-                <button class="tool" type="button" onclick="addComp('voltmeter')">📟 전압계</button>
-                <button class="tool" type="button" onclick="addComp('ammeter')">📟 전류계</button>
-                <button class="tool" type="button" onclick="loadSampleCircuit()">⚡ 예시 회로</button>
-                <button id="wireBtn" class="tool full-width" type="button" onclick="toggleWireMode()">🔌 도선 연결 모드 활성화</button>
-                <button class="tool full-width danger-tool" type="button" onclick="clearAll()">🗑 전체 초기화</button>
+            <div class="panel-title">회로 소자</div>
+            <div class="toolbar"><button class="tool sample-tool" type="button" onclick="loadSampleCircuit()">예시 회로 불러오기</button>
+                <button class="tool" type="button" onclick="addComp('battery')">DC 전원</button>
+                <button class="tool" type="button" onclick="addComp('resistor')">고정 저항</button>
+                <button class="tool" type="button" onclick="addComp('rheostat')">가변 저항</button>
+                <button class="tool" type="button" onclick="addComp('bulb')">필라멘트 전구</button>
+                <button class="tool" type="button" onclick="addComp('switch')">토글 스위치</button>
+                <button class="tool" type="button" onclick="addComp('voltmeter')">전압계</button>
+                <button class="tool" type="button" onclick="addComp('ammeter')">전류계</button>
+                <button id="wireBtn" class="tool full-width" type="button" onclick="toggleWireMode()">도선 연결</button>
+                <button class="tool full-width danger-tool" type="button" onclick="clearAll()">전체 초기화</button>
             </div>
 
-            <div class="panel-title" style="margin-top:18px;">전체 분석 계측기</div>
+            <div class="panel-title" style="margin-top:18px;">회로 측정값</div>
             <div class="stats">
                 <div class="stat-row">총 공급 전압 <span><small id="v-val">0.0</small> V</span></div>
                 <div class="stat-row">주 회로 전류 <span><small id="a-val">0.00</small> A</span></div>
@@ -295,13 +292,14 @@
         도선 연결 모드: 두 단자(원형 노드)를 차례대로 클릭해 연결
     </div>
 
+    <div class="circuit-empty" id="circuit-empty"><p>소자를 추가해 연결하거나 예시 회로로 시작하세요.</p><button type="button" onclick="loadSampleCircuit()">예시 회로 불러오기</button></div>
     <canvas id="cvs" aria-label="직류 전기 회로 시뮬레이션 캔버스"></canvas>
 </div>
 
 <div id="ctx-menu" role="menu">
-    <button type="button" onclick="ctxEditValue()">✏️ 소자 조작 / 설정</button>
-    <button type="button" onclick="ctxRotate()">🔄 90° 회전</button>
-    <button type="button" class="delete-item" onclick="ctxDelete()">🗑 회로에서 제거</button>
+    <button type="button" onclick="ctxEditValue()">소자 조작 / 설정</button>
+    <button type="button" onclick="ctxRotate()">90° 회전</button>
+    <button type="button" class="delete-item" onclick="ctxDelete()">회로에서 제거</button>
 </div>
 
 <script>
@@ -809,7 +807,7 @@ function toggleWireMode() {
     isWireMode = !isWireMode;
     const btn = document.getElementById('wireBtn');
     btn.classList.toggle('active', isWireMode);
-    btn.innerText = isWireMode ? '🔌 도선 연결 모드 해제' : '🔌 도선 연결 모드 활성화';
+    btn.innerText = isWireMode ? '도선 연결 끝내기' : '도선 연결';
     selectedNode = null;
 }
 
@@ -825,13 +823,14 @@ function loadSampleCircuit() {
     clearAll();
     const ox = cvs.width > 760 ? Math.max(360, Math.round((cvs.width + 300) / 2 - 220)) : 24;
     const oy = Math.max(52, Math.round(cvs.height / 2 - 125));
+    const spacing = cvs.width > 760 ? 170 : Math.max(120, (cvs.width - ox - 124) / 2);
 
     const bat = new Component('battery', ox, oy);
-    const sw = new Component('switch', ox + 170, oy);
-    const res = new Component('resistor', ox + 320, oy + 78);
+    const sw = new Component('switch', ox + spacing, oy);
+    const res = new Component('resistor', ox + spacing * 2, oy + 78);
     res.angle = 90;
     res.updateNodes();
-    const bulb = new Component('bulb', ox + 170, oy + 176);
+    const bulb = new Component('bulb', ox + spacing, oy + 176);
     const amp = new Component('ammeter', ox, oy + 176);
 
     components.push(bat, sw, res, bulb, amp);
@@ -917,6 +916,8 @@ function render() {
         }
     }
 
+    const emptyState = document.getElementById('circuit-empty');
+    if (emptyState.hidden !== (components.length > 0)) emptyState.hidden = components.length > 0;
     components.forEach((c) => c.draw());
 
     flowOffset += currentAmp * 3;

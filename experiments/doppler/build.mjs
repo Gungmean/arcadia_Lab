@@ -46,9 +46,9 @@ const html = `<!doctype html>
   <title>도플러 효과 · 음원·청취자 이동 &amp; 마하 콘 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
-  <style>${read('style.css')}</style>
+  <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">
 </head>
-<body class="arcadia-instrument doppler-lab" data-theme="dark">
+<body class="arcadia-instrument focused-lab doppler-lab" data-theme="dark">
   <div class="wrap">
     <nav class="instrument-nav" aria-label="아르카디아 실험실">
       <a class="brand brand-lockup" href="../../index.html">
@@ -64,9 +64,8 @@ const html = `<!doctype html>
     </nav>
 
     <header>
-      <h1>음원과 청취자가 움직일 때 소리의 높낮이는 왜 바뀔까?</h1>
-      <p class="course">물리학 II · 파동의 전파와 도플러 효과 · 음원 이동, 청취자 이동, 바람 매질 효과, 초음속 마하 콘과 실시간 소리 합성</p>
-      <p>움직이는 구급차와 달리는 청취자, 바람이 부는 공기, 음속 돌파 충격파까지 파면의 압축·팽창과 실제 도플러 사운드를 함께 체험해 보세요.</p>
+      <h1>도플러 효과</h1>
+      <p>음원과 청취자의 속도를 바꾸며 파면과 관측 진동수를 비교하세요.</p>
     </header>
 
     <main>
@@ -74,24 +73,18 @@ const html = `<!doctype html>
         ${scenarios
           .map(
             ([id, num, title], idx) =>
-              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}"><small>${num}</small>${title}</button>`
+              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${title}</button>`
           )
           .join('')}
       </div>
 
-      <section class="principle" aria-live="polite">
-        <div>
-          <span class="eyebrow" id="principle-kicker"></span>
-          <h2 id="principle-title"></h2>
-          <p id="principle-caption"></p>
-        </div>
-        <div>
+      <section class="principle">
+        <h2 id="principle-title"></h2>
+
+        <details class="concept-note"><summary>원리와 관찰 방법</summary>
           <div class="formula" id="main-formula"></div>
-          <p id="story" class="story"></p>
-        </div>
-        <div class="principle-actions">
-          <button id="sound-btn" type="button" aria-pressed="false">🔇 소리 꺼짐</button>
-        </div>
+          <p id="principle-caption"></p><p id="story" class="story"></p>
+        </details>
       </section>
 
       <div class="layout">
@@ -101,22 +94,24 @@ const html = `<!doctype html>
               <span id="stage-title-bar">음원 이동 (구급차)</span>
               <output id="clock-out">t = 0.00 s</output>
             </div>
+            <div class="stage-bar">
+              <div class="stage-bar-group">
+                <button id="play-btn" type="button" aria-pressed="true">일시정지</button>
+                <button id="step-btn" type="button">한 단계</button>
+                <button id="reset-btn" type="button">초기 위치</button>
+                <button id="sound-btn" type="button" aria-pressed="false">소리 켜기</button>
+              </div>
+
+            </div>
             <div class="stage" id="stage">
               <canvas id="doppler-canvas" width="900" height="500" aria-label="도플러 효과 파면 및 음원·청취자 이동 캔버스"></canvas>
             </div>
-            <div class="stage-bar">
-              <div class="stage-bar-group">
-                <button id="play-btn" type="button" aria-pressed="true">Ⅱ 일시정지</button>
-                <button id="step-btn" type="button">한 걸음</button>
-                <button id="reset-btn" type="button">초기 위치</button>
-              </div>
-              <span id="shift-badge" class="status-badge">기준 진동수</span>
-            </div>
-            <p class="stage-note">캔버스 위 청취자(녹색 수신기)나 음원을 직접 드래그해 거리와 수직 오프셋을 즉시 바꿀 수 있습니다.</p>
+
+            <p class="stage-note">음원과 청취자를 드래그해 위치를 바꿀 수 있습니다.</p>
           </div>
 
           <div class="metrics">
-            <div class="metric-box"><small>청취자 관측 진동수 f′</small><output id="m-fobs">440.0 Hz</output></div>
+            <div class="metric-box"><small>청취자 관측 진동수 f′</small><span id="shift-badge" class="status-badge">기준 진동수</span><output id="m-fobs">440.0 Hz</output></div>
             <div class="metric-box"><small>진동수 편이 Δf</small><output id="m-shift">+0.0 Hz</output></div>
             <div class="metric-box"><small>앞쪽 / 뒤쪽 파장 λ</small><output id="m-lambda">0.77 / 0.77 m</output></div>
             <div class="metric-box"><small>상대 마하수 M</small><output id="m-mach">M 0.28</output></div>
@@ -124,7 +119,7 @@ const html = `<!doctype html>
 
           <div class="plot-card">
             <div class="plot-head">
-              <strong>실시간 관측 진동수 f′(t) 변화 그래프</strong>
+              <strong>관측 진동수 f′(t)</strong>
               <span>점선: 음원 본래 진동수 f₀ · 실선: 청취자가 듣는 진동수 f′</span>
             </div>
             <canvas id="doppler-plot" width="840" height="170" aria-label="시간에 따른 관측 진동수 f' 그래프"></canvas>
@@ -133,7 +128,7 @@ const html = `<!doctype html>
 
         <aside class="rail" aria-label="실험 변수 제어 패널">
           <div class="controls-card">
-            <h2>실험 매개변수 조작</h2>
+            <h2>실험 조건</h2>
 
             <div class="ctrl">
               <div class="ctrl-head"><label for="ctrl-f0">음원 본래 진동수 (f₀)</label><output id="out-f0">440 Hz</output></div>
@@ -150,6 +145,7 @@ const html = `<!doctype html>
               <input id="ctrl-vo" type="range" min="-250" max="250" step="5" value="0">
             </div>
 
+            <details class="extra-settings"><summary>바람·표시·소리 설정</summary>
             <div class="ctrl">
               <div class="ctrl-head"><label for="ctrl-vw">바람(매질) 속도 (v_w)</label><output id="out-vw">0 m/s</output></div>
               <input id="ctrl-vw" type="range" min="-120" max="120" step="5" value="0">
@@ -161,7 +157,7 @@ const html = `<!doctype html>
             </div>
 
             <div class="ctrl">
-              <div class="ctrl-head"><label for="ctrl-y">도로 수직 거리 (y 오프셋)</label><output id="out-y">22 m</output></div>
+              <div class="ctrl-head"><label for="ctrl-y">이동 경로의 수직 거리 y</label><output id="out-y">22 m</output></div>
               <input id="ctrl-y" type="range" min="-60" max="60" step="2" value="22">
             </div>
 
@@ -171,9 +167,9 @@ const html = `<!doctype html>
             </div>
 
             <div class="ctrl">
-              <div class="ctrl-head"><label for="ctrl-timbre">소리 음색 (Web Audio)</label></div>
+              <div class="ctrl-head"><label for="ctrl-timbre">소리 음색</label></div>
               <select id="ctrl-timbre">
-                <option value="siren">구급차 전자 사이렌 (피치 워블)</option>
+                <option value="siren">구급차 사이렌</option>
                 <option value="sine">순수 사인파 (정밀 음높이)</option>
                 <option value="horn">저역 경적·제트 배음</option>
               </select>
@@ -187,20 +183,19 @@ const html = `<!doctype html>
             </div>
 
             <div class="ctrl">
-              <div class="ctrl-head"><label>빠른 실험 프리셋</label></div>
+              <div class="ctrl-head"><label>조건 예시</label></div>
               <div class="preset-grid" id="preset-grid"></div>
             </div>
 
-            <div class="sound-callout">
-              상단 <strong>🔇 소리 꺼짐</strong> 버튼을 누르면 실제 거리 감쇠·좌우 스테레오 패닝·소닉 붐 충격음이 실시간 합성됩니다.
-            </div>
+            </details>
+
           </div>
         </aside>
       </div>
 
       <section class="data-section" id="compare-section" aria-label="음원 이동과 청취자 이동 비교표">
         <div class="section-head">
-          <h2>음원 이동 vs 청취자 이동 정량 비교</h2>
+          <h2>음원 이동과 청취자 이동 비교</h2>
           <span>같은 상대 속력에서도 공기 중 파장 λ 변화 여부가 다릅니다</span>
         </div>
         <div class="table-wrap">
@@ -222,7 +217,7 @@ const html = `<!doctype html>
 
       <section class="notebook-section" id="notebook-section" aria-label="도플러 효과 관찰 노트">
         <div class="section-head">
-          <h2>관찰 노트 &amp; 측정 기록</h2>
+          <h2>관찰 기록</h2>
           <button id="csv-btn" type="button">CSV 내보내기</button>
         </div>
         <form class="note-form" id="note-form">
@@ -249,7 +244,7 @@ const html = `<!doctype html>
 
       <section class="quiz-section" aria-label="도플러 효과 개념 확인 퀴즈">
         <div class="section-head">
-          <h2>핵심 개념 확인 퀴즈</h2>
+          <h2>확인 문제</h2>
           <span id="quiz-progress">문제 1 / 5</span>
         </div>
         <p class="quiz-q" id="quiz-q"></p>

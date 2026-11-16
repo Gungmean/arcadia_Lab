@@ -166,18 +166,18 @@ function toggleSound() {
   state.soundEnabled = !state.soundEnabled;
   const btn = $('sound-btn');
   btn.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
-  btn.textContent = state.soundEnabled ? '🔊 도플러 소리 켜짐' : '🔇 소리 꺼짐';
+  btn.textContent = state.soundEnabled ? '소리 끄기' : '소리 켜기';
   updateUI();
 }
 
 function syncPrincipleText() {
   const info = SCENARIO_EXPLANATIONS[state.scenario];
-  $('principle-kicker').textContent = info.kicker;
+
   $('principle-title').textContent = info.title;
   $('principle-caption').textContent = info.caption;
   $('main-formula').textContent = info.formula;
   $('story').textContent = info.story;
-  $('stage-title-bar').textContent = info.kicker;
+  $('stage-title-bar').textContent = info.kicker.replace(/^\d+\s*·\s*/, '');
 }
 
 function syncControlsFromState() {
@@ -343,14 +343,14 @@ function bindEvents() {
   $('play-btn').addEventListener('click', () => {
     state.running = !state.running;
     $('play-btn').setAttribute('aria-pressed', state.running ? 'true' : 'false');
-    $('play-btn').textContent = state.running ? 'Ⅱ 일시정지' : '▶ 재생';
+    $('play-btn').textContent = state.running ? '일시정지' : '재생';
     updateUI();
   });
 
   $('step-btn').addEventListener('click', () => {
     state.running = false;
     $('play-btn').setAttribute('aria-pressed', 'false');
-    $('play-btn').textContent = '▶ 재생';
+    $('play-btn').textContent = '재생';
     stepSimulation(state, 0.04);
     updateUI();
   });

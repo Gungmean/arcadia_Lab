@@ -35,9 +35,9 @@ const html = `<!doctype html>
   <title>정상파 · 현과 기주의 공명 &amp; 2D 클라드니 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
-  <style>${read('style.css')}</style>
+  <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">
 </head>
-<body class="arcadia-instrument sw-lab" data-theme="dark">
+<body class="arcadia-instrument focused-lab sw-lab" data-theme="dark">
   <div class="wrap">
     <nav class="instrument-nav" aria-label="아르카디아 실험실">
       <a class="brand brand-lockup" href="../../index.html">
@@ -53,9 +53,8 @@ const html = `<!doctype html>
     </nav>
 
     <header>
-      <h1>정상파와 공명은 파동·소리를 어떻게 만들어 낼까?</h1>
-      <p class="course">물리학 II · 파동과 물질 · 정상파, 현의 진동, 기주의 공명, 2D 클라드니 도형, 푸리에 중첩</p>
-      <p>두 진행파의 간섭부터 줄의 장력·기주 피스톤 공명, 2차원 금속판 모래 무늬, 실제 소리 합성까지 정상파의 원리를 직접 조작해 보세요.</p>
+      <h1>정상파와 공명</h1>
+      <p>경계 조건과 진동수를 바꾸며 마디·배와 공명 조건을 비교하세요.</p>
     </header>
 
     <main>
@@ -63,24 +62,18 @@ const html = `<!doctype html>
         ${scenarios
           .map(
             ([id, num, title], idx) =>
-              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}"><small>${num}</small>${title}</button>`
+              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${title}</button>`
           )
           .join('')}
       </div>
 
-      <section class="principle" aria-live="polite">
-        <div>
-          <span class="eyebrow" id="principle-kicker"></span>
-          <h2 id="principle-title"></h2>
-          <p id="principle-caption"></p>
-        </div>
-        <div>
+      <section class="principle">
+        <h2 id="principle-title"></h2>
+
+        <details class="concept-note"><summary>원리와 관찰 방법</summary>
           <div class="formula" id="main-formula"></div>
-          <p id="story" class="story"></p>
-        </div>
-        <div class="principle-actions">
-          <button id="sound-btn" type="button" aria-pressed="false">🔇 소리 꺼짐</button>
-        </div>
+          <p id="principle-caption"></p><p id="story" class="story"></p>
+        </details>
       </section>
 
       <div class="layout">
@@ -90,20 +83,22 @@ const html = `<!doctype html>
               <span id="stage-title-bar">간섭·정상파 원리</span>
               <output id="clock-out">t = 0.00 s</output>
             </div>
+            <div class="stage-bar">
+              <div class="stage-bar-group">
+                <button id="play-btn" type="button" aria-pressed="true">일시정지</button>
+                <button id="step-btn" type="button">한 단계</button>
+                <button id="reset-btn" type="button">초기 상태</button>
+                <button id="sound-btn" type="button" aria-pressed="false">소리 켜기</button>
+              </div>
+
+            </div>
             <div class="stage" id="stage">
               <canvas id="wave-canvas" width="900" height="520" aria-label="정상파 및 공명 파동 실시간 시뮬레이션 캔버스"></canvas>
             </div>
-            <div class="stage-bar">
-              <div class="stage-bar-group">
-                <button id="play-btn" type="button" aria-pressed="true">Ⅱ 일시정지</button>
-                <button id="step-btn" type="button">한 걸음</button>
-                <button id="reset-btn" type="button">초기 상태</button>
-              </div>
-              <span class="caption" style="margin:0">배음 모드 또는 슬라이더로 공명 조건 탐색</span>
-            </div>
+
             <div class="frame-foot">
               <span id="foot-hint">상단 버튼 또는 슬라이더로 공명 조건과 파형 변화를 탐구하세요</span>
-              <span>소리 켜기 버튼으로 실제 공명 음높이 청취 가능</span>
+
             </div>
           </div>
 
@@ -118,7 +113,7 @@ const html = `<!doctype html>
 
         <aside>
           <section class="panel" aria-label="실험 변수 제어">
-            <h2>파동·경계 조건 조작</h2>
+            <h2>실험 조건</h2>
 
             <div id="grp-superposition" class="control-group">
               <p class="panel-subhead">오른쪽 끝 반사 경계</p>
@@ -238,13 +233,13 @@ const html = `<!doctype html>
             </div>
 
             <div class="control" style="margin-top:12px">
-              <label for="speed-slider">재생 속도 배율 <output id="speed-out">1.00×</output></label>
+              <label for="speed-slider">재생 속도 <output id="speed-out">1.00×</output></label>
               <input id="speed-slider" type="range" min="0.25" max="2.5" step="0.25" value="1">
             </div>
           </section>
 
           <section class="panel" aria-label="실시간 정상파 측정값">
-            <h2>실시간 물리량 측정기</h2>
+            <h2>측정값</h2>
             <div class="readouts">
               <div><span id="r1-label">파장 λ</span><strong id="r1-val">—</strong><small id="r1-unit"></small></div>
               <div><span id="r2-label">마디 간격</span><strong id="r2-val">—</strong><small id="r2-unit"></small></div>
@@ -257,7 +252,7 @@ const html = `<!doctype html>
       </div>
 
       <section id="harmonic-table-section" class="table-section" aria-label="배음별 고유 진동수 표" hidden>
-        <h2>허용 배음(고유 모드) &amp; 파장 비교표</h2>
+        <h2>배음과 파장 비교</h2>
         <p class="caption">경계 조건(양단 고정, 양단 개방, 일단 폐쇄)에 따라 허용되는 파장과 고유 진동수 비율이 달라집니다.</p>
         <div class="table-scroll">
           <table>
@@ -276,10 +271,10 @@ const html = `<!doctype html>
         </div>
       </section>
 
-      <section id="notebook-section" class="lower-grid" aria-label="탐구 관찰 노트 및 개념 퀴즈">
+      <section id="notebook-section" class="lower-grid" aria-label="관찰 기록 및 개념 퀴즈">
         <div class="panel">
           <div class="notebook-head">
-            <h2>탐구 관찰 노트</h2>
+            <h2>관찰 기록</h2>
             <div class="stage-bar-group">
               <button id="record-btn" type="button">＋ 현재 상태 기록</button>
               <button id="csv-btn" type="button">CSV 저장 ↓</button>
@@ -291,7 +286,7 @@ const html = `<!doctype html>
 
         <div class="panel">
           <div class="quiz-head">
-            <h2>핵심 개념 확인 퀴즈</h2>
+            <h2>확인 문제</h2>
             <span id="quiz-counter" class="caption">1 / 5</span>
           </div>
           <p id="quiz-question"></p>

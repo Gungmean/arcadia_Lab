@@ -44,9 +44,9 @@ const html = `<!doctype html>
   <title>시공간 곡률 · 만유인력과 궤도 역학 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
-  <style>${read('style.css')}</style>
+  <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">
 </head>
-<body class="arcadia-instrument gravity-lab" data-theme="dark">
+<body class="arcadia-instrument focused-lab gravity-lab" data-theme="dark">
   <div class="wrap">
     <nav class="instrument-nav" aria-label="아르카디아 실험실">
       <a class="brand brand-lockup" href="../../index.html">
@@ -62,9 +62,8 @@ const html = `<!doctype html>
     </nav>
 
     <header>
-      <h1>시공간 곡률·만유인력과 궤도 역학은 어떻게 작동할까?</h1>
-      <p class="course">지구과학 II · 물리학 II · 만유인력과 케플러 법칙, 일반상대론 세차, 로슈 한계</p>
-      <p>질량이 시공간을 휘게 만드는 3D 중력 우물을 기울여 관찰하고, 직접 새 천체를 슬링샷 발사하거나 탐사선의 Δv를 분사해 궤도 역학을 실험해 보세요.</p>
+      <h1>중력과 궤도</h1>
+      <p>천체를 선택하거나 직접 발사해 질량과 속도에 따른 궤도 변화를 관찰하세요.</p>
     </header>
 
     <main>
@@ -72,24 +71,18 @@ const html = `<!doctype html>
         ${scenarios
           .map(
             ([id, num, title], idx) =>
-              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}"><small>${num}</small>${title}</button>`
+              `<button type="button" data-scenario="${id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${title}</button>`
           )
           .join('')}
       </div>
 
-      <section class="principle" aria-live="polite">
-        <div>
-          <span class="eyebrow" id="principle-kicker"></span>
-          <h2 id="principle-title"></h2>
-          <p id="principle-caption"></p>
-        </div>
-        <div>
+      <section class="principle">
+        <h2 id="principle-title"></h2>
+        <div class="principle-actions"><button id="special-action" type="button" hidden></button></div>
+        <details class="concept-note"><summary>원리와 관찰 방법</summary>
           <div class="formula" id="main-formula"></div>
-          <p id="story" class="story"></p>
-        </div>
-        <div class="principle-actions">
-          <button id="special-action" type="button" hidden></button>
-        </div>
+          <p id="principle-caption"></p><p id="story" class="story"></p>
+        </details>
       </section>
 
       <div class="layout">
@@ -99,20 +92,20 @@ const html = `<!doctype html>
               <span id="stage-title-bar">케플러 타원 · 천체 4개</span>
               <output id="clock-out">t = 0.00 yr · ΔE/E = 0.0000%</output>
             </div>
-            <div class="stage" id="stage" data-drag-mode="slingshot">
-              <canvas id="space-canvas" width="900" height="620" aria-label="시공간 곡률과 중력 궤도 실시간 시뮬레이션 캔버스"></canvas>
-            </div>
             <div class="stage-bar">
               <div class="stage-bar-group">
-                <button id="play-btn" type="button" aria-pressed="true">Ⅱ 일시정지</button>
-                <button id="step-btn" type="button">한 걸음</button>
+                <button id="play-btn" type="button" aria-pressed="true">일시정지</button>
+                <button id="step-btn" type="button">한 단계</button>
                 <button id="reset-btn" type="button">초기 상태</button>
               </div>
-              <div class="stage-bar-group">
-                <button id="zoom-in-btn" type="button" aria-label="화면 확대">＋ 확대</button>
-                <button id="zoom-out-btn" type="button" aria-label="화면 축소">－ 축소</button>
+              <details class="view-tools"><summary>시점</summary>              <div class="stage-bar-group">
+                <button id="zoom-in-btn" type="button" aria-label="화면 확대">확대</button>
+                <button id="zoom-out-btn" type="button" aria-label="화면 축소">축소</button>
                 <button id="cam-reset-btn" type="button">시점 초기화</button>
-              </div>
+              </div></details>
+            </div>
+            <div class="stage" id="stage" data-drag-mode="slingshot">
+              <canvas id="space-canvas" width="900" height="620" aria-label="시공간 곡률과 중력 궤도 실시간 시뮬레이션 캔버스"></canvas>
             </div>
             <div class="frame-foot">
               <span>드래그: 새 천체 슬링샷 발사 (우클릭 드래그 또는 시점 모드: 3D 회전)</span>
@@ -124,7 +117,7 @@ const html = `<!doctype html>
 
           <section class="chart" aria-label="역학적 에너지 보존 그래프">
             <div class="chart-title">
-              <h2>실시간 역학적 에너지 변화 (K + U = E)</h2>
+              <h2>역학적 에너지 · K + U = E</h2>
               <span>E &lt; 0: 속박 궤도 · E ≥ 0: 중력 탈출</span>
             </div>
             <canvas id="energy-plot" width="900" height="280" aria-label="시간에 따른 운동에너지, 위치에너지, 총 역학적 에너지 변화 그래프"></canvas>
@@ -133,7 +126,7 @@ const html = `<!doctype html>
 
         <aside>
           <section class="panel" aria-label="시뮬레이션 조작 및 천체 발사">
-            <h2>시점·중력장 조작</h2>
+            <h2>실험 조건</h2>
             <div>
               <span class="caption">마우스·터치 드래그 동작</span>
               <div class="chip-grid" role="group" aria-label="캔버스 드래그 모드">
@@ -142,8 +135,13 @@ const html = `<!doctype html>
               </div>
             </div>
 
+            <div class="control">
+              <label for="mass-slider">중심 천체 질량 배율 <output id="mass-out">1.00×</output></label>
+              <input id="mass-slider" type="range" min="0.2" max="3.5" step="0.05" value="1">
+            </div>
+            <details class="extra-settings"><summary>천체·표시 설정</summary>
             <div>
-              <span class="caption">슬링샷으로 던질 천체</span>
+              <span class="caption">발사할 천체</span>
               <div id="template-chips" class="chip-grid" role="group" aria-label="발사할 천체 종류">
                 ${templates
                   .map(
@@ -155,7 +153,7 @@ const html = `<!doctype html>
             </div>
 
             <div class="control">
-              <label for="pitch-slider">3D 시점 기울기 (피치) <output id="pitch-out">42°</output></label>
+              <label for="pitch-slider">시점 기울기 <output id="pitch-out">42°</output></label>
               <input id="pitch-slider" type="range" min="0" max="76" step="1" value="42">
             </div>
 
@@ -164,10 +162,7 @@ const html = `<!doctype html>
               <input id="well-slider" type="range" min="0" max="1.6" step="0.05" value="0.9">
             </div>
 
-            <div class="control">
-              <label for="mass-slider">중심 천체 질량 배율 <output id="mass-out">1.00×</output></label>
-              <input id="mass-slider" type="range" min="0.2" max="3.5" step="0.05" value="1">
-            </div>
+
 
             <div class="control">
               <label for="speed-slider">시간 배속 <output id="speed-out">1.00×</output></label>
@@ -182,10 +177,11 @@ const html = `<!doctype html>
               <label class="check-item" for="opt-gr"><input id="opt-gr" type="checkbox">일반상대론 세차(1PN)</label>
               <label class="check-item" for="opt-collision"><input id="opt-collision" type="checkbox" checked>충돌 시 질량 병합</label>
             </div>
+            </details>
           </section>
 
           <section class="panel" aria-label="선택 천체 궤도 요소 및 추력 제어">
-            <h2>선택 천체 궤도 측정기</h2>
+            <h2>선택 천체의 궤도</h2>
             <div id="body-chips" class="chip-grid" role="group" aria-label="관찰 천체 선택"></div>
             <label class="check-item" for="follow-check"><input id="follow-check" type="checkbox">카메라가 선택 천체 따라가기</label>
 
@@ -219,7 +215,7 @@ const html = `<!doctype html>
       </div>
 
       <section id="kepler-table-section" class="table-section" aria-label="케플러 제3법칙 검증표">
-        <h2>전체 천체 궤도 요소 &amp; 케플러 제3법칙(T² / a³)</h2>
+        <h2>궤도 비교 · 케플러 제3법칙(T² / a³)</h2>
         <p class="caption">케플러 제3법칙에 따라 속박 궤도의 T²/a³ 값은 중심 천체 질량 M에 반비례합니다(태양 질량 M = 1.0 M☉일 때 T²/a³ = 1.000 yr²/AU³, 블랙홀 2.5 M☉일 때 ≈ 0.400). 질량 배율 슬라이더로 변화를 확인해 보세요.</p>
         <div class="table-scroll">
           <table>
@@ -242,7 +238,7 @@ const html = `<!doctype html>
       <section id="notebook-section" class="lower-grid" aria-label="관찰 노트 및 개념 확인">
         <div class="panel">
           <div class="notebook-head">
-            <h2>탐구 관찰 노트</h2>
+            <h2>관찰 기록</h2>
             <div class="stage-bar-group">
               <button id="record-btn" type="button">＋ 현재 궤도 기록</button>
               <button id="csv-btn" type="button">CSV 저장 ↓</button>
@@ -254,7 +250,7 @@ const html = `<!doctype html>
 
         <div class="panel">
           <div class="quiz-head">
-            <h2>핵심 개념 확인 퀴즈</h2>
+            <h2>확인 문제</h2>
             <span id="quiz-counter" class="caption">1 / 5</span>
           </div>
           <p id="quiz-question"></p>

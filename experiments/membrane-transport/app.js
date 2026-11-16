@@ -24,7 +24,6 @@ function renderProcess(preferredStage=0,preferredScene=0){
  stage=0;sceneIndex=0;stop();
  activeLesson=getLesson(processId,options);const p=activeLesson;updatePresets();
  document.querySelectorAll('.process-nav [data-process]').forEach(b=>{const active=b.dataset.process===processId;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});
- put('figure-number',String(Object.keys(PROCESSES).indexOf(processId)+1).padStart(2,'0'));
  put('equation',p.summary);
  $('stages').style.gridTemplateColumns='repeat('+p.stages.length+',1fr)';
  $('stages').replaceChildren(...p.stages.map((s,i)=>{const b=document.createElement('button'),n=document.createElement('span');n.textContent='단계 '+String(i+1).padStart(2,'0');b.append(n,s.name);b.addEventListener('click',()=>selectStage(i));return b;}));
@@ -38,7 +37,7 @@ function selectStage(index,preferredScene=0){
  put('step-counter',String(stage+1).padStart(2,'0')+' / '+String(p.stages.length).padStart(2,'0'));
  [...$('stages').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
  $('organelle-map').querySelectorAll('[data-stage]').forEach(g=>{const active=Number(g.dataset.stage)===stage;g.classList.toggle('is-active',active);if(g.getAttribute('role')==='button')g.setAttribute('aria-pressed',String(active));});
- put('process-title',s.name);put('process-subtitle',lesson.summary);put('location',s.location);put('stage-location',p.title+' / '+s.location);
+ put('process-title',s.name);put('location',s.location);
  put('compartment-focus',s.location);put('stage-title',s.name);put('stage-description',s.summary);put('stage-why',s.why);
  put('basis',lesson.basis);put('balance-basis',lesson.basis);put('balance-summary',lesson.summary);
  $('stage-products').replaceChildren(...lesson.products.map(x=>itemCard(x)));
@@ -62,7 +61,7 @@ function selectScene(index){
 let lastPhase=-1,playbackSpeed=1;
 function updatePlayback(){
  $('play').setAttribute('aria-pressed',String(playing));put('play',playing?'Ⅱ 단계 재생 멈추기':'▶ 단계 전체 재생');
- $('motion-play').setAttribute('aria-pressed',String(motionPlaying));put('motion-play',motionPlaying?'Ⅱ 일시정지':clock>=motionDuration?'▶ 재생':'▶ 재생');
+ $('motion-play').setAttribute('aria-pressed',String(motionPlaying));put('motion-play',motionPlaying?'일시정지':'재생');
  $('diagram-mode').setAttribute('aria-pressed',String(diagramMode));put('diagram-mode',diagramMode?'움직이는 수송 보기':'정리 그림 보기');
  $('motion-seek').disabled=diagramMode;
  put('run-state',diagramMode?'세포막 전체 구조을 정리한 그림입니다. 움직이는 수송 보기로 돌아가 재생하세요.':reduced.matches&&!motionPlaying?'동작 줄이기 설정으로 자동 재생을 멈췄습니다. 진행 막대로 원하는 순간을 살펴볼 수 있습니다.':playing?'각 장면의 수송을 이어서 재생합니다. 현재 관찰 단계의 마지막 장면에서 멈춥니다.':motionPlaying?'지금 선택한 수송을 재생하고 있습니다. 멈추거나 진행 막대를 움직여 자세히 관찰하세요.':clock>=motionDuration?'이동이 끝났습니다. 결과를 확인하거나 다시 재생하세요.':'멈춘 장면입니다. 진행 막대를 움직여 분자의 변화 과정을 살펴보세요.');
@@ -103,7 +102,7 @@ $('previous-scene').addEventListener('click',()=>{stop();selectScene(sceneIndex-
 $('next-scene').addEventListener('click',()=>{stop();selectScene(sceneIndex+1);});
 $('next-stage').addEventListener('click',()=>{if(stage<PROCESSES[processId].stages.length-1)selectStage(stage+1);});
 $('replay').addEventListener('click',()=>{stop();diagramMode=false;clock=reduced.matches?motionDuration:0;motionPlaying=!reduced.matches;mountMotion();draw();updatePlayback();kick();});
-$('zoom').addEventListener('click',()=>{const active=$('instrument').classList.toggle('is-zoomed');$('zoom').setAttribute('aria-pressed',String(active));put('zoom',active?'− 전체 보기':'＋ 확대');});
+$('zoom').addEventListener('click',()=>{const active=$('instrument').classList.toggle('is-zoomed');$('zoom').setAttribute('aria-pressed',String(active));put('zoom',active?'전체 보기':'확대');});
 function updatePresets(){
  $('preset-panel').hidden=processId!=='osmosis';
  document.querySelectorAll('[data-solution]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.solution===options.solution)));

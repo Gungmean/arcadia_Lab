@@ -116,12 +116,12 @@ function toggleSound() {
     if (!ensureAudio()) return;
     soundEnabled = true;
     $('sound-btn').setAttribute('aria-pressed', 'true');
-    $('sound-btn').textContent = '🔊 소리 켜짐';
+    $('sound-btn').textContent = '소리 끄기';
     syncAudio();
   } else {
     soundEnabled = false;
     $('sound-btn').setAttribute('aria-pressed', 'false');
-    $('sound-btn').textContent = '🔇 소리 꺼짐';
+    $('sound-btn').textContent = '소리 켜기';
     if (audioCtx && masterGain) {
       masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
     }
@@ -135,7 +135,7 @@ function loadScenario(id) {
   });
 
   const info = SCENARIO_EXPLANATIONS[id];
-  $('principle-kicker').textContent = info.badge;
+
   $('principle-title').textContent = sim.scenario.title;
   $('principle-caption').textContent = info.guide;
   $('main-formula').textContent = sim.scenario.formula;
@@ -173,7 +173,7 @@ function syncControlsVisibility() {
       ? '현의 원하는 지점을 클릭해 직접 튕겨 보세요(중앙 L/2 튕김 시 짝수 배음 소거)'
       : id === 'chladni'
       ? '모드 (m, n)를 바꾼 뒤 "모래 새로 뿌리기"로 정렬 과정을 관찰하세요'
-      : '상단 버튼 또는 슬라이더로 공명 조건과 파형 변화를 탐구하세요';
+      : '진동수와 경계 조건을 바꾸어 파형을 비교하세요';
 }
 
 function syncControlValues() {
@@ -604,14 +604,14 @@ document.querySelectorAll('.tabs button[data-scenario]').forEach(btn => {
 $('play-btn').addEventListener('click', () => {
   playing = !playing;
   $('play-btn').setAttribute('aria-pressed', String(playing));
-  $('play-btn').textContent = playing ? 'Ⅱ 일시정지' : '▶ 재생';
+  $('play-btn').textContent = playing ? '일시정지' : '재생';
   syncAudio();
 });
 
 $('step-btn').addEventListener('click', () => {
   playing = false;
   $('play-btn').setAttribute('aria-pressed', 'false');
-  $('play-btn').textContent = '▶ 재생';
+  $('play-btn').textContent = '재생';
   stepSimulation(sim, 0.03);
   updateTelemetry();
   drawAnalysisPlot();
