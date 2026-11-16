@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 88" width="140" height="88">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#e8eef7"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <!-- Ground shadow -->
+  <ellipse cx="68" cy="79" rx="56" ry="6" fill="rgba(0,0,0,0.28)"/>
+
+  <!-- Siren light bar on roof -->
+  <rect x="46" y="10" width="28" height="8" rx="4" fill="#1e293b"/>
+  <rect x="48" y="11" width="11" height="6" rx="3" fill="#ef4444"/>
+  <rect x="61" y="11" width="11" height="6" rx="3" fill="#38bdf8"/>
+
+  <!-- Main medical box & cab chassis (facing right +x) -->
+  <path d="M12 22 C12 18 15 16 19 16 L84 16 C87 16 89 18 89 21 L89 25 L108 25 C115 25 121 31 124 41 L128 46 C130 48 131 51 131 54 L131 66 C131 69 129 71 126 71 L15 71 C12 71 10 69 10 66 Z" fill="url(#bodyGrad)" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Medical rescue stripes -->
+  <rect x="11" y="49" width="77" height="7" fill="#2563eb"/>
+  <rect x="89" y="50" width="41" height="5" fill="#ef4444"/>
+  <rect x="11" y="18" width="77" height="4" rx="1" fill="#ef4444"/>
+
+  <!-- Cab windshield & window -->
+  <path d="M92 28 L106 28 C111 28 116 33 118 41 L118 44 L92 44 Z" fill="url(#glassGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="98" y1="31" x2="104" y2="41" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Rear medical window -->
+  <rect x="20" y="26" width="20" height="14" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="22" y="28" width="16" height="10" rx="2" fill="#334155"/>
+
+  <!-- Iconic Red Cross Emblem -->
+  <rect x="52" y="25" width="20" height="20" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="59.5" y="28" width="5" height="14" rx="1" fill="#ef4444"/>
+  <rect x="55" y="32.5" width="14" height="5" rx="1" fill="#ef4444"/>
+
+  <!-- Headlight & Taillight -->
+  <rect x="125" y="53" width="6" height="7" rx="2" fill="#fde047"/>
+  <rect x="10" y="54" width="4" height="7" rx="1.5" fill="#ef4444"/>
+
+  <!-- Wheels -->
+  <g>
+    <circle cx="34" cy="71" r="10.5" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="34" cy="71" r="5" fill="#cbd5e1"/>
+    <circle cx="34" cy="71" r="2" fill="#334155"/>
+    <circle cx="104" cy="71" r="10.5" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <circle cx="104" cy="71" r="5" fill="#cbd5e1"/>
+    <circle cx="104" cy="71" r="2" fill="#334155"/>
+  </g>
+</svg>

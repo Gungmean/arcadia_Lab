@@ -17,7 +17,19 @@ const scenarios = [
   ['comparison', '05', '편이·음높이 비교']
 ];
 
+const spriteDataUri = (filename) => {
+  const svg = read(join('assets', filename));
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64');
+};
+
+const DOPPLER_SPRITES_LITERAL = JSON.stringify({
+  ambulance: spriteDataUri('ambulance.svg'),
+  listener: spriteDataUri('listener.svg'),
+  jet: spriteDataUri('jet.svg')
+});
+
 const bundledScript = [
+  `const DOPPLER_SPRITES = ${DOPPLER_SPRITES_LITERAL};`,
   stripModuleSyntax(read('physics.mjs')),
   stripModuleSyntax(read('lessons.mjs')),
   stripModuleSyntax(read('renderer.mjs')),

@@ -2,6 +2,25 @@ export class DopplerRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
+    this.sprites = {};
+    this._initSprites();
+  }
+
+  _initSprites() {
+    if (typeof Image === 'undefined') return;
+    const sources =
+      typeof DOPPLER_SPRITES !== 'undefined'
+        ? DOPPLER_SPRITES
+        : {
+            ambulance: './assets/ambulance.svg',
+            listener: './assets/listener.svg',
+            jet: './assets/jet.svg'
+          };
+    for (const [key, src] of Object.entries(sources)) {
+      const img = new Image();
+      img.src = src;
+      this.sprites[key] = img;
+    }
   }
 
   getPalette(theme) {
@@ -255,63 +274,58 @@ export class DopplerRenderer {
       ctx.restore();
     }
 
-    // Source entity (Ambulance / Jet / Speaker)
+    // Source entity (Supersonic Jet at M>=1, otherwise Ambulance Sprite)
     ctx.save();
     ctx.translate(srcPx.x, srcPx.y);
     if (metrics.mach >= 1) {
       const dir = Math.sign(state.sourceSpeed) || 1;
       ctx.scale(dir, 1);
-      ctx.fillStyle = '#f87171';
-      ctx.beginPath();
-      ctx.moveTo(18, 0);
-      ctx.lineTo(-14, -10);
-      ctx.lineTo(-9, 0);
-      ctx.lineTo(-14, 10);
-      ctx.closePath();
-      ctx.fill();
-    } else if (Math.abs(state.sourceSpeed) > 1) {
-      const dir = Math.sign(state.sourceSpeed) || 1;
-      ctx.scale(dir, 1);
-      // Sleek ambulance/wave-emitter chassis
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = pal.sourceGlow;
-      ctx.fillStyle = pal.sourceFill;
-      ctx.beginPath();
-      ctx.roundRect(-16, -9, 32, 18, 5);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      // Red cross & pulsing siren beacon
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-10, -2.5, 9, 5);
-      ctx.fillRect(-8, -4.5, 5, 9);
-      const pulse = Math.sin(state.t * 28) > 0;
-      ctx.fillStyle = pulse ? '#ef4444' : '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(7, -9, 4, Math.PI, 0);
-      ctx.fill();
+      const jetImg = this.sprites.jet;
+      if (jetImg && jetImg.complete && jetImg.naturalWidth > 0) {
+        ctx.drawImage(jetImg, -30, -17, 60, 34);
+      } else {
+        ctx.fillStyle = '#f87171';
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-14, -10);
+        ctx.lineTo(-9, 0);
+        ctx.lineTo(-14, 10);
+        ctx.closePath();
+        ctx.fill();
+      }
     } else {
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = pal.sourceGlow;
-      ctx.fillStyle = pal.sourceFill;
-      ctx.beginPath();
-      ctx.arc(0, 0, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, 5, 0, Math.PI * 2);
-      ctx.stroke();
+      const dir = Math.abs(state.sourceSpeed) > 1 ? Math.sign(state.sourceSpeed) : (state.listenerX >= state.sourceX ? 1 : -1);
+      ctx.scale(dir, 1);
+      const ambImg = this.sprites.ambulance;
+      if (ambImg && ambImg.complete && ambImg.naturalWidth > 0) {
+        // Subtle emergency siren beacon halo above the roof bar
+        const pulse = Math.sin(state.t * 28) > 0;
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = pulse ? '#ef4444' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(-4, -15, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.drawImage(ambImg, -31, -20, 62, 40);
+      } else {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = pal.sourceGlow;
+        ctx.fillStyle = pal.sourceFill;
+        ctx.beginPath();
+        ctx.roundRect(-16, -9, 32, 18, 5);
+        ctx.fill();
+      }
     }
     ctx.restore();
 
     // Source velocity arrow + label
     if (state.showVectors && Math.abs(state.sourceSpeed) > 1) {
       const vxPx = (state.sourceSpeed / state.speedOfSound) * 62;
-      this.drawArrow(ctx, srcPx.x, srcPx.y - 20, vxPx, 0, pal.sourceFill, `v_s=${state.sourceSpeed} m/s`);
+      this.drawArrow(ctx, srcPx.x, srcPx.y - 28, vxPx, 0, pal.sourceFill, `v_s=${state.sourceSpeed} m/s`);
     }
 
-    // Listener entity (Observer receiver)
+    // Listener entity (Person Sprite with Acoustic Headphones)
     const pitchColor =
       !metrics.inMachCone
         ? pal.muted
@@ -323,20 +337,27 @@ export class DopplerRenderer {
 
     ctx.save();
     ctx.translate(obsPx.x, obsPx.y);
-    ctx.fillStyle = pal.listenerFill;
-    ctx.beginPath();
-    ctx.arc(0, 0, 10, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, 13.5, Math.PI * 0.85, Math.PI * 0.15, false);
-    ctx.stroke();
+    const faceDir =
+      Math.abs(state.listenerSpeed) > 1
+        ? Math.sign(state.listenerSpeed)
+        : state.sourceX >= state.listenerX
+          ? 1
+          : -1;
+    ctx.scale(faceDir, 1);
+    const obsImg = this.sprites.listener;
+    if (obsImg && obsImg.complete && obsImg.naturalWidth > 0) {
+      ctx.drawImage(obsImg, -20, -25, 40, 48);
+    } else {
+      ctx.fillStyle = pal.listenerFill;
+      ctx.beginPath();
+      ctx.arc(0, 0, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
 
     if (state.showVectors && Math.abs(state.listenerSpeed) > 1) {
       const voPx = (state.listenerSpeed / state.speedOfSound) * 62;
-      this.drawArrow(ctx, obsPx.x, obsPx.y + 24, voPx, 0, pal.listenerFill, `v_o=${state.listenerSpeed} m/s`);
+      this.drawArrow(ctx, obsPx.x, obsPx.y + 30, voPx, 0, pal.listenerFill, `v_o=${state.listenerSpeed} m/s`);
     }
 
     // Listener live pitch pill
@@ -347,7 +368,8 @@ export class DopplerRenderer {
     ctx.font = 'bold 11.5px "Gmarket Sans", ui-monospace, sans-serif';
     const tw = ctx.measureText(badgeText).width + 18;
     const bx = Math.max(8, Math.min(cssW - tw - 8, obsPx.x - tw / 2));
-    const by = obsPx.y + (state.offsetY >= 0 ? 32 : -48);
+    const hasVo = state.showVectors && Math.abs(state.listenerSpeed) > 1;
+    const by = obsPx.y + (state.offsetY >= 0 ? (hasVo ? 42 : 30) : -56);
     ctx.fillStyle = pal.badgeBg;
     ctx.strokeStyle = pitchColor;
     ctx.lineWidth = 1.4;

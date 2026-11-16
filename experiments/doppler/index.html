@@ -717,7 +717,8 @@
     </footer>
   </div>
 
-  <script>const SCENARIO_CONFIGS = {
+  <script>const DOPPLER_SPRITES = {"ambulance":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgODgiIHdpZHRoPSIxNDAiIGhlaWdodD0iODgiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJib2R5R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNzUlIiBzdG9wLWNvbG9yPSIjZThlZWY3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2NiZDVlMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3NHcmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZGQzZmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWUzYThhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjY4IiBjeT0iNzkiIHJ4PSI1NiIgcnk9IjYiIGZpbGw9InJnYmEoMCwwLDAsMC4yOCkiLz4KCiAgPCEtLSBTaXJlbiBsaWdodCBiYXIgb24gcm9vZiAtLT4KICA8cmVjdCB4PSI0NiIgeT0iMTAiIHdpZHRoPSIyOCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iIzFlMjkzYiIvPgogIDxyZWN0IHg9IjQ4IiB5PSIxMSIgd2lkdGg9IjExIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZWY0NDQ0Ii8+CiAgPHJlY3QgeD0iNjEiIHk9IjExIiB3aWR0aD0iMTEiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiMzOGJkZjgiLz4KCiAgPCEtLSBNYWluIG1lZGljYWwgYm94ICYgY2FiIGNoYXNzaXMgKGZhY2luZyByaWdodCAreCkgLS0+CiAgPHBhdGggZD0iTTEyIDIyIEMxMiAxOCAxNSAxNiAxOSAxNiBMODQgMTYgQzg3IDE2IDg5IDE4IDg5IDIxIEw4OSAyNSBMMTA4IDI1IEMxMTUgMjUgMTIxIDMxIDEyNCA0MSBMMTI4IDQ2IEMxMzAgNDggMTMxIDUxIDEzMSA1NCBMMTMxIDY2IEMxMzEgNjkgMTI5IDcxIDEyNiA3MSBMMTUgNzEgQzEyIDcxIDEwIDY5IDEwIDY2IFoiIGZpbGw9InVybCgjYm9keUdyYWQpIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CgogIDwhLS0gTWVkaWNhbCByZXNjdWUgc3RyaXBlcyAtLT4KICA8cmVjdCB4PSIxMSIgeT0iNDkiIHdpZHRoPSI3NyIgaGVpZ2h0PSI3IiBmaWxsPSIjMjU2M2ViIi8+CiAgPHJlY3QgeD0iODkiIHk9IjUwIiB3aWR0aD0iNDEiIGhlaWdodD0iNSIgZmlsbD0iI2VmNDQ0NCIvPgogIDxyZWN0IHg9IjExIiB5PSIxOCIgd2lkdGg9Ijc3IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjZWY0NDQ0Ii8+CgogIDwhLS0gQ2FiIHdpbmRzaGllbGQgJiB3aW5kb3cgLS0+CiAgPHBhdGggZD0iTTkyIDI4IEwxMDYgMjggQzExMSAyOCAxMTYgMzMgMTE4IDQxIEwxMTggNDQgTDkyIDQ0IFoiIGZpbGw9InVybCgjZ2xhc3NHcmFkKSIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxsaW5lIHgxPSI5OCIgeTE9IjMxIiB4Mj0iMTA0IiB5Mj0iNDEiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjQ1KSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgPCEtLSBSZWFyIG1lZGljYWwgd2luZG93IC0tPgogIDxyZWN0IHg9IjIwIiB5PSIyNiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iIzFlMjkzYiIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxyZWN0IHg9IjIyIiB5PSIyOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iIzMzNDE1NSIvPgoKICA8IS0tIEljb25pYyBSZWQgQ3Jvc3MgRW1ibGVtIC0tPgogIDxyZWN0IHg9IjUyIiB5PSIyNSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cmVjdCB4PSI1OS41IiB5PSIyOCIgd2lkdGg9IjUiIGhlaWdodD0iMTQiIHJ4PSIxIiBmaWxsPSIjZWY0NDQ0Ii8+CiAgPHJlY3QgeD0iNTUiIHk9IjMyLjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSI1IiByeD0iMSIgZmlsbD0iI2VmNDQ0NCIvPgoKICA8IS0tIEhlYWRsaWdodCAmIFRhaWxsaWdodCAtLT4KICA8cmVjdCB4PSIxMjUiIHk9IjUzIiB3aWR0aD0iNiIgaGVpZ2h0PSI3IiByeD0iMiIgZmlsbD0iI2ZkZTA0NyIvPgogIDxyZWN0IHg9IjEwIiB5PSI1NCIgd2lkdGg9IjQiIGhlaWdodD0iNyIgcng9IjEuNSIgZmlsbD0iI2VmNDQ0NCIvPgoKICA8IS0tIFdoZWVscyAtLT4KICA8Zz4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iNzEiIHI9IjEwLjUiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjcxIiByPSI1IiBmaWxsPSIjY2JkNWUxIi8+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjcxIiByPSIyIiBmaWxsPSIjMzM0MTU1Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDQiIGN5PSI3MSIgcj0iMTAuNSIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjcxIiByPSI1IiBmaWxsPSIjY2JkNWUxIi8+CiAgICA8Y2lyY2xlIGN4PSIxMDQiIGN5PSI3MSIgcj0iMiIgZmlsbD0iIzMzNDE1NSIvPgogIDwvZz4KPC9zdmc+Cg==","listener":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiAxMTYiIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMTYiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzaGlydEdyYWQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNTk2NjkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gU2hhZG93IC0tPgogIDxlbGxpcHNlIGN4PSI0OCIgY3k9IjEwNyIgcng9IjI0IiByeT0iNS41IiBmaWxsPSJyZ2JhKDAsMCwwLDAuMjgpIi8+CgogIDwhLS0gTGVncyAmIFNob2VzIC0tPgogIDxwYXRoIGQ9Ik0zOSA3NCBMMzYgOTkgTDI5IDEwMiBMNDIgMTAyIEw0NSA3NiBaIiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTUzIDc0IEw1OSA5OSBMNjggMTAyIEw1NCAxMDIgTDQ4IDc2IFoiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZWxsaXBzZSBjeD0iMzYiIGN5PSIxMDMiIHJ4PSI3IiByeT0iMy4yIiBmaWxsPSIjZTJlOGYwIi8+CiAgPGVsbGlwc2UgY3g9IjYxIiBjeT0iMTAzIiByeD0iNyIgcnk9IjMuMiIgZmlsbD0iI2UyZThmMCIvPgoKICA8IS0tIFRvcnNvIC8gSG9vZGllIC0tPgogIDxwYXRoIGQ9Ik0zMyA0NCBDMzMgMzggMzkgMzYgNDggMzYgQzU3IDM2IDYzIDM4IDYzIDQ0IEw2NSA3NiBMMzEgNzYgWiIgZmlsbD0idXJsKCNzaGlydEdyYWQpIiBzdHJva2U9IiMwNjRlM2IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgoKICA8IS0tIEJhY2sgYXJtICYgRnJvbnQgcmFpc2VkIGhhbmQgY3VwcGluZy9hZGp1c3RpbmcgaGVhZHBob25lIC0tPgogIDxwYXRoIGQ9Ik0zNCA0NSBMMjUgNjUgTDMxIDY3IEwzOCA1MSIgZmlsbD0iIzEwYjk4MSIgc3Ryb2tlPSIjMDY0ZTNiIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02MCA0NCBMNzAgMzMgTDY0IDI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMGI5ODEiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI2MyIgY3k9IjI2IiByPSIzLjYiIGZpbGw9IiNmZWQ3YWEiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KCiAgPCEtLSBIZWFkICYgSGFpciAoZmFjaW5nIHNsaWdodGx5IHJpZ2h0KSAtLT4KICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjI0IiByPSIxMi41IiBmaWxsPSIjZmVkN2FhIiBzdHJva2U9IiM5YTM0MTIiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgPHBhdGggZD0iTTM1LjUgMjMgQzM1LjUgMTMgNDMgMTAgNTAgMTAgQzU3IDEwIDYxIDE0IDYwLjUgMjAgQzU2IDE3IDQ0IDE3IDM4IDIyIFoiIGZpbGw9IiMxZTI5M2IiLz4KICA8IS0tIEZhY2UgZGV0YWlscyAtLT4KICA8Y2lyY2xlIGN4PSI1NCIgY3k9IjIzLjUiIHI9IjEuNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik01MiAyOSBRNTUgMzAuNSA1Ny41IDI4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhMzQxMiIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICA8IS0tIE92ZXItZWFyIEFjb3VzdGljIEhlYWRwaG9uZXMgLS0+CiAgPHBhdGggZD0iTTM2IDIyIEMzNiA5IDYwIDkgNjAgMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjQyIiB5PSIxOSIgd2lkdGg9IjgiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSIjMDI4NGM3IiBzdHJva2U9IiNlMGYyZmUiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgPHJlY3QgeD0iNTciIHk9IjIwIiB3aWR0aD0iNSIgaGVpZ2h0PSI5IiByeD0iMi41IiBmaWxsPSIjMDI4NGM3IiBzdHJva2U9IiNlMGYyZmUiIHN0cm9rZS13aWR0aD0iMS4zIi8+Cjwvc3ZnPgo=","jet":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzIgNzYiIHdpZHRoPSIxMzIiIGhlaWdodD0iNzYiPgogIDwhLS0gQWZ0ZXJidXJuZXIgZmxhbWUgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxOCwzOCAyLDMzIDcsMzggMiw0MyIgZmlsbD0iI2Y5NzMxNiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTgsMzggOCwzNS41IDExLDM4IDgsNDAuNSIgZmlsbD0iI2ZkZTA0NyIvPgogIDwhLS0gRGVsdGEgd2luZ3MgJiB0YWlscGxhbmUgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI4MiwzOCAzMCwxMCA0MiwzOCAzMCw2NiIgZmlsbD0iI2VmNDQ0NCIgc3Ryb2tlPSIjN2YxZDFkIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzYsMzggMTgsMjIgMjgsMzggMTgsNTQiIGZpbGw9IiNkYzI2MjYiIHN0cm9rZT0iIzdmMWQxZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEZ1c2VsYWdlIGZhY2luZyByaWdodCAtLT4KICA8cGF0aCBkPSJNMTYgMzQgTDg4IDMxIEMxMDYgMzEgMTIwIDM1IDEyNiAzOCBDMTIwIDQxIDEwNiA0NSA4OCA0NSBMMTYgNDIgWiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIENvY2twaXQgY2Fub3B5IC0tPgogIDxlbGxpcHNlIGN4PSI4NiIgY3k9IjM2IiByeD0iMTMiIHJ5PSI0LjUiIGZpbGw9IiMzOGJkZjgiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPC9zdmc+Cg=="};
+const SCENARIO_CONFIGS = {
   movingSource: {
     id: 'movingSource',
     worldWidth: 360,
@@ -1218,6 +1219,25 @@ class DopplerRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
+    this.sprites = {};
+    this._initSprites();
+  }
+
+  _initSprites() {
+    if (typeof Image === 'undefined') return;
+    const sources =
+      typeof DOPPLER_SPRITES !== 'undefined'
+        ? DOPPLER_SPRITES
+        : {
+            ambulance: './assets/ambulance.svg',
+            listener: './assets/listener.svg',
+            jet: './assets/jet.svg'
+          };
+    for (const [key, src] of Object.entries(sources)) {
+      const img = new Image();
+      img.src = src;
+      this.sprites[key] = img;
+    }
   }
 
   getPalette(theme) {
@@ -1471,63 +1491,58 @@ class DopplerRenderer {
       ctx.restore();
     }
 
-    // Source entity (Ambulance / Jet / Speaker)
+    // Source entity (Supersonic Jet at M>=1, otherwise Ambulance Sprite)
     ctx.save();
     ctx.translate(srcPx.x, srcPx.y);
     if (metrics.mach >= 1) {
       const dir = Math.sign(state.sourceSpeed) || 1;
       ctx.scale(dir, 1);
-      ctx.fillStyle = '#f87171';
-      ctx.beginPath();
-      ctx.moveTo(18, 0);
-      ctx.lineTo(-14, -10);
-      ctx.lineTo(-9, 0);
-      ctx.lineTo(-14, 10);
-      ctx.closePath();
-      ctx.fill();
-    } else if (Math.abs(state.sourceSpeed) > 1) {
-      const dir = Math.sign(state.sourceSpeed) || 1;
-      ctx.scale(dir, 1);
-      // Sleek ambulance/wave-emitter chassis
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = pal.sourceGlow;
-      ctx.fillStyle = pal.sourceFill;
-      ctx.beginPath();
-      ctx.roundRect(-16, -9, 32, 18, 5);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      // Red cross & pulsing siren beacon
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-10, -2.5, 9, 5);
-      ctx.fillRect(-8, -4.5, 5, 9);
-      const pulse = Math.sin(state.t * 28) > 0;
-      ctx.fillStyle = pulse ? '#ef4444' : '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(7, -9, 4, Math.PI, 0);
-      ctx.fill();
+      const jetImg = this.sprites.jet;
+      if (jetImg && jetImg.complete && jetImg.naturalWidth > 0) {
+        ctx.drawImage(jetImg, -30, -17, 60, 34);
+      } else {
+        ctx.fillStyle = '#f87171';
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-14, -10);
+        ctx.lineTo(-9, 0);
+        ctx.lineTo(-14, 10);
+        ctx.closePath();
+        ctx.fill();
+      }
     } else {
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = pal.sourceGlow;
-      ctx.fillStyle = pal.sourceFill;
-      ctx.beginPath();
-      ctx.arc(0, 0, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, 5, 0, Math.PI * 2);
-      ctx.stroke();
+      const dir = Math.abs(state.sourceSpeed) > 1 ? Math.sign(state.sourceSpeed) : (state.listenerX >= state.sourceX ? 1 : -1);
+      ctx.scale(dir, 1);
+      const ambImg = this.sprites.ambulance;
+      if (ambImg && ambImg.complete && ambImg.naturalWidth > 0) {
+        // Subtle emergency siren beacon halo above the roof bar
+        const pulse = Math.sin(state.t * 28) > 0;
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = pulse ? '#ef4444' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(-4, -15, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.drawImage(ambImg, -31, -20, 62, 40);
+      } else {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = pal.sourceGlow;
+        ctx.fillStyle = pal.sourceFill;
+        ctx.beginPath();
+        ctx.roundRect(-16, -9, 32, 18, 5);
+        ctx.fill();
+      }
     }
     ctx.restore();
 
     // Source velocity arrow + label
     if (state.showVectors && Math.abs(state.sourceSpeed) > 1) {
       const vxPx = (state.sourceSpeed / state.speedOfSound) * 62;
-      this.drawArrow(ctx, srcPx.x, srcPx.y - 20, vxPx, 0, pal.sourceFill, `v_s=${state.sourceSpeed} m/s`);
+      this.drawArrow(ctx, srcPx.x, srcPx.y - 28, vxPx, 0, pal.sourceFill, `v_s=${state.sourceSpeed} m/s`);
     }
 
-    // Listener entity (Observer receiver)
+    // Listener entity (Person Sprite with Acoustic Headphones)
     const pitchColor =
       !metrics.inMachCone
         ? pal.muted
@@ -1539,20 +1554,27 @@ class DopplerRenderer {
 
     ctx.save();
     ctx.translate(obsPx.x, obsPx.y);
-    ctx.fillStyle = pal.listenerFill;
-    ctx.beginPath();
-    ctx.arc(0, 0, 10, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, 13.5, Math.PI * 0.85, Math.PI * 0.15, false);
-    ctx.stroke();
+    const faceDir =
+      Math.abs(state.listenerSpeed) > 1
+        ? Math.sign(state.listenerSpeed)
+        : state.sourceX >= state.listenerX
+          ? 1
+          : -1;
+    ctx.scale(faceDir, 1);
+    const obsImg = this.sprites.listener;
+    if (obsImg && obsImg.complete && obsImg.naturalWidth > 0) {
+      ctx.drawImage(obsImg, -20, -25, 40, 48);
+    } else {
+      ctx.fillStyle = pal.listenerFill;
+      ctx.beginPath();
+      ctx.arc(0, 0, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
 
     if (state.showVectors && Math.abs(state.listenerSpeed) > 1) {
       const voPx = (state.listenerSpeed / state.speedOfSound) * 62;
-      this.drawArrow(ctx, obsPx.x, obsPx.y + 24, voPx, 0, pal.listenerFill, `v_o=${state.listenerSpeed} m/s`);
+      this.drawArrow(ctx, obsPx.x, obsPx.y + 30, voPx, 0, pal.listenerFill, `v_o=${state.listenerSpeed} m/s`);
     }
 
     // Listener live pitch pill
@@ -1563,7 +1585,8 @@ class DopplerRenderer {
     ctx.font = 'bold 11.5px "Gmarket Sans", ui-monospace, sans-serif';
     const tw = ctx.measureText(badgeText).width + 18;
     const bx = Math.max(8, Math.min(cssW - tw - 8, obsPx.x - tw / 2));
-    const by = obsPx.y + (state.offsetY >= 0 ? 32 : -48);
+    const hasVo = state.showVectors && Math.abs(state.listenerSpeed) > 1;
+    const by = obsPx.y + (state.offsetY >= 0 ? (hasVo ? 42 : 30) : -56);
     ctx.fillStyle = pal.badgeBg;
     ctx.strokeStyle = pitchColor;
     ctx.lineWidth = 1.4;
