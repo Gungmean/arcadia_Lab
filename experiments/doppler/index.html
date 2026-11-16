@@ -1,0 +1,2358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F1B8D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B8D'/%3E%3Ccircle cx='38' cy='32' r='18' fill='none' stroke='%2360A5DF' stroke-width='3'/%3E%3Ccircle cx='34' cy='32' r='11' fill='none' stroke='%2360A5DF' stroke-width='3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+  <title>도플러 효과 · 음원·청취자 이동 &amp; 마하 콘 실험실 | Arcadia Lab</title>
+  <link rel="stylesheet" href="../../assets/arcadia.css">
+  <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
+  <style>.doppler-lab * {
+  box-sizing: border-box;
+}
+
+.doppler-lab .wrap {
+  margin: 0 auto;
+}
+
+.doppler-lab .instrument-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doppler-lab {
+  --bg: var(--paper, #191919);
+  --panel: var(--surface, #142058);
+  --muted: var(--quiet, #b6c9e7);
+}
+
+.doppler-lab .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.doppler-lab .tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.doppler-lab .tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 13px 14px 16px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.doppler-lab .tabs button + button {
+  border-left: 1px solid var(--line);
+}
+
+.doppler-lab .tabs small {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.doppler-lab .principle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.doppler-lab .principle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.doppler-lab .principle .eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.doppler-lab .principle .story {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.doppler-lab .formula {
+  font-size: 15.5px;
+  word-break: break-word;
+}
+
+.doppler-lab .layout {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+}
+
+.doppler-lab .layout > * {
+  min-width: 0;
+}
+
+.doppler-lab .figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.doppler-lab .frame-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.doppler-lab .frame-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.doppler-lab .stage {
+  position: relative;
+  min-height: 0;
+  height: clamp(320px, 50vh, 510px);
+  background: #081022;
+}
+
+.doppler-lab[data-theme='light'] .stage {
+  background: #f1f5fb;
+}
+
+.doppler-lab .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.doppler-lab .stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.doppler-lab .stage-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doppler-lab .stage-bar button {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+.doppler-lab .stage-note {
+  margin: 0;
+  padding: 9px 14px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.doppler-lab .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.doppler-lab .metric-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 12px;
+  min-width: 0;
+}
+
+.doppler-lab .metric-box small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.doppler-lab .metric-box output {
+  display: block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.doppler-lab .plot-card {
+  margin-top: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.doppler-lab .plot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.doppler-lab .plot-head strong {
+  font-size: 13px;
+}
+
+.doppler-lab .plot-head span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.doppler-lab #doppler-plot {
+  display: block;
+  width: 100%;
+  height: 165px;
+  border-radius: 4px;
+}
+
+.doppler-lab .rail {
+  padding-left: 0;
+}
+
+.doppler-lab .controls-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 18px 20px;
+}
+
+.doppler-lab .controls-card h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.doppler-lab .ctrl {
+  margin-bottom: 14px;
+}
+
+.doppler-lab .ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.doppler-lab .ctrl-head label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.doppler-lab .ctrl-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.doppler-lab .ctrl input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+
+.doppler-lab .ctrl select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.doppler-lab .check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  margin: 12px 0 14px;
+}
+
+.doppler-lab .check-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.doppler-lab .preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.doppler-lab .preset-grid button {
+  padding: 8px 9px;
+  font-size: 11.5px;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.doppler-lab .sound-callout {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.doppler-lab .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.doppler-lab .status-badge.blue-shift {
+  color: #60a5fa;
+  border-color: #60a5fa;
+}
+
+.doppler-lab .status-badge.red-shift {
+  color: #fb7185;
+  border-color: #fb7185;
+}
+
+.doppler-lab .data-section,
+.doppler-lab .notebook-section,
+.doppler-lab .quiz-section {
+  margin-top: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px 22px;
+}
+
+.doppler-lab .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.doppler-lab .section-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.doppler-lab .table-wrap {
+  overflow-x: auto;
+}
+
+.doppler-lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.doppler-lab th,
+.doppler-lab td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.doppler-lab th {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.doppler-lab td.num {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.doppler-lab .note-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.doppler-lab .note-form input {
+  flex: 1 1 240px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.doppler-lab .quiz-q {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.doppler-lab .quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.doppler-lab .quiz-options button {
+  text-align: left;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.doppler-lab .quiz-options button.correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.doppler-lab .quiz-options button.wrong {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.16);
+}
+
+.doppler-lab .quiz-feedback {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 1120px) {
+  .doppler-lab .layout {
+    grid-template-columns: 1fr;
+  }
+  .doppler-lab .principle {
+    grid-template-columns: 1fr;
+  }
+  .doppler-lab .principle-actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 820px) {
+  .doppler-lab .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .doppler-lab .tabs button + button {
+    border-left: 0;
+  }
+  .doppler-lab .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .doppler-lab .quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body class="arcadia-instrument doppler-lab" data-theme="dark">
+  <div class="wrap">
+    <nav class="instrument-nav" aria-label="아르카디아 실험실">
+      <a class="brand brand-lockup" href="../../index.html">
+        <img class="club-logo" src="../../assets/images/arcadia-club-logo.png" alt="아르카디아 동아리 로고">
+        <span>ARCADIA / LAB</span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="../../2d.html">실험 목록</a>
+        <a class="back-link" href="#compare-section">수치 비교</a>
+        <a class="back-link" href="#notebook-section">관찰 노트</a>
+        <button id="theme" type="button" aria-label="밝은 테마로 전환">밝은 테마</button>
+      </div>
+    </nav>
+
+    <header>
+      <h1>음원과 청취자가 움직일 때 소리의 높낮이는 왜 바뀔까?</h1>
+      <p class="course">물리학 II · 파동의 전파와 도플러 효과 · 음원 이동, 청취자 이동, 바람 매질 효과, 초음속 마하 콘과 실시간 소리 합성</p>
+      <p>움직이는 구급차와 달리는 청취자, 바람이 부는 공기, 음속 돌파 충격파까지 파면의 압축·팽창과 실제 도플러 사운드를 함께 체험해 보세요.</p>
+    </header>
+
+    <main>
+      <div class="tabs" role="group" aria-label="도플러 효과 시나리오 선택">
+        <button type="button" data-scenario="movingSource" aria-pressed="true"><small>01</small>음원 이동 (구급차)</button><button type="button" data-scenario="movingListener" aria-pressed="false"><small>02</small>청취자 이동 (관측자)</button><button type="button" data-scenario="bothMoving" aria-pressed="false"><small>03</small>쌍방 이동 & 바람</button><button type="button" data-scenario="supersonic" aria-pressed="false"><small>04</small>마하 콘 · 소닉 붐</button><button type="button" data-scenario="comparison" aria-pressed="false"><small>05</small>편이·음높이 비교</button>
+      </div>
+
+      <section class="principle" aria-live="polite">
+        <div>
+          <span class="eyebrow" id="principle-kicker"></span>
+          <h2 id="principle-title"></h2>
+          <p id="principle-caption"></p>
+        </div>
+        <div>
+          <div class="formula" id="main-formula"></div>
+          <p id="story" class="story"></p>
+        </div>
+        <div class="principle-actions">
+          <button id="sound-btn" type="button" aria-pressed="false">🔇 소리 꺼짐</button>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section aria-label="도플러 효과 실시간 시뮬레이터">
+          <div class="figure">
+            <div class="frame-head">
+              <span id="stage-title-bar">음원 이동 (구급차)</span>
+              <output id="clock-out">t = 0.00 s</output>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="doppler-canvas" width="900" height="500" aria-label="도플러 효과 파면 및 음원·청취자 이동 캔버스"></canvas>
+            </div>
+            <div class="stage-bar">
+              <div class="stage-bar-group">
+                <button id="play-btn" type="button" aria-pressed="true">Ⅱ 일시정지</button>
+                <button id="step-btn" type="button">한 걸음</button>
+                <button id="reset-btn" type="button">초기 위치</button>
+              </div>
+              <span id="shift-badge" class="status-badge">기준 진동수</span>
+            </div>
+            <p class="stage-note">캔버스 위 청취자(녹색 수신기)나 음원을 직접 드래그해 거리와 수직 오프셋을 즉시 바꿀 수 있습니다.</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box"><small>청취자 관측 진동수 f′</small><output id="m-fobs">440.0 Hz</output></div>
+            <div class="metric-box"><small>진동수 편이 Δf</small><output id="m-shift">+0.0 Hz</output></div>
+            <div class="metric-box"><small>앞쪽 / 뒤쪽 파장 λ</small><output id="m-lambda">0.77 / 0.77 m</output></div>
+            <div class="metric-box"><small>상대 마하수 M</small><output id="m-mach">M 0.28</output></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-head">
+              <strong>실시간 관측 진동수 f′(t) 변화 그래프</strong>
+              <span>점선: 음원 본래 진동수 f₀ · 실선: 청취자가 듣는 진동수 f′</span>
+            </div>
+            <canvas id="doppler-plot" width="840" height="170" aria-label="시간에 따른 관측 진동수 f' 그래프"></canvas>
+          </div>
+        </section>
+
+        <aside class="rail" aria-label="실험 변수 제어 패널">
+          <div class="controls-card">
+            <h2>실험 매개변수 조작</h2>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-f0">음원 본래 진동수 (f₀)</label><output id="out-f0">440 Hz</output></div>
+              <input id="ctrl-f0" type="range" min="180" max="900" step="10" value="440">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-vs">음원 속도 (v_s, +오른쪽)</label><output id="out-vs">95 m/s</output></div>
+              <input id="ctrl-vs" type="range" min="-280" max="620" step="5" value="95">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-vo">청취자 속도 (v_o, +오른쪽)</label><output id="out-vo">0 m/s</output></div>
+              <input id="ctrl-vo" type="range" min="-250" max="250" step="5" value="0">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-vw">바람(매질) 속도 (v_w)</label><output id="out-vw">0 m/s</output></div>
+              <input id="ctrl-vw" type="range" min="-120" max="120" step="5" value="0">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-c">매질 음속 (v)</label><output id="out-c">340 m/s</output></div>
+              <input id="ctrl-c" type="range" min="160" max="500" step="5" value="340">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-y">도로 수직 거리 (y 오프셋)</label><output id="out-y">22 m</output></div>
+              <input id="ctrl-y" type="range" min="-60" max="60" step="2" value="22">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-rate">시간 배속 (슬로모션)</label><output id="out-rate">0.28×</output></div>
+              <input id="ctrl-rate" type="range" min="0.08" max="0.8" step="0.02" value="0.28">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-timbre">소리 음색 (Web Audio)</label></div>
+              <select id="ctrl-timbre">
+                <option value="siren">구급차 전자 사이렌 (피치 워블)</option>
+                <option value="sine">순수 사인파 (정밀 음높이)</option>
+                <option value="horn">저역 경적·제트 배음</option>
+              </select>
+            </div>
+
+            <div class="check-grid">
+              <label class="check-item"><input id="chk-vectors" type="checkbox" checked> 속도 벡터 화살표</label>
+              <label class="check-item"><input id="chk-rays" type="checkbox" checked> 지연 도달 음선</label>
+              <label class="check-item"><input id="chk-mach" type="checkbox" checked> 마하 콘 경계선</label>
+              <button id="temp-btn" type="button">20°C 음속 (343 m/s)</button>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label>빠른 실험 프리셋</label></div>
+              <div class="preset-grid" id="preset-grid"></div>
+            </div>
+
+            <div class="sound-callout">
+              상단 <strong>🔇 소리 꺼짐</strong> 버튼을 누르면 실제 거리 감쇠·좌우 스테레오 패닝·소닉 붐 충격음이 실시간 합성됩니다.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="data-section" id="compare-section" aria-label="음원 이동과 청취자 이동 비교표">
+        <div class="section-head">
+          <h2>음원 이동 vs 청취자 이동 정량 비교</h2>
+          <span>같은 상대 속력에서도 공기 중 파장 λ 변화 여부가 다릅니다</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>조건</th>
+                <th>음원 속도 v_s</th>
+                <th>청취자 속도 v_o</th>
+                <th>전방 파장 λ</th>
+                <th>관측 진동수 f′</th>
+                <th>비율 f′ / f₀</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notebook-section" id="notebook-section" aria-label="도플러 효과 관찰 노트">
+        <div class="section-head">
+          <h2>관찰 노트 &amp; 측정 기록</h2>
+          <button id="csv-btn" type="button">CSV 내보내기</button>
+        </div>
+        <form class="note-form" id="note-form">
+          <label for="note-input" class="sr-only">관찰 메모 입력</label>
+          <input id="note-input" type="text" placeholder="예: y=0 일직선에서 음원 통과 직후 음높이가 급강하함">
+          <button type="submit">현재 수치 기록</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>시나리오</th>
+                <th>f₀</th>
+                <th>v_s / v_o</th>
+                <th>관측 f′</th>
+                <th>메모</th>
+                <th>삭제</th>
+              </tr>
+            </thead>
+            <tbody id="note-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="quiz-section" aria-label="도플러 효과 개념 확인 퀴즈">
+        <div class="section-head">
+          <h2>핵심 개념 확인 퀴즈</h2>
+          <span id="quiz-progress">문제 1 / 5</span>
+        </div>
+        <p class="quiz-q" id="quiz-q"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button id="quiz-next" type="button" hidden>다음 문제 →</button>
+      </section>
+    </main>
+
+    <footer class="lab-footer">
+      <div class="footer-meta">
+        <span>ARCADIA LAB · 도플러 효과 &amp; 충격파 음향 실험실</span>
+        <a href="../standing-wave/index.html">정상파·공명과 음향 →</a>
+      </div>
+      <img class="team-logo" src="../../assets/images/overflow-team-logo.png" alt="OVERFLOW 팀 로고">
+    </footer>
+  </div>
+
+  <script>const SCENARIO_CONFIGS = {
+  movingSource: {
+    id: 'movingSource',
+    worldWidth: 360,
+    worldHeight: 190,
+    speedOfSound: 340,
+    sourceFreq: 440,
+    sourceSpeed: 95,
+    listenerSpeed: 0,
+    windSpeed: 0,
+    offsetY: 22,
+    sourceStartX: -145,
+    listenerStartX: 20,
+    emissionRate: 11
+  },
+  movingListener: {
+    id: 'movingListener',
+    worldWidth: 360,
+    worldHeight: 190,
+    speedOfSound: 340,
+    sourceFreq: 440,
+    sourceSpeed: 0,
+    listenerSpeed: 85,
+    windSpeed: 0,
+    offsetY: 18,
+    sourceStartX: 0,
+    listenerStartX: -140,
+    emissionRate: 11
+  },
+  bothMoving: {
+    id: 'bothMoving',
+    worldWidth: 360,
+    worldHeight: 190,
+    speedOfSound: 340,
+    sourceFreq: 440,
+    sourceSpeed: 70,
+    listenerSpeed: -60,
+    windSpeed: 30,
+    offsetY: 20,
+    sourceStartX: -135,
+    listenerStartX: 135,
+    emissionRate: 11
+  },
+  supersonic: {
+    id: 'supersonic',
+    worldWidth: 420,
+    worldHeight: 220,
+    speedOfSound: 340,
+    sourceFreq: 380,
+    sourceSpeed: 442,
+    listenerSpeed: 0,
+    windSpeed: 0,
+    offsetY: 42,
+    sourceStartX: -175,
+    listenerStartX: 35,
+    emissionRate: 14
+  },
+  comparison: {
+    id: 'comparison',
+    worldWidth: 360,
+    worldHeight: 190,
+    speedOfSound: 340,
+    sourceFreq: 440,
+    sourceSpeed: 120,
+    listenerSpeed: 0,
+    windSpeed: 0,
+    offsetY: 0,
+    sourceStartX: -130,
+    listenerStartX: 40,
+    emissionRate: 12
+  }
+};
+
+const DOPPLER_PRESETS = [
+  { id: 'ambulance', label: '구급차 통과 (95 m/s)', scenario: 'movingSource', sourceFreq: 520, sourceSpeed: 95, listenerSpeed: 0, windSpeed: 0, offsetY: 20 },
+  { id: 'onAxis', label: '일직선 접근·후퇴 (0 m)', scenario: 'movingSource', sourceFreq: 440, sourceSpeed: 85, listenerSpeed: 0, windSpeed: 0, offsetY: 0 },
+  { id: 'runToward', label: '청취자 접근 (+102 m/s)', scenario: 'movingListener', sourceFreq: 440, sourceSpeed: 0, listenerSpeed: 102, windSpeed: 0, offsetY: 12 },
+  { id: 'headOn', label: '정면 교차 (+75 / -75)', scenario: 'bothMoving', sourceFreq: 440, sourceSpeed: 75, listenerSpeed: -75, windSpeed: 0, offsetY: 16 },
+  { id: 'mach13', label: '초음속 마하 1.3 (442 m/s)', scenario: 'supersonic', sourceFreq: 380, sourceSpeed: 442, listenerSpeed: 0, windSpeed: 0, offsetY: 42 },
+  { id: 'mach18', label: '초음속 마하 1.8 (612 m/s)', scenario: 'supersonic', sourceFreq: 380, sourceSpeed: 612, listenerSpeed: 0, windSpeed: 0, offsetY: 42 }
+];
+
+function speedOfSoundFromTemp(tempC = 15) {
+  return 331.3 + 0.606 * tempC;
+}
+
+/**
+ * Exact 2D retarded-time Doppler solver in a moving medium (windSpeed along +x).
+ * Source moves along y=0 at speed sourceSpeed; listener moves along y=offsetY at speed listenerSpeed.
+ */
+function evaluateDopplerInstant({
+  sourceX,
+  listenerX,
+  offsetY = 0,
+  sourceSpeed = 0,
+  listenerSpeed = 0,
+  windSpeed = 0,
+  speedOfSound = 340,
+  sourceFreq = 440
+}) {
+  const c = Math.max(40, speedOfSound);
+  const f0 = Math.max(40, sourceFreq);
+  const us = sourceSpeed - windSpeed;
+  const uo = listenerSpeed - windSpeed;
+  const dx = listenerX - sourceX;
+  const dy = offsetY;
+  const distSq = dx * dx + dy * dy;
+  const dist = Math.sqrt(distSq);
+
+  const du = dx * us; // dot(d, u_s) since u_s = (us, 0)
+  const a = c * c - us * us;
+  const mach = Math.abs(us) / c;
+  const isSupersonic = Math.abs(us) >= c;
+
+  let delays = [];
+  let inMachCone = true;
+  let onShockBoundary = false;
+
+  if (dist < 1e-6) {
+    delays = [0];
+  } else if (Math.abs(a) < 1e-4) {
+    // Exactly Mach 1 relative to medium: -2*(du)*Delta - distSq = 0
+    if (du < -1e-6) {
+      delays = [-distSq / (2 * du)];
+    } else {
+      inMachCone = false;
+    }
+  } else if (a > 0) {
+    // Subsonic: always unique causal delay > 0
+    const disc = du * du + a * distSq;
+    const delta = (du + Math.sqrt(Math.max(0, disc))) / a;
+    if (delta >= 0) delays = [delta];
+  } else {
+    // Supersonic (|us| > c, a < 0): inside trailing cone iff du < 0 and discriminant >= 0
+    const disc = du * du + a * distSq;
+    if (du >= 0 || disc < 0) {
+      inMachCone = false;
+    } else {
+      const sqrtDisc = Math.sqrt(disc);
+      // Since a < 0: (-du +/- sqrtDisc) / (-a) gives two positive delays
+      const d1 = (du + sqrtDisc) / a;
+      const d2 = (du - sqrtDisc) / a;
+      if (d1 >= 0) delays.push(d1);
+      if (d2 >= 0 && Math.abs(d2 - d1) > 1e-6) delays.push(d2);
+      onShockBoundary = disc < Math.abs(a) * 6;
+    }
+  }
+
+  if (delays.length === 0) {
+    return {
+      observedFreq: 0,
+      freqRatio: 0,
+      lambdaFront: c > us ? Math.max(0.01, (c - us) / f0) : 0,
+      lambdaRear: (c + us) / f0,
+      lambdaMedium: c / f0,
+      lambdaLocal: 0,
+      mach,
+      machAngleDeg: mach > 1 ? (Math.asin(1 / mach) * 180) / Math.PI : 90,
+      cosTheta: dist > 1e-6 ? -dx / dist : 0,
+      distance: dist,
+      acousticPath: dist,
+      inMachCone: false,
+      isSupersonic,
+      sonicBoomIntensity: 0,
+      pan: Math.max(-0.9, Math.min(0.9, -dx / 120)),
+      arrivals: []
+    };
+  }
+
+  // Primary arrival: shortest delay (most recently emitted wavefront arriving now)
+  delays.sort((p, q) => p - q);
+  const arrivals = delays.map((delta) => {
+    const rx = dx + us * delta;
+    const ry = dy;
+    const pathLen = Math.max(1e-6, c * delta);
+    const nx = dist < 1e-6 ? 1 : rx / pathLen;
+    const ny = dist < 1e-6 ? 0 : ry / pathLen;
+
+    const usDotN = us * nx;
+    const uoDotN = uo * nx;
+    const denom = c - usDotN;
+    const numer = Math.max(0, c - uoDotN);
+    let ratio;
+    if (Math.abs(denom) < 4) {
+      ratio = Math.min(6, numer / 4);
+    } else if (denom < 0) {
+      // Receding side of second arrival inside Mach cone
+      ratio = Math.abs(numer / denom);
+    } else {
+      ratio = numer / denom;
+    }
+    return {
+      delay: delta,
+      nx,
+      ny,
+      acousticPath: pathLen,
+      ratio: Math.min(6, ratio),
+      freq: f0 * Math.min(6, ratio)
+    };
+  });
+
+  const primary = arrivals[0];
+  const machAngleDeg = mach > 1 ? (Math.asin(Math.min(1, 1 / mach)) * 180) / Math.PI : 90;
+
+  // Wavelength ahead & behind source in stationary air (along axis, adjusted for wind along x)
+  const lambdaFront = us < c ? (c - us) / f0 : 0;
+  const lambdaRear = (c + us) / f0;
+  const lambdaAtListener = (c - us * primary.nx) / f0;
+
+  // Sonic boom spike near the Mach cone envelope
+  let sonicBoomIntensity = 0;
+  if (isSupersonic && inMachCone) {
+    const machSin = 1 / Math.max(1.0001, mach);
+    const machTan = machSin / Math.sqrt(Math.max(1e-6, 1 - machSin * machSin));
+    const coneY = Math.abs(dx) * machTan;
+    const coneDiff = Math.abs(Math.abs(dy) - coneY);
+    if (dx < 0 && coneDiff < 9) {
+      sonicBoomIntensity = Math.max(0, 1 - coneDiff / 9);
+    }
+  }
+
+  return {
+    observedFreq: primary.freq,
+    freqRatio: primary.ratio,
+    lambdaFront,
+    lambdaRear,
+    lambdaMedium: c / f0,
+    lambdaLocal: Math.max(0.01, lambdaAtListener),
+    mach,
+    machAngleDeg,
+    cosTheta: primary.nx,
+    distance: dist,
+    acousticPath: primary.acousticPath,
+    inMachCone,
+    isSupersonic,
+    onShockBoundary,
+    sonicBoomIntensity,
+    pan: Math.max(-0.9, Math.min(0.9, (sourceX - listenerX) / 110)),
+    arrivals
+  };
+}
+
+function createSimulationState(scenarioId = 'movingSource', overrides = {}) {
+  const cfg = SCENARIO_CONFIGS[scenarioId] || SCENARIO_CONFIGS.movingSource;
+  const state = {
+    scenario: cfg.id,
+    worldWidth: cfg.worldWidth,
+    worldHeight: cfg.worldHeight,
+    speedOfSound: overrides.speedOfSound ?? cfg.speedOfSound,
+    sourceFreq: overrides.sourceFreq ?? cfg.sourceFreq,
+    sourceSpeed: overrides.sourceSpeed ?? cfg.sourceSpeed,
+    listenerSpeed: overrides.listenerSpeed ?? cfg.listenerSpeed,
+    windSpeed: overrides.windSpeed ?? cfg.windSpeed,
+    offsetY: overrides.offsetY ?? cfg.offsetY,
+    emissionRate: cfg.emissionRate,
+    t: 0,
+    running: true,
+    playbackRate: 0.28,
+    wrapWorld: true,
+    showVectors: true,
+    showMachCone: true,
+    showWaveNormals: true,
+    soundEnabled: false,
+    soundMode: 'siren',
+    sourceX: overrides.sourceStartX ?? cfg.sourceStartX,
+    listenerX: overrides.listenerStartX ?? cfg.listenerStartX,
+    wavefronts: [],
+    emitAccumulator: 0,
+    history: [],
+    historyTimer: 0,
+    boomFlash: 0,
+    wasInCone: false
+  };
+
+  // Seed initial wavefronts so the canvas has rich structure immediately upon load
+  seedInitialWavefronts(state);
+  recordHistoryPoint(state);
+  return state;
+}
+
+function seedInitialWavefronts(state) {
+  state.wavefronts = [];
+  const stepDt = 1 / state.emissionRate;
+  const maxAge = (state.worldWidth * 0.72) / Math.max(80, state.speedOfSound);
+  const steps = Math.min(18, Math.floor(maxAge / stepDt));
+  for (let i = steps; i >= 1; i--) {
+    const age = i * stepDt;
+    const x = state.sourceX - state.sourceSpeed * age + state.windSpeed * age;
+    const r = state.speedOfSound * age;
+    if (r > 0) {
+      state.wavefronts.push({
+        x,
+        y: 0,
+        r,
+        age,
+        index: steps - i
+      });
+    }
+  }
+}
+
+function recordHistoryPoint(state) {
+  const metrics = evaluateDopplerInstant({
+    sourceX: state.sourceX,
+    listenerX: state.listenerX,
+    offsetY: state.offsetY,
+    sourceSpeed: state.sourceSpeed,
+    listenerSpeed: state.listenerSpeed,
+    windSpeed: state.windSpeed,
+    speedOfSound: state.speedOfSound,
+    sourceFreq: state.sourceFreq
+  });
+  state.history.push({
+    t: state.t,
+    observedFreq: metrics.observedFreq,
+    sourceFreq: state.sourceFreq,
+    inMachCone: metrics.inMachCone,
+    boom: metrics.sonicBoomIntensity
+  });
+  if (state.history.length > 220) {
+    state.history.shift();
+  }
+  return metrics;
+}
+
+function stepSimulation(state, realDt) {
+  const simDt = Math.min(0.05, Math.max(0, realDt)) * state.playbackRate;
+  if (simDt <= 0) return null;
+
+  state.t += simDt;
+  state.sourceX += state.sourceSpeed * simDt;
+  state.listenerX += state.listenerSpeed * simDt;
+
+  const halfW = state.worldWidth * 0.52;
+  let wrapped = false;
+  if (state.wrapWorld) {
+    if (state.sourceSpeed > 0 && state.sourceX > halfW) {
+      state.sourceX = -halfW;
+      wrapped = true;
+    } else if (state.sourceSpeed < 0 && state.sourceX < -halfW) {
+      state.sourceX = halfW;
+      wrapped = true;
+    }
+    if (state.listenerSpeed > 0 && state.listenerX > halfW) {
+      state.listenerX = -halfW;
+    } else if (state.listenerSpeed < 0 && state.listenerX < -halfW) {
+      state.listenerX = halfW;
+    }
+  }
+
+  // Update existing wavefronts (drift with wind + expand at speedOfSound)
+  const maxR = state.worldWidth * 1.15;
+  for (let i = state.wavefronts.length - 1; i >= 0; i--) {
+    const wf = state.wavefronts[i];
+    wf.x += state.windSpeed * simDt;
+    wf.r += state.speedOfSound * simDt;
+    wf.age += simDt;
+    if (wf.r > maxR) {
+      state.wavefronts.splice(i, 1);
+    }
+  }
+
+  if (wrapped) {
+    state.wavefronts = state.wavefronts.filter((wf) => wf.r < state.worldWidth * 0.42);
+  }
+
+  // Emit periodic wavefront rings
+  const emitInterval = 1 / Math.max(3, Math.min(28, state.emissionRate * (state.sourceFreq / 440)));
+  state.emitAccumulator += simDt;
+  let guard = 0;
+  while (state.emitAccumulator >= emitInterval && guard < 8) {
+    state.emitAccumulator -= emitInterval;
+    const lag = state.emitAccumulator;
+    state.wavefronts.push({
+      x: state.sourceX - (state.sourceSpeed - state.windSpeed) * lag,
+      y: 0,
+      r: state.speedOfSound * lag,
+      age: lag
+    });
+    guard += 1;
+  }
+
+  state.historyTimer += simDt;
+  let metrics = null;
+  if (state.historyTimer >= 0.015) {
+    state.historyTimer = 0;
+    metrics = recordHistoryPoint(state);
+  } else {
+    metrics = evaluateDopplerInstant({
+      sourceX: state.sourceX,
+      listenerX: state.listenerX,
+      offsetY: state.offsetY,
+      sourceSpeed: state.sourceSpeed,
+      listenerSpeed: state.listenerSpeed,
+      windSpeed: state.windSpeed,
+      speedOfSound: state.speedOfSound,
+      sourceFreq: state.sourceFreq
+    });
+  }
+
+  // Trigger boom pulse when entering Mach cone from outside
+  if (metrics.isSupersonic && metrics.inMachCone && !state.wasInCone) {
+    state.boomFlash = 1;
+  } else {
+    state.boomFlash = Math.max(0, state.boomFlash - realDt * 2.5);
+  }
+  state.wasInCone = metrics.inMachCone;
+
+  return metrics;
+}
+
+const SCENARIO_EXPLANATIONS = {
+  movingSource: {
+    kicker: '01 · 음원 이동 (구급차 통과)',
+    title: '음원이 움직이면 진행 방향의 파장은 짧아지고 뒤쪽은 길어진다',
+    caption: '파면은 이미 매질 속 음속 v로 퍼지고 있지만, 다음 파면이 더 앞선 위치에서 방출되어 앞쪽 파면 간격 λ′이 (v - v_s)/f₀로 촘촘해집니다.',
+    formula: "f' = f₀ · [ v / (v ∓ v_s cos θ) ],   λ_앞 = (v - v_s)/f₀",
+    story: '청취자가 도로에서 조금 떨어져(y 오프셋) 있으면, 음원이 지나갈 때 cos θ가 +1에서 -1로 연속 변하며 "위잉—웅" 하고 음높이가 매끄럽게 낮아집니다.'
+  },
+  movingListener: {
+    kicker: '02 · 청취자 이동 (관측자 달리기)',
+    title: '청취자만 움직이면 공기 중 파장 λ는 그대로이고 단위 시간당 만나는 파면 수만 변한다',
+    caption: '음원은 정지해 있으므로 동심원 파면 간격(λ = v/f₀)은 변하지 않지만, 청취자의 상대 속력이 v ± v_o가 되어 진동수가 f₀(v ± v_o)/v로 달라집니다.',
+    formula: "f' = f₀ · [ (v ± v_o cos θ) / v ],   λ = v / f₀ (일정)",
+    story: '음원 이동과 청취자 이동은 같은 상대속도라도 분모 vs 분자 위치가 달라 진동수 식이 미세하게 다릅니다(특히 고속일수록 차이 확대).'
+  },
+  bothMoving: {
+    kicker: '03 · 쌍방 이동 & 바람 효과',
+    title: '일반 도플러 공식과 매질(바람) 이동의 갈릴레이 변환',
+    caption: '공기 자체가 속도 v_w로 흐르면 모든 파면의 중심이 바람을 따라 이동합니다. 음원과 청취자가 같은 속도로 나란히 달리면 바람이 불어도 f′ = f₀입니다.',
+    formula: "f' = f₀ · [ (v + v_w·n̂ - v_o·n̂) / (v + v_w·n̂ - v_s·n̂) ]",
+    story: '청취자와 음원이 마주 보고 달리면 양쪽 효과가 모두 더해져 큰 청색 편이(고음)가 나타나며, 같은 속도로 동행하면 도플러 이동이 0이 됩니다.'
+  },
+  supersonic: {
+    kicker: '04 · 음속 돌파 · 마하 콘 (소닉 붐)',
+    title: '음원 속력이 음속 이상이면 파면들이 겹쳐 원뿔 충격파(마하 콘)를 만든다',
+    caption: '전투기(M = v_s/v ≥ 1) 앞쪽은 아직 소리가 도달하지 않아 고요하며, 꼭짓점 반각 sin μ = 1/M인 마하 콘 경계가 스칠 때 강한 충격음(소닉 붐)이 발생합니다.',
+    formula: 'M = v_s / v,   sin μ = v / v_s = 1 / M',
+    story: '전투기가 청취자 머리 위를 막 지나간 뒤 마하 콘이 청취자를 휩쓸고 지나갈 때 캔버스 충격파 경고와 붐(Boom) 사운드가 울립니다.'
+  },
+  comparison: {
+    kicker: '05 · 접근·정지·후퇴 & 파동 편이 비교',
+    title: '같은 속력이라도 음원 이동(파장 변화)과 청취자 이동(상대속도 변화)은 다르다',
+    caption: '고속일수록 1/(1 - β)와 (1 + β)의 비대칭이 뚜렷해집니다. 천문학 적색·청색 편이와 도플러 레이더 속도 측정의 핵심 원리입니다.',
+    formula: 'Δf / f₀ ≈ ±v_상대 / v   (v_상대 ≪ v일 때 선형 근사)',
+    story: '그래프에서 실시간 f′(t) 곡선과 기준선 f₀를 비교하고, 아래 비교표에서 음원 이동 vs 청취자 이동의 차이를 정량적으로 확인하세요.'
+  }
+};
+
+const QUIZ_ITEMS = [
+  {
+    q: '정지한 사이렌을 향해 청취자가 속력 v_o로 달려갈 때, 공기 중 음파의 파장 λ는 어떻게 변할까요?',
+    options: [
+      '변하지 않고 정지 음원의 파장 v/f₀ 그대로 유지된다',
+      'v_o만큼 짧아져 (v - v_o)/f₀가 된다',
+      '더 길어져 (v + v_o)/f₀가 된다',
+      '청취자의 속력이 음속의 절반이면 파장도 절반이 된다'
+    ],
+    answer: 0,
+    explain: '파면은 음원이 방출한 뒤 공기를 따라 퍼지므로, 청취자가 움직여도 공기 중 파장 λ = v/f₀은 바뀌지 않고 관측자의 단위 시간당 파면 교차 횟수만 늘어납니다.'
+  },
+  {
+    q: '음속 v = 340 m/s일 때, 440 Hz 음원이 정지한 청취자를 향해 v_s = 68 m/s로 일직선 접근하면 관측 진동수는?',
+    options: ['528 Hz', '550 Hz', '367 Hz', '440 Hz'],
+    answer: 1,
+    explain: "f' = f₀ · v / (v - v_s) = 440 × 340 / (340 - 68) = 440 × 340 / 272 = 550 Hz입니다."
+  },
+  {
+    q: '음원과 청취자가 서로 같은 속도(예: 둘 다 +50 m/s)로 이동할 때 바람(v_w = +30 m/s)이 불면 관측 진동수는?',
+    options: [
+      '바람 때문에 더 높아진다',
+      '바람 때문에 더 낮아진다',
+      '원래 진동수 f₀와 정확히 같다',
+      '공기 온도에 관계없이 0이 된다'
+    ],
+    answer: 2,
+    explain: '매질(바람) 기준 음원 속도 (v_s - v_w)와 청취자 속도 (v_o - v_w)가 서로 같으므로 분자와 분모의 v + v_w - v_s가 약분되어 f′ = f₀가 됩니다.'
+  },
+  {
+    q: '마하수 M = 2.0으로 비행하는 초음속 비행기가 만드는 마하 콘의 반각 μ는?',
+    options: ['15°', '30°', '45°', '60°'],
+    answer: 1,
+    explain: 'sin μ = 1 / M = 1 / 2 = 0.5이므로 마하 각 μ = 30°입니다.'
+  },
+  {
+    q: '도로 옆에 서 있는 사람 앞을 구급차가 통과할 때, 1차원 일직선 충돌 상황과 달리 음높이가 서서히 떨어지는 이유는?',
+    options: [
+      '공기 저항으로 음속이 계속 바뀌기 때문에',
+      '시선 방향 속도 성분 v_s cos θ가 +v_s에서 0을 거쳐 -v_s로 연속 변하기 때문에',
+      '사이렌의 배터리 전압이 순간적으로 낮아지기 때문에',
+      '청취자의 귀에서 파장이 증폭되기 때문에'
+    ],
+    answer: 1,
+    explain: '도로와 수직 오프셋 y가 있으면 가장 가까울 때(음향 도달각 θ = 90°) cos θ = 0이 되어 순간적으로 f′ = f₀를 지나며 부드럽게 변합니다.'
+  }
+];
+
+class DopplerRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+  }
+
+  getPalette(theme) {
+    if (theme === 'light') {
+      return {
+        bg: '#f1f5fb',
+        grid: 'rgba(20, 32, 88, 0.08)',
+        track: 'rgba(20, 32, 88, 0.18)',
+        wave: 'rgba(31, 27, 141, 0.42)',
+        waveAccent: 'rgba(37, 99, 235, 0.55)',
+        mach: '#dc2626',
+        ray: 'rgba(13, 148, 136, 0.65)',
+        sourceFill: '#2563eb',
+        sourceGlow: 'rgba(37, 99, 235, 0.28)',
+        listenerFill: '#0f766e',
+        highPitch: '#2563eb',
+        lowPitch: '#dc2626',
+        neutralPitch: '#475569',
+        text: '#0f172a',
+        muted: '#475569',
+        badgeBg: 'rgba(255, 255, 255, 0.92)',
+        badgeBorder: 'rgba(20, 32, 88, 0.2)',
+        wind: 'rgba(14, 116, 144, 0.45)'
+      };
+    }
+    return {
+      bg: '#081022',
+      grid: 'rgba(96, 165, 223, 0.09)',
+      track: 'rgba(148, 163, 184, 0.25)',
+      wave: 'rgba(96, 165, 223, 0.46)',
+      waveAccent: 'rgba(125, 211, 252, 0.65)',
+      mach: '#f87171',
+      ray: 'rgba(52, 211, 153, 0.58)',
+      sourceFill: '#60a5df',
+      sourceGlow: 'rgba(96, 165, 223, 0.42)',
+      listenerFill: '#34d399',
+      highPitch: '#60a5fa',
+      lowPitch: '#fb7185',
+      neutralPitch: '#cbd5e1',
+      text: '#f8fafc',
+      muted: '#94a3b8',
+      badgeBg: 'rgba(13, 22, 48, 0.9)',
+      badgeBorder: 'rgba(96, 165, 223, 0.35)',
+      wind: 'rgba(56, 189, 248, 0.38)'
+    };
+  }
+
+  resizeIfNeeded() {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const targetW = Math.max(320, Math.round(rect.width * dpr));
+    const targetH = Math.max(260, Math.round(rect.height * dpr));
+    if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+      this.canvas.width = targetW;
+      this.canvas.height = targetH;
+    }
+    return { w: this.canvas.width, h: this.canvas.height, dpr };
+  }
+
+  drawArrow(ctx, x1, y1, dx, dy, color, label) {
+    const len = Math.hypot(dx, dy);
+    if (len < 2) return;
+    const ux = dx / len;
+    const uy = dy / len;
+    const head = 8;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 + dx, y1 + dy);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x1 + dx, y1 + dy);
+    ctx.lineTo(x1 + dx - ux * head + uy * (head * 0.52), y1 + dy - uy * head - ux * (head * 0.52));
+    ctx.lineTo(x1 + dx - ux * head - uy * (head * 0.52), y1 + dy - uy * head + ux * (head * 0.52));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.font = 'bold 11px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x1 + dx * 0.5, y1 + dy * 0.5 - 8);
+    }
+    ctx.restore();
+  }
+
+  render(state, metrics, theme = 'dark') {
+    const { w, h, dpr } = this.resizeIfNeeded();
+    const ctx = this.ctx;
+    const pal = this.getPalette(theme);
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const cssW = w / dpr;
+    const cssH = h / dpr;
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    // Sonic boom ambient flash
+    if (state.boomFlash > 0.02) {
+      ctx.fillStyle = `rgba(248, 113, 113, ${state.boomFlash * 0.16})`;
+      ctx.fillRect(0, 0, cssW, cssH);
+    }
+
+    const scale = Math.min(cssW / state.worldWidth, cssH / state.worldHeight);
+    const cx = cssW * 0.5;
+    const cy = cssH * 0.52;
+    const toPx = (wx, wy) => ({ x: cx + wx * scale, y: cy + wy * scale });
+
+    // Background coordinate grid (every 25 m)
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    const gridStep = 25;
+    for (let wx = -Math.ceil(state.worldWidth / 2 / gridStep) * gridStep; wx <= state.worldWidth / 2; wx += gridStep) {
+      const p = toPx(wx, 0);
+      ctx.beginPath();
+      ctx.moveTo(p.x, 0);
+      ctx.lineTo(p.x, cssH);
+      ctx.stroke();
+    }
+    for (let wy = -Math.ceil(state.worldHeight / 2 / gridStep) * gridStep; wy <= state.worldHeight / 2; wy += gridStep) {
+      const p = toPx(0, wy);
+      ctx.beginPath();
+      ctx.moveTo(0, p.y);
+      ctx.lineTo(cssW, p.y);
+      ctx.stroke();
+    }
+
+    // Wind streaks if windSpeed != 0
+    if (Math.abs(state.windSpeed) > 1) {
+      ctx.save();
+      ctx.strokeStyle = pal.wind;
+      ctx.lineWidth = 1.4;
+      const windDir = Math.sign(state.windSpeed);
+      const drift = ((state.t * state.windSpeed * 2.2) % 80 + 80) % 80;
+      for (let row = 0; row < 4; row++) {
+        const py = cssH * (0.14 + row * 0.24);
+        for (let x = -40 + drift; x < cssW + 40; x += 110) {
+          ctx.beginPath();
+          ctx.moveTo(x - 16 * windDir, py);
+          ctx.lineTo(x + 16 * windDir, py);
+          ctx.lineTo(x + 10 * windDir, py - 4);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Tracks for source (y=0) and listener (y=offsetY)
+    const srcTrackY = toPx(0, 0).y;
+    const obsTrackY = toPx(0, state.offsetY).y;
+    ctx.save();
+    ctx.setLineDash([5, 6]);
+    ctx.strokeStyle = pal.track;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, srcTrackY);
+    ctx.lineTo(cssW, srcTrackY);
+    if (Math.abs(state.offsetY) > 2) {
+      ctx.moveTo(0, obsTrackY);
+      ctx.lineTo(cssW, obsTrackY);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Expanding circular wavefronts
+    for (let i = 0; i < state.wavefronts.length; i++) {
+      const wf = state.wavefronts[i];
+      const p = toPx(wf.x, wf.y);
+      const rPx = wf.r * scale;
+      if (rPx < 2) continue;
+      const alpha = Math.max(0.08, 1 - wf.r / (state.worldWidth * 0.85));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rPx, 0, Math.PI * 2);
+      ctx.strokeStyle = i % 3 === 0 ? pal.waveAccent : pal.wave;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = i === state.wavefronts.length - 1 ? 2.2 : 1.4;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    const srcPx = toPx(state.sourceX, 0);
+    const obsPx = toPx(state.listenerX, state.offsetY);
+
+    // Supersonic Mach cone tangent lines
+    if (state.showMachCone && metrics.mach >= 1.001) {
+      const sinMu = 1 / metrics.mach;
+      const mu = Math.asin(sinMu);
+      const dir = Math.sign(state.sourceSpeed - state.windSpeed) || 1;
+      const rayLen = cssW * 1.15;
+      const cosMu = Math.cos(mu);
+      const sinM = Math.sin(mu);
+
+      ctx.save();
+      // Shaded Mach cone interior
+      ctx.beginPath();
+      ctx.moveTo(srcPx.x, srcPx.y);
+      ctx.lineTo(srcPx.x - dir * rayLen * cosMu, srcPx.y - rayLen * sinM);
+      ctx.lineTo(srcPx.x - dir * rayLen * cosMu, srcPx.y + rayLen * sinM);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(248, 113, 113, 0.08)';
+      ctx.fill();
+
+      ctx.strokeStyle = pal.mach;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(srcPx.x, srcPx.y);
+      ctx.lineTo(srcPx.x - dir * rayLen * cosMu, srcPx.y - rayLen * sinM);
+      ctx.moveTo(srcPx.x, srcPx.y);
+      ctx.lineTo(srcPx.x - dir * rayLen * cosMu, srcPx.y + rayLen * sinM);
+      ctx.stroke();
+
+      // Angle label mu positioned cleanly away from the v_s arrow
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.mach;
+      ctx.font = 'bold 11px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        `마하 콘 (M=${metrics.mach.toFixed(2)}, μ=${metrics.machAngleDeg.toFixed(1)}°)`,
+        Math.max(90, Math.min(cssW - 90, srcPx.x - dir * 92)),
+        Math.max(24, srcPx.y - 54)
+      );
+      ctx.restore();
+    }
+
+    // Acoustic propagation ray / line-of-sight vector from emission point
+    if (state.showWaveNormals && metrics.arrivals.length > 0) {
+      const p0 = metrics.arrivals[0];
+      const emitX = state.listenerX - p0.nx * p0.acousticPath;
+      const emitY = state.offsetY - p0.ny * p0.acousticPath;
+      const emitPx = toPx(emitX, emitY);
+      ctx.save();
+      ctx.strokeStyle = pal.ray;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(emitPx.x, emitPx.y);
+      ctx.lineTo(obsPx.x, obsPx.y);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.ray;
+      ctx.beginPath();
+      ctx.arc(emitPx.x, emitPx.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Source entity (Ambulance / Jet / Speaker)
+    ctx.save();
+    ctx.translate(srcPx.x, srcPx.y);
+    if (metrics.mach >= 1) {
+      const dir = Math.sign(state.sourceSpeed) || 1;
+      ctx.scale(dir, 1);
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.moveTo(18, 0);
+      ctx.lineTo(-14, -10);
+      ctx.lineTo(-9, 0);
+      ctx.lineTo(-14, 10);
+      ctx.closePath();
+      ctx.fill();
+    } else if (Math.abs(state.sourceSpeed) > 1) {
+      const dir = Math.sign(state.sourceSpeed) || 1;
+      ctx.scale(dir, 1);
+      // Sleek ambulance/wave-emitter chassis
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = pal.sourceGlow;
+      ctx.fillStyle = pal.sourceFill;
+      ctx.beginPath();
+      ctx.roundRect(-16, -9, 32, 18, 5);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Red cross & pulsing siren beacon
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-10, -2.5, 9, 5);
+      ctx.fillRect(-8, -4.5, 5, 9);
+      const pulse = Math.sin(state.t * 28) > 0;
+      ctx.fillStyle = pulse ? '#ef4444' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(7, -9, 4, Math.PI, 0);
+      ctx.fill();
+    } else {
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = pal.sourceGlow;
+      ctx.fillStyle = pal.sourceFill;
+      ctx.beginPath();
+      ctx.arc(0, 0, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Source velocity arrow + label
+    if (state.showVectors && Math.abs(state.sourceSpeed) > 1) {
+      const vxPx = (state.sourceSpeed / state.speedOfSound) * 62;
+      this.drawArrow(ctx, srcPx.x, srcPx.y - 20, vxPx, 0, pal.sourceFill, `v_s=${state.sourceSpeed} m/s`);
+    }
+
+    // Listener entity (Observer receiver)
+    const pitchColor =
+      !metrics.inMachCone
+        ? pal.muted
+        : metrics.freqRatio > 1.02
+          ? pal.highPitch
+          : metrics.freqRatio < 0.98
+            ? pal.lowPitch
+            : pal.neutralPitch;
+
+    ctx.save();
+    ctx.translate(obsPx.x, obsPx.y);
+    ctx.fillStyle = pal.listenerFill;
+    ctx.beginPath();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 13.5, Math.PI * 0.85, Math.PI * 0.15, false);
+    ctx.stroke();
+    ctx.restore();
+
+    if (state.showVectors && Math.abs(state.listenerSpeed) > 1) {
+      const voPx = (state.listenerSpeed / state.speedOfSound) * 62;
+      this.drawArrow(ctx, obsPx.x, obsPx.y + 24, voPx, 0, pal.listenerFill, `v_o=${state.listenerSpeed} m/s`);
+    }
+
+    // Listener live pitch pill
+    const badgeText = metrics.inMachCone
+      ? `청취자 f′ = ${metrics.observedFreq.toFixed(1)} Hz`
+      : '청취자 (마하 콘 밖 · 무음)';
+    ctx.save();
+    ctx.font = 'bold 11.5px "Gmarket Sans", ui-monospace, sans-serif';
+    const tw = ctx.measureText(badgeText).width + 18;
+    const bx = Math.max(8, Math.min(cssW - tw - 8, obsPx.x - tw / 2));
+    const by = obsPx.y + (state.offsetY >= 0 ? 32 : -48);
+    ctx.fillStyle = pal.badgeBg;
+    ctx.strokeStyle = pitchColor;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, tw, 24, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pitchColor;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badgeText, bx + tw / 2, by + 12.5);
+    ctx.restore();
+
+    // Scale bar & sonic boom toast
+    const barPx = 50 * scale;
+    ctx.save();
+    ctx.strokeStyle = pal.muted;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(16, cssH - 18);
+    ctx.lineTo(16 + barPx, cssH - 18);
+    ctx.moveTo(16, cssH - 22);
+    ctx.lineTo(16, cssH - 14);
+    ctx.moveTo(16 + barPx, cssH - 22);
+    ctx.lineTo(16 + barPx, cssH - 14);
+    ctx.stroke();
+    ctx.fillStyle = pal.muted;
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.fillText('50 m', 16 + barPx + 8, cssH - 14);
+
+    if (state.boomFlash > 0.08) {
+      ctx.fillStyle = pal.mach;
+      ctx.font = 'bold 14px "Gmarket Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('💥 SONIC BOOM · 충격파 통과!', cssW - 18, 28);
+    }
+    ctx.restore();
+
+    ctx.restore();
+  }
+}
+
+function renderFrequencyPlot(canvas, state, metrics, theme = 'dark') {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(260, Math.round(rect.width * dpr));
+  const h = Math.max(130, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+
+  const isLight = theme === 'light';
+  const bg = isLight ? '#f8fafc' : '#081022';
+  const grid = isLight ? 'rgba(20, 32, 88, 0.1)' : 'rgba(96, 165, 223, 0.12)';
+  const baseLine = isLight ? '#64748b' : '#94a3b8';
+  const curveColor = isLight ? '#2563eb' : '#60a5df';
+  const text = isLight ? '#0f172a' : '#e2e8f0';
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const cssW = w / dpr;
+  const cssH = h / dpr;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  const padL = 48;
+  const padR = 14;
+  const padT = 18;
+  const padB = 22;
+  const pw = cssW - padL - padR;
+  const ph = cssH - padT - padB;
+
+  const f0 = state.sourceFreq;
+  const maxObserved = state.history.reduce((m, pt) => Math.max(m, pt.observedFreq), f0 * 1.35);
+  const yMax = Math.max(f0 * 1.45, maxObserved * 1.1);
+  const yMin = 0;
+
+  ctx.strokeStyle = grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const yy = padT + (ph * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(padL, yy);
+    ctx.lineTo(padL + pw, yy);
+    ctx.stroke();
+  }
+
+  // Baseline f0
+  const yF0 = padT + ph * (1 - (f0 - yMin) / (yMax - yMin));
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = baseLine;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(padL, yF0);
+  ctx.lineTo(padL + pw, yF0);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = baseLine;
+  ctx.font = '10px ui-monospace, Consolas, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText(`f₀ ${Math.round(f0)}`, padL - 6, yF0 + 3);
+  ctx.fillText(`${Math.round(yMax)}`, padL - 6, padT + 4);
+  ctx.fillText('0 Hz', padL - 6, padT + ph + 3);
+
+  // Observed frequency curve
+  if (state.history.length > 1) {
+    ctx.beginPath();
+    state.history.forEach((pt, idx) => {
+      const px = padL + (idx / Math.max(1, state.history.length - 1)) * pw;
+      const py = padT + ph * (1 - (pt.observedFreq - yMin) / (yMax - yMin));
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.strokeStyle = curveColor;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = text;
+  ctx.font = 'bold 11px "Gmarket Sans", sans-serif';
+  ctx.textAlign = 'left';
+  const curLabel = metrics.inMachCone
+    ? `현재 관측 진동수 f′ = ${metrics.observedFreq.toFixed(1)} Hz`
+    : '충격파 전방: 무음 구간';
+  ctx.fillText(curLabel, padL + 4, 13);
+
+  ctx.restore();
+}
+
+
+const $ = (id) => document.getElementById(id);
+
+const canvas = $('doppler-canvas');
+const plotCanvas = $('doppler-plot');
+const renderer = new DopplerRenderer(canvas);
+
+const NOTE_STORAGE_KEY = 'arcadia_doppler_notes_v1';
+let state = createSimulationState('movingSource');
+let theme = 'dark';
+let rafId = null;
+let lastFrameTime = null;
+let audioEngine = null;
+let dragWhich = null;
+
+function createAudioEngine() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  const ctx = new AudioCtx();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 2200;
+
+  let panner = null;
+  if (ctx.createStereoPanner) {
+    panner = ctx.createStereoPanner();
+    panner.pan.value = 0;
+    filter.connect(panner);
+    panner.connect(master);
+  } else {
+    filter.connect(master);
+  }
+  master.connect(ctx.destination);
+
+  const osc1 = ctx.createOscillator();
+  const osc2 = ctx.createOscillator();
+  const osc1Gain = ctx.createGain();
+  const osc2Gain = ctx.createGain();
+  osc1.type = 'sine';
+  osc2.type = 'triangle';
+  osc1Gain.gain.value = 0.85;
+  osc2Gain.gain.value = 0.15;
+  osc1.connect(osc1Gain).connect(filter);
+  osc2.connect(osc2Gain).connect(filter);
+  osc1.start();
+  osc2.start();
+
+  // Pre-build white noise buffer for sonic boom transient
+  const boomBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.28), ctx.sampleRate);
+  const chan = boomBuf.getChannelData(0);
+  for (let i = 0; i < chan.length; i++) {
+    chan[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.07));
+  }
+
+  return {
+    ctx,
+    master,
+    filter,
+    panner,
+    osc1,
+    osc2,
+    osc1Gain,
+    osc2Gain,
+    boomBuf,
+    lastBoomAt: -10
+  };
+}
+
+function triggerSonicBoomAudio() {
+  if (!audioEngine || !state.soundEnabled) return;
+  const now = audioEngine.ctx.currentTime;
+  if (now - audioEngine.lastBoomAt < 0.35) return;
+  audioEngine.lastBoomAt = now;
+
+  const src = audioEngine.ctx.createBufferSource();
+  src.buffer = audioEngine.boomBuf;
+  const lp = audioEngine.ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 260;
+  const g = audioEngine.ctx.createGain();
+  g.gain.setValueAtTime(0.32, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+  src.connect(lp).connect(g).connect(audioEngine.ctx.destination);
+  src.start(now);
+}
+
+function updateAudio(metrics) {
+  if (!audioEngine) return;
+  const { ctx, master, filter, panner, osc1, osc2, osc1Gain, osc2Gain } = audioEngine;
+  const now = ctx.currentTime;
+
+  if (!state.soundEnabled || !state.running || !metrics.inMachCone || metrics.observedFreq <= 0) {
+    master.gain.setTargetAtTime(0, now, 0.03);
+    return;
+  }
+
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+
+  let baseFreq = Math.max(55, Math.min(2400, metrics.observedFreq));
+  let modFreq = baseFreq;
+
+  if (state.soundMode === 'siren') {
+    osc1.type = 'triangle';
+    osc2.type = 'sine';
+    const warble = 0.5 + 0.5 * Math.sin(state.t * 14);
+    modFreq = baseFreq * (0.94 + 0.2 * warble);
+    osc1Gain.gain.setTargetAtTime(0.7, now, 0.03);
+    osc2Gain.gain.setTargetAtTime(0.25, now, 0.03);
+    filter.frequency.setTargetAtTime(Math.min(4200, modFreq * 3.4), now, 0.04);
+  } else if (state.soundMode === 'horn') {
+    osc1.type = 'sawtooth';
+    osc2.type = 'sawtooth';
+    osc1Gain.gain.setTargetAtTime(0.62, now, 0.03);
+    osc2Gain.gain.setTargetAtTime(0.24, now, 0.03);
+    filter.frequency.setTargetAtTime(Math.min(3600, baseFreq * 2.8), now, 0.04);
+  } else {
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+    osc1Gain.gain.setTargetAtTime(0.95, now, 0.03);
+    osc2Gain.gain.setTargetAtTime(0.0, now, 0.03);
+    filter.frequency.setTargetAtTime(4800, now, 0.04);
+  }
+
+  osc1.frequency.setTargetAtTime(modFreq, now, 0.02);
+  osc2.frequency.setTargetAtTime(Math.min(3600, modFreq * 2), now, 0.02);
+
+  // Distance attenuation (inverse distance feel)
+  const atten = 1 / (1 + metrics.acousticPath / 58);
+  const vol = Math.min(0.22, Math.max(0.015, 0.18 * atten));
+  master.gain.setTargetAtTime(vol, now, 0.03);
+
+  if (panner) {
+    panner.pan.setTargetAtTime(metrics.pan, now, 0.04);
+  }
+
+  if (state.boomFlash > 0.85) {
+    triggerSonicBoomAudio();
+  }
+}
+
+function toggleSound() {
+  if (!audioEngine) {
+    audioEngine = createAudioEngine();
+  }
+  if (!audioEngine) return;
+  if (audioEngine.ctx.state === 'suspended') {
+    audioEngine.ctx.resume().catch(() => {});
+  }
+  state.soundEnabled = !state.soundEnabled;
+  const btn = $('sound-btn');
+  btn.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
+  btn.textContent = state.soundEnabled ? '🔊 도플러 소리 켜짐' : '🔇 소리 꺼짐';
+  updateUI();
+}
+
+function syncPrincipleText() {
+  const info = SCENARIO_EXPLANATIONS[state.scenario];
+  $('principle-kicker').textContent = info.kicker;
+  $('principle-title').textContent = info.title;
+  $('principle-caption').textContent = info.caption;
+  $('main-formula').textContent = info.formula;
+  $('story').textContent = info.story;
+  $('stage-title-bar').textContent = info.kicker;
+}
+
+function syncControlsFromState() {
+  $('ctrl-f0').value = String(state.sourceFreq);
+  $('out-f0').textContent = `${state.sourceFreq} Hz`;
+
+  $('ctrl-vs').value = String(state.sourceSpeed);
+  $('out-vs').textContent = `${state.sourceSpeed} m/s`;
+
+  $('ctrl-vo').value = String(state.listenerSpeed);
+  $('out-vo').textContent = `${state.listenerSpeed} m/s`;
+
+  $('ctrl-vw').value = String(state.windSpeed);
+  $('out-vw').textContent = `${state.windSpeed} m/s`;
+
+  $('ctrl-c').value = String(Math.round(state.speedOfSound));
+  $('out-c').textContent = `${Math.round(state.speedOfSound)} m/s`;
+
+  $('ctrl-y').value = String(state.offsetY);
+  $('out-y').textContent = `${state.offsetY} m`;
+
+  $('ctrl-rate').value = String(state.playbackRate);
+  $('out-rate').textContent = `${state.playbackRate.toFixed(2)}×`;
+
+  $('ctrl-timbre').value = state.soundMode;
+  $('chk-vectors').checked = state.showVectors;
+  $('chk-rays').checked = state.showWaveNormals;
+  $('chk-mach').checked = state.showMachCone;
+}
+
+function renderComparisonTable(metrics) {
+  const tbody = $('compare-tbody');
+  if (!tbody) return;
+  const f0 = state.sourceFreq;
+  const c = state.speedOfSound;
+  const speed = Math.max(20, Math.abs(state.sourceSpeed) || Math.abs(state.listenerSpeed) || 85);
+
+  const fSrcApproach = speed < c ? (f0 * c) / (c - speed) : Infinity;
+  const fSrcRecede = (f0 * c) / (c + speed);
+  const fObsApproach = f0 * ((c + speed) / c);
+  const fObsRecede = Math.max(0, f0 * ((c - speed) / c));
+
+  const rows = [
+    [
+      '현재 실시간 상태',
+      `${state.sourceSpeed} m/s`,
+      `${state.listenerSpeed} m/s`,
+      `${metrics.lambdaFront > 0 ? metrics.lambdaFront.toFixed(3) + ' m' : '충격파'}`,
+      metrics.inMachCone ? `${metrics.observedFreq.toFixed(1)} Hz` : '0 Hz (콘 밖)',
+      `${(metrics.freqRatio * 100).toFixed(1)}%`
+    ],
+    [
+      `음원만 접근 (v=${speed})`,
+      `+${speed} m/s`,
+      '0 m/s',
+      `${((c - speed) / f0).toFixed(3)} m`,
+      Number.isFinite(fSrcApproach) ? `${fSrcApproach.toFixed(1)} Hz` : '발산 (M≥1)',
+      Number.isFinite(fSrcApproach) ? `${((fSrcApproach / f0) * 100).toFixed(1)}%` : '∞'
+    ],
+    [
+      `청취자만 접근 (v=${speed})`,
+      '0 m/s',
+      `-${speed} m/s`,
+      `${(c / f0).toFixed(3)} m (불변)`,
+      `${fObsApproach.toFixed(1)} Hz`,
+      `${((fObsApproach / f0) * 100).toFixed(1)}%`
+    ],
+    [
+      `음원만 후퇴 (v=${speed})`,
+      `${speed} m/s`,
+      '0 m/s',
+      `${((c + speed) / f0).toFixed(3)} m`,
+      `${fSrcRecede.toFixed(1)} Hz`,
+      `${((fSrcRecede / f0) * 100).toFixed(1)}%`
+    ],
+    [
+      `청취자만 후퇴 (v=${speed})`,
+      '0 m/s',
+      `+${speed} m/s`,
+      `${(c / f0).toFixed(3)} m (불변)`,
+      `${fObsRecede.toFixed(1)} Hz`,
+      `${((fObsRecede / f0) * 100).toFixed(1)}%`
+    ]
+  ];
+
+  tbody.innerHTML = rows
+    .map(
+      (r) =>
+        `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td></tr>`
+    )
+    .join('');
+}
+
+function updateUI() {
+  const metrics = evaluateDopplerInstant({
+    sourceX: state.sourceX,
+    listenerX: state.listenerX,
+    offsetY: state.offsetY,
+    sourceSpeed: state.sourceSpeed,
+    listenerSpeed: state.listenerSpeed,
+    windSpeed: state.windSpeed,
+    speedOfSound: state.speedOfSound,
+    sourceFreq: state.sourceFreq
+  });
+
+  $('clock-out').textContent = `t = ${state.t.toFixed(2)} s`;
+  $('m-fobs').textContent = metrics.inMachCone ? `${metrics.observedFreq.toFixed(1)} Hz` : '0.0 Hz (콘 밖)';
+  $('m-shift').textContent = metrics.inMachCone
+    ? `${metrics.observedFreq >= state.sourceFreq ? '+' : ''}${(metrics.observedFreq - state.sourceFreq).toFixed(1)} Hz (${((metrics.freqRatio - 1) * 100).toFixed(1)}%)`
+    : '음속 돌파 전방';
+  $('m-lambda').textContent =
+    metrics.lambdaFront > 0
+      ? `${metrics.lambdaFront.toFixed(2)} / ${metrics.lambdaRear.toFixed(2)} m`
+      : `충격파 / ${metrics.lambdaRear.toFixed(2)} m`;
+  $('m-mach').textContent =
+    metrics.mach >= 1
+      ? `M ${metrics.mach.toFixed(2)} (μ=${metrics.machAngleDeg.toFixed(1)}°)`
+      : `M ${metrics.mach.toFixed(2)} (아음속)`;
+
+  const badge = $('shift-badge');
+  badge.classList.remove('blue-shift', 'red-shift');
+  if (!metrics.inMachCone) {
+    badge.textContent = '마하 콘 전방 (소리 미도달)';
+  } else if (metrics.freqRatio > 1.015) {
+    badge.textContent = '청색 편이 (고음 · 접근 중)';
+    badge.classList.add('blue-shift');
+  } else if (metrics.freqRatio < 0.985) {
+    badge.textContent = '적색 편이 (저음 · 멀어짐)';
+    badge.classList.add('red-shift');
+  } else {
+    badge.textContent = '기준 진동수 (도플러 편이 ≈ 0)';
+  }
+
+  renderer.render(state, metrics, theme);
+  renderFrequencyPlot(plotCanvas, state, metrics, theme);
+  renderComparisonTable(metrics);
+  updateAudio(metrics);
+}
+
+function selectScenario(id, overrides = {}) {
+  const keepSound = state.soundEnabled;
+  const keepMode = state.soundMode;
+  state = createSimulationState(id, overrides);
+  state.soundEnabled = keepSound;
+  state.soundMode = keepMode;
+
+  document.querySelectorAll('.tabs button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.scenario === id ? 'true' : 'false');
+  });
+
+  syncPrincipleText();
+  syncControlsFromState();
+  updateUI();
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => selectScenario(btn.dataset.scenario));
+  });
+
+  $('sound-btn').addEventListener('click', toggleSound);
+
+  $('play-btn').addEventListener('click', () => {
+    state.running = !state.running;
+    $('play-btn').setAttribute('aria-pressed', state.running ? 'true' : 'false');
+    $('play-btn').textContent = state.running ? 'Ⅱ 일시정지' : '▶ 재생';
+    updateUI();
+  });
+
+  $('step-btn').addEventListener('click', () => {
+    state.running = false;
+    $('play-btn').setAttribute('aria-pressed', 'false');
+    $('play-btn').textContent = '▶ 재생';
+    stepSimulation(state, 0.04);
+    updateUI();
+  });
+
+  $('reset-btn').addEventListener('click', () => {
+    selectScenario(state.scenario);
+  });
+
+  $('ctrl-f0').addEventListener('input', (e) => {
+    state.sourceFreq = Number(e.target.value);
+    $('out-f0').textContent = `${state.sourceFreq} Hz`;
+    updateUI();
+  });
+
+  $('ctrl-vs').addEventListener('input', (e) => {
+    state.sourceSpeed = Number(e.target.value);
+    $('out-vs').textContent = `${state.sourceSpeed} m/s`;
+    seedInitialWavefronts(state);
+    updateUI();
+  });
+
+  $('ctrl-vo').addEventListener('input', (e) => {
+    state.listenerSpeed = Number(e.target.value);
+    $('out-vo').textContent = `${state.listenerSpeed} m/s`;
+    updateUI();
+  });
+
+  $('ctrl-vw').addEventListener('input', (e) => {
+    state.windSpeed = Number(e.target.value);
+    $('out-vw').textContent = `${state.windSpeed} m/s`;
+    seedInitialWavefronts(state);
+    updateUI();
+  });
+
+  $('ctrl-c').addEventListener('input', (e) => {
+    state.speedOfSound = Number(e.target.value);
+    $('out-c').textContent = `${Math.round(state.speedOfSound)} m/s`;
+    seedInitialWavefronts(state);
+    updateUI();
+  });
+
+  $('ctrl-y').addEventListener('input', (e) => {
+    state.offsetY = Number(e.target.value);
+    $('out-y').textContent = `${state.offsetY} m`;
+    updateUI();
+  });
+
+  $('ctrl-rate').addEventListener('input', (e) => {
+    state.playbackRate = Number(e.target.value);
+    $('out-rate').textContent = `${state.playbackRate.toFixed(2)}×`;
+  });
+
+  $('ctrl-timbre').addEventListener('change', (e) => {
+    state.soundMode = e.target.value;
+    updateUI();
+  });
+
+  $('chk-vectors').addEventListener('change', (e) => {
+    state.showVectors = e.target.checked;
+    updateUI();
+  });
+
+  $('chk-rays').addEventListener('change', (e) => {
+    state.showWaveNormals = e.target.checked;
+    updateUI();
+  });
+
+  $('chk-mach').addEventListener('change', (e) => {
+    state.showMachCone = e.target.checked;
+    updateUI();
+  });
+
+  $('temp-btn').addEventListener('click', () => {
+    const c20 = Math.round(speedOfSoundFromTemp(20));
+    state.speedOfSound = c20;
+    syncControlsFromState();
+    seedInitialWavefronts(state);
+    updateUI();
+  });
+
+  // Preset buttons
+  const presetGrid = $('preset-grid');
+  presetGrid.innerHTML = DOPPLER_PRESETS.map(
+    (p) => `<button type="button" data-preset="${p.id}">${p.label}</button>`
+  ).join('');
+  presetGrid.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = DOPPLER_PRESETS.find((item) => item.id === b.dataset.preset);
+      if (!p) return;
+      selectScenario(p.scenario, {
+        sourceFreq: p.sourceFreq,
+        sourceSpeed: p.sourceSpeed,
+        listenerSpeed: p.listenerSpeed,
+        windSpeed: p.windSpeed,
+        offsetY: p.offsetY
+      });
+    });
+  });
+
+  // Canvas direct drag for listener or source
+  const toWorld = (evt) => {
+    const rect = canvas.getBoundingClientRect();
+    const cssX = evt.clientX - rect.left;
+    const cssY = evt.clientY - rect.top;
+    const scale = Math.min(rect.width / state.worldWidth, rect.height / state.worldHeight);
+    const wx = (cssX - rect.width * 0.5) / scale;
+    const wy = (cssY - rect.height * 0.52) / scale;
+    return { wx, wy };
+  };
+
+  canvas.addEventListener('pointerdown', (evt) => {
+    const { wx, wy } = toWorld(evt);
+    const dObs = Math.hypot(wx - state.listenerX, wy - state.offsetY);
+    const dSrc = Math.hypot(wx - state.sourceX, wy);
+    if (dObs < 24) dragWhich = 'listener';
+    else if (dSrc < 24) dragWhich = 'source';
+    else return;
+    canvas.setPointerCapture?.(evt.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (evt) => {
+    if (!dragWhich) return;
+    const { wx, wy } = toWorld(evt);
+    const limitX = state.worldWidth * 0.48;
+    if (dragWhich === 'listener') {
+      state.listenerX = Math.max(-limitX, Math.min(limitX, Math.round(wx)));
+      state.offsetY = Math.max(-70, Math.min(70, Math.round(wy)));
+      syncControlsFromState();
+    } else if (dragWhich === 'source') {
+      state.sourceX = Math.max(-limitX, Math.min(limitX, Math.round(wx)));
+      seedInitialWavefronts(state);
+    }
+    recordHistoryPoint(state);
+    updateUI();
+  });
+
+  window.addEventListener('pointerup', () => {
+    dragWhich = null;
+  });
+
+  // Theme toggle
+  $('theme').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.body.dataset.theme = theme;
+    $('theme').textContent = theme === 'dark' ? '밝은 테마' : '어두운 테마';
+    updateUI();
+  });
+}
+
+function loadNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveNotes(list) {
+  try {
+    localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function renderNotes() {
+  const list = loadNotes();
+  const tbody = $('note-tbody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6">아직 기록된 관찰이 없습니다. 위 버튼으로 현재 측정값을 기록하세요.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list
+    .map(
+      (n) =>
+        `<tr><td>${n.scenario}</td><td class="num">${n.f0} Hz</td><td class="num">${n.vs} / ${n.vo} m/s</td><td class="num">${n.fObs} Hz</td><td>${n.memo}</td><td><button type="button" data-del="${n.id}">삭제</button></td></tr>`
+    )
+    .join('');
+
+  tbody.querySelectorAll('button[data-del]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const next = loadNotes().filter((item) => item.id !== b.dataset.del);
+      saveNotes(next);
+      renderNotes();
+    });
+  });
+}
+
+function initNotebook() {
+  $('note-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const metrics = evaluateDopplerInstant({
+      sourceX: state.sourceX,
+      listenerX: state.listenerX,
+      offsetY: state.offsetY,
+      sourceSpeed: state.sourceSpeed,
+      listenerSpeed: state.listenerSpeed,
+      windSpeed: state.windSpeed,
+      speedOfSound: state.speedOfSound,
+      sourceFreq: state.sourceFreq
+    });
+    const memo = $('note-input').value.trim() || '측정 기록';
+    const next = [
+      {
+        id: String(Date.now()),
+        scenario: SCENARIO_EXPLANATIONS[state.scenario].kicker,
+        f0: state.sourceFreq,
+        vs: state.sourceSpeed,
+        vo: state.listenerSpeed,
+        fObs: metrics.inMachCone ? metrics.observedFreq.toFixed(1) : '0.0',
+        memo
+      },
+      ...loadNotes()
+    ];
+    saveNotes(next);
+    $('note-input').value = '';
+    renderNotes();
+  });
+
+  $('csv-btn').addEventListener('click', () => {
+    const list = loadNotes();
+    if (!list.length) return;
+    const lines = [['시나리오', 'f0(Hz)', '음원/청취자(m/s)', '관측진동수(Hz)', '메모'].join(',')];
+    list.forEach((n) => {
+      lines.push([n.scenario, n.f0, `${n.vs} / ${n.vo}`, n.fObs, `"${n.memo.replaceAll('"', '""')}"`].join(','));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'doppler-observations.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderNotes();
+}
+
+function initQuiz() {
+  let qIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQ() {
+    answered = false;
+    const item = QUIZ_ITEMS[qIdx];
+    $('quiz-progress').textContent = `문제 ${qIdx + 1} / ${QUIZ_ITEMS.length} · 점수 ${score}`;
+    $('quiz-q').textContent = item.q;
+    $('quiz-feedback').textContent = '';
+    $('quiz-next').hidden = true;
+
+    const wrap = $('quiz-options');
+    wrap.innerHTML = item.options
+      .map((opt, idx) => `<button type="button" data-idx="${idx}">${idx + 1}. ${opt}</button>`)
+      .join('');
+
+    wrap.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const picked = Number(btn.dataset.idx);
+        if (picked === item.answer) {
+          score += 1;
+          btn.classList.add('correct');
+          $('quiz-feedback').textContent = `정답입니다! ${item.explain}`;
+        } else {
+          btn.classList.add('wrong');
+          wrap.querySelector(`button[data-idx="${item.answer}"]`)?.classList.add('correct');
+          $('quiz-feedback').textContent = `오답입니다. ${item.explain}`;
+        }
+        $('quiz-progress').textContent = `문제 ${qIdx + 1} / ${QUIZ_ITEMS.length} · 점수 ${score}`;
+        $('quiz-next').hidden = false;
+        $('quiz-next').textContent = qIdx + 1 < QUIZ_ITEMS.length ? '다음 문제 →' : '처음부터 다시 풀기';
+      });
+    });
+  }
+
+  $('quiz-next').addEventListener('click', () => {
+    if (qIdx + 1 < QUIZ_ITEMS.length) {
+      qIdx += 1;
+    } else {
+      qIdx = 0;
+      score = 0;
+    }
+    renderQ();
+  });
+
+  renderQ();
+}
+
+function loop(ts) {
+  if (lastFrameTime === null) lastFrameTime = ts;
+  const dt = Math.min(0.05, Math.max(0, (ts - lastFrameTime) / 1000));
+  lastFrameTime = ts;
+
+  if (state.running) {
+    stepSimulation(state, dt);
+    updateUI();
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+bindEvents();
+initNotebook();
+initQuiz();
+syncPrincipleText();
+syncControlsFromState();
+updateUI();
+rafId = requestAnimationFrame(loop);
+
+window.addEventListener('beforeunload', () => {
+  if (rafId) cancelAnimationFrame(rafId);
+  audioEngine?.ctx?.close?.();
+});
+</script>
+</body>
+</html>

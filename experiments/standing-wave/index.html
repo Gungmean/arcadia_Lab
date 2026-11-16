@@ -1,0 +1,3079 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F1B8D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B8D'/%3E%3Cpath d='M8 32 Q20 12 32 32 T56 32' fill='none' stroke='%2360A5DF' stroke-width='4'/%3E%3Cpath d='M8 32 Q20 52 32 32 T56 32' fill='none' stroke='%2334d399' stroke-width='3' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+  <title>정상파 · 현과 기주의 공명 &amp; 2D 클라드니 실험실 | Arcadia Lab</title>
+  <link rel="stylesheet" href="../../assets/arcadia.css">
+  <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
+  <style>.sw-lab .tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.sw-lab .tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 13px 14px 16px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.sw-lab .tabs button + button {
+  border-left: 1px solid var(--line);
+}
+
+.sw-lab .tabs small {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.sw-lab .principle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.sw-lab .principle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.sw-lab .principle .eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.sw-lab .principle .story {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.sw-lab .formula {
+  font-size: 16px;
+  word-break: break-word;
+}
+
+.sw-lab .layout {
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+}
+
+.sw-lab .figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sw-lab .frame-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sw-lab .frame-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.sw-lab .stage {
+  position: relative;
+  min-height: 0;
+  height: clamp(320px, 50vh, 520px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--well);
+}
+
+.sw-lab .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.sw-lab .stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.sw-lab .stage-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sw-lab .stage-bar button,
+.sw-lab .chip-grid button,
+.sw-lab .record-item button,
+.sw-lab .notebook-head button,
+.sw-lab .quiz-options button,
+.sw-lab #quiz-next {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sw-lab #play-btn[aria-pressed='true'],
+.sw-lab #sound-btn[aria-pressed='true'],
+.sw-lab .chip-grid button[aria-pressed='true'] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+}
+
+.sw-lab .frame-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sw-lab .chart {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.sw-lab .chart canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+
+.sw-lab aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sw-lab .panel {
+  border-radius: 6px;
+}
+
+.sw-lab .panel-subhead {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.sw-lab .chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+
+.sw-lab .chip-grid button {
+  flex: 1 1 auto;
+  min-width: 72px;
+}
+
+.sw-lab .checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.sw-lab .check-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sw-lab .check-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.sw-lab .control-group[hidden] {
+  display: none !important;
+}
+
+.sw-lab .harmonic-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+
+.sw-lab .readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+
+.sw-lab .readouts > div strong {
+  display: inline-block;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-lab .readouts > div small {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sw-lab .status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--well);
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.sw-lab .table-section {
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.sw-lab .table-section h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.sw-lab .table-scroll {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.sw-lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-lab th,
+.sw-lab td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sw-lab th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.sw-lab td.num,
+.sw-lab th.num {
+  text-align: right;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.sw-lab tr.active-harmonic {
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.sw-lab .lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.sw-lab .notebook-head,
+.sw-lab .quiz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sw-lab .notebook-head h2,
+.sw-lab .quiz-head h2 {
+  margin: 0;
+}
+
+.sw-lab .records {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.sw-lab .record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.sw-lab .record-item strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.sw-lab .record-item span {
+  color: var(--muted);
+}
+
+.sw-lab .quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sw-lab .quiz-options button {
+  text-align: left;
+  line-height: 1.45;
+  padding: 10px 12px;
+}
+
+.sw-lab .quiz-options button.is-correct {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+}
+
+.sw-lab .quiz-options button.is-wrong {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+}
+
+.sw-lab .quiz-feedback {
+  margin: 8px 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.sw-lab .notes a {
+  color: var(--accent);
+}
+
+@media (max-width: 1120px) {
+  .sw-lab .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sw-lab .tabs button:nth-child(3n + 1) {
+    border-left: 0;
+  }
+  .sw-lab .tabs button:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 850px) {
+  .sw-lab .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sw-lab .tabs button:nth-child(3n + 1) {
+    border-left: 1px solid var(--line);
+  }
+  .sw-lab .tabs button:nth-child(2n + 1) {
+    border-left: 0;
+  }
+  .sw-lab .tabs button:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .sw-lab .principle {
+    grid-template-columns: 1fr;
+  }
+  .sw-lab .principle-actions {
+    align-items: flex-start;
+  }
+  .sw-lab .layout,
+  .sw-lab .lower-grid {
+    grid-template-columns: 1fr;
+  }
+  .sw-lab .checks-grid,
+  .sw-lab .harmonic-sliders {
+    grid-template-columns: 1fr;
+  }
+  .sw-lab .stage {
+    height: clamp(280px, 60vw, 400px);
+  }
+}
+</style>
+</head>
+<body class="arcadia-instrument sw-lab" data-theme="dark">
+  <div class="wrap">
+    <nav class="instrument-nav" aria-label="아르카디아 실험실">
+      <a class="brand brand-lockup" href="../../index.html">
+        <img class="club-logo" src="../../assets/images/arcadia-club-logo.png" alt="아르카디아 동아리 로고">
+        <span>ARCADIA / LAB</span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="../../2d.html">실험 목록</a>
+        <a class="back-link" href="#harmonic-table-section">배음표</a>
+        <a class="back-link" href="#notebook-section">관찰 노트</a>
+        <button id="theme" type="button" aria-label="밝은 테마로 전환">밝은 테마</button>
+      </div>
+    </nav>
+
+    <header>
+      <h1>정상파와 공명은 파동·소리를 어떻게 만들어 낼까?</h1>
+      <p class="course">물리학 II · 파동과 물질 · 정상파, 현의 진동, 기주의 공명, 2D 클라드니 도형, 푸리에 중첩</p>
+      <p>두 진행파의 간섭부터 줄의 장력·기주 피스톤 공명, 2차원 금속판 모래 무늬, 실제 소리 합성까지 정상파의 원리를 직접 조작해 보세요.</p>
+    </header>
+
+    <main>
+      <div class="tabs" role="group" aria-label="정상파 실험 선택">
+        <button type="button" data-scenario="superposition" aria-pressed="true"><small>01</small>간섭·정상파 원리</button><button type="button" data-scenario="string" aria-pressed="false"><small>02</small>현의 공명·배음</button><button type="button" data-scenario="openPipe" aria-pressed="false"><small>03</small>열린 관 기주 공명</button><button type="button" data-scenario="closedPipe" aria-pressed="false"><small>04</small>닫힌 관(피스톤)</button><button type="button" data-scenario="chladni" aria-pressed="false"><small>05</small>2D 클라드니 도형</button><button type="button" data-scenario="fourier" aria-pressed="false"><small>06</small>푸리에 합성·맥놀이</button>
+      </div>
+
+      <section class="principle" aria-live="polite">
+        <div>
+          <span class="eyebrow" id="principle-kicker"></span>
+          <h2 id="principle-title"></h2>
+          <p id="principle-caption"></p>
+        </div>
+        <div>
+          <div class="formula" id="main-formula"></div>
+          <p id="story" class="story"></p>
+        </div>
+        <div class="principle-actions">
+          <button id="sound-btn" type="button" aria-pressed="false">🔇 소리 꺼짐</button>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section aria-label="정상파 실시간 시뮬레이터">
+          <div class="figure">
+            <div class="frame-head">
+              <span id="stage-title-bar">간섭·정상파 원리</span>
+              <output id="clock-out">t = 0.00 s</output>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="wave-canvas" width="900" height="520" aria-label="정상파 및 공명 파동 실시간 시뮬레이션 캔버스"></canvas>
+            </div>
+            <div class="stage-bar">
+              <div class="stage-bar-group">
+                <button id="play-btn" type="button" aria-pressed="true">Ⅱ 일시정지</button>
+                <button id="step-btn" type="button">한 걸음</button>
+                <button id="reset-btn" type="button">초기 상태</button>
+              </div>
+              <span class="caption" style="margin:0">배음 모드 또는 슬라이더로 공명 조건 탐색</span>
+            </div>
+            <div class="frame-foot">
+              <span id="foot-hint">상단 버튼 또는 슬라이더로 공명 조건과 파형 변화를 탐구하세요</span>
+              <span>소리 켜기 버튼으로 실제 공명 음높이 청취 가능</span>
+            </div>
+          </div>
+
+          <section class="chart" aria-label="공명 스펙트럼 및 파형 분석 그래프">
+            <div class="chart-title">
+              <h2 id="plot-title">진동수별 공명 응답 스펙트럼</h2>
+              <span id="plot-sub">마디와 배의 진폭 분포</span>
+            </div>
+            <canvas id="wave-plot" width="900" height="270" aria-label="공명 응답 스펙트럼 및 위치별 진폭 그래프"></canvas>
+          </section>
+        </section>
+
+        <aside>
+          <section class="panel" aria-label="실험 변수 제어">
+            <h2>파동·경계 조건 조작</h2>
+
+            <div id="grp-superposition" class="control-group">
+              <p class="panel-subhead">오른쪽 끝 반사 경계</p>
+              <div class="chip-grid" role="group" aria-label="반사 경계 조건">
+                <button id="bound-fixed" type="button" aria-pressed="true">고정단 (마디)</button>
+                <button id="bound-free" type="button" aria-pressed="false">자유단 (배)</button>
+              </div>
+              <div class="control">
+                <label for="sup-lambda-slider">파장 λ <output id="sup-lambda-out">1.00 m</output></label>
+                <input id="sup-lambda-slider" type="range" min="0.40" max="2.00" step="0.05" value="1.00">
+              </div>
+              <div class="control">
+                <label for="sup-freq-slider">진동수 f <output id="sup-freq-out">1.8 Hz</output></label>
+                <input id="sup-freq-slider" type="range" min="0.5" max="4.0" step="0.1" value="1.8">
+              </div>
+              <div class="checks-grid">
+                <label class="check-item" for="opt-comp"><input id="opt-comp" type="checkbox" checked>입사·반사 진행파</label>
+                <label class="check-item" for="opt-env"><input id="opt-env" type="checkbox" checked>진폭 포락선</label>
+                <label class="check-item" for="opt-part"><input id="opt-part" type="checkbox" checked>매질 입자 표시</label>
+              </div>
+            </div>
+
+            <div id="grp-string" class="control-group" hidden>
+              <div class="control">
+                <label for="str-len-slider">현의 길이 L <output id="str-len-out">0.80 m</output></label>
+                <input id="str-len-slider" type="range" min="0.40" max="1.20" step="0.05" value="0.80">
+              </div>
+              <div class="control">
+                <label for="str-ten-slider">장력 T <output id="str-ten-out">80 N</output></label>
+                <input id="str-ten-slider" type="range" min="20" max="320" step="5" value="80">
+              </div>
+              <div class="control">
+                <label for="str-mu-slider">선밀도 μ <output id="str-mu-out">1.0 g/m</output></label>
+                <input id="str-mu-slider" type="range" min="0.5" max="4.0" step="0.5" value="1.0">
+              </div>
+              <div class="chip-grid" role="group" aria-label="현 튕기기 실험">
+                <button id="pluck-center-btn" type="button">중앙(L/2) 튕기기</button>
+                <button id="pluck-third-btn" type="button">1/4 지점 튕기기</button>
+              </div>
+            </div>
+
+            <div id="grp-pipe" class="control-group" hidden>
+              <div class="control">
+                <label for="pipe-len-slider">관 길이 L <output id="pipe-len-out">0.80 m</output></label>
+                <input id="pipe-len-slider" type="range" min="0.30" max="1.20" step="0.02" value="0.80">
+              </div>
+              <div class="control">
+                <label for="pipe-temp-slider">공기 온도 T <output id="pipe-temp-out">20 °C</output></label>
+                <input id="pipe-temp-slider" type="range" min="0" max="40" step="2" value="20">
+              </div>
+              <div class="checks-grid">
+                <label class="check-item" for="opt-pressure"><input id="opt-pressure" type="checkbox" checked>압력 분포(ΔP)</label>
+                <label class="check-item" for="opt-pipe-part"><input id="opt-pipe-part" type="checkbox" checked>공기 분자 종파</label>
+              </div>
+            </div>
+
+            <div id="grp-resonance-freq" class="control-group" hidden>
+              <div class="control">
+                <label for="drive-freq-slider">구동 진동수 f <output id="drive-freq-out">176.8 Hz</output></label>
+                <input id="drive-freq-slider" type="range" min="60" max="1500" step="1" value="177">
+              </div>
+              <p class="panel-subhead">공명 배음 바로 맞추기</p>
+              <div id="harmonic-snap-chips" class="chip-grid" role="group" aria-label="허용 배음 진동수 선택"></div>
+            </div>
+
+            <div id="grp-chladni" class="control-group" hidden>
+              <div class="control">
+                <label for="chl-m-slider">x방향 파수 m <output id="chl-m-out">m = 2</output></label>
+                <input id="chl-m-slider" type="range" min="1" max="6" step="1" value="2">
+              </div>
+              <div class="control">
+                <label for="chl-n-slider">y방향 파수 n <output id="chl-n-out">n = 3</output></label>
+                <input id="chl-n-slider" type="range" min="1" max="6" step="1" value="3">
+              </div>
+              <div class="chip-grid" role="group" aria-label="축퇴 모드 대칭 선택">
+                <button id="chl-sign-minus" type="button" aria-pressed="true">반대칭 (−)</button>
+                <button id="chl-sign-plus" type="button" aria-pressed="false">대칭 (+)</button>
+                <button id="scatter-sand-btn" type="button">모래 새로 뿌리기</button>
+              </div>
+              <label class="check-item" for="opt-chl-contour"><input id="opt-chl-contour" type="checkbox" checked>진폭 등고선 배경 표시</label>
+            </div>
+
+            <div id="grp-fourier" class="control-group" hidden>
+              <div class="chip-grid" role="group" aria-label="푸리에·맥놀이 모드 전환">
+                <button id="sub-harmonics" type="button" aria-pressed="true">배음 푸리에 합성</button>
+                <button id="sub-beats" type="button" aria-pressed="false">두 음의 맥놀이</button>
+              </div>
+              <div id="grp-fourier-harmonics">
+                <div class="control">
+                  <label for="fourier-f0-slider">기본 진동수 f₁ <output id="fourier-f0-out">220 Hz</output></label>
+                  <input id="fourier-f0-slider" type="range" min="110" max="440" step="10" value="220">
+                </div>
+                <div id="fourier-presets" class="chip-grid" role="group" aria-label="음색 프리셋 선택">
+                  <button type="button" data-preset="fundamental">기본음</button>
+                  <button type="button" data-preset="violin">톱니파</button>
+                  <button type="button" data-preset="clarinet">사각파</button>
+                  <button type="button" data-preset="triangle">삼각파</button>
+                </div>
+                <div class="harmonic-sliders">
+                  <div class="control"><label for="harm-1">c1 (1배음) <output id="harm-1-out">0.00</output></label><input id="harm-1" type="range" min="-1" max="1" step="0.05" value="0"></div><div class="control"><label for="harm-2">c2 (2배음) <output id="harm-2-out">0.00</output></label><input id="harm-2" type="range" min="-1" max="1" step="0.05" value="0"></div><div class="control"><label for="harm-3">c3 (3배음) <output id="harm-3-out">0.00</output></label><input id="harm-3" type="range" min="-1" max="1" step="0.05" value="0"></div><div class="control"><label for="harm-4">c4 (4배음) <output id="harm-4-out">0.00</output></label><input id="harm-4" type="range" min="-1" max="1" step="0.05" value="0"></div><div class="control"><label for="harm-5">c5 (5배음) <output id="harm-5-out">0.00</output></label><input id="harm-5" type="range" min="-1" max="1" step="0.05" value="0"></div><div class="control"><label for="harm-6">c6 (6배음) <output id="harm-6-out">0.00</output></label><input id="harm-6" type="range" min="-1" max="1" step="0.05" value="0"></div>
+                </div>
+              </div>
+              <div id="grp-fourier-beats" hidden>
+                <div class="control">
+                  <label for="beat-f1-slider">음원 1 진동수 f₁ <output id="beat-f1-out">220 Hz</output></label>
+                  <input id="beat-f1-slider" type="range" min="200" max="240" step="1" value="220">
+                </div>
+                <div class="control">
+                  <label for="beat-f2-slider">음원 2 진동수 f₂ <output id="beat-f2-out">224 Hz</output></label>
+                  <input id="beat-f2-slider" type="range" min="200" max="240" step="1" value="224">
+                </div>
+              </div>
+            </div>
+
+            <div class="control" style="margin-top:12px">
+              <label for="speed-slider">재생 속도 배율 <output id="speed-out">1.00×</output></label>
+              <input id="speed-slider" type="range" min="0.25" max="2.5" step="0.25" value="1">
+            </div>
+          </section>
+
+          <section class="panel" aria-label="실시간 정상파 측정값">
+            <h2>실시간 물리량 측정기</h2>
+            <div class="readouts">
+              <div><span id="r1-label">파장 λ</span><strong id="r1-val">—</strong><small id="r1-unit"></small></div>
+              <div><span id="r2-label">마디 간격</span><strong id="r2-val">—</strong><small id="r2-unit"></small></div>
+              <div><span id="r3-label">마디 / 배</span><strong id="r3-val">—</strong><small id="r3-unit"></small></div>
+              <div><span id="r4-label">속력 v</span><strong id="r4-val">—</strong><small id="r4-unit"></small></div>
+            </div>
+            <div><span id="res-badge" class="status-badge">—</span></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="harmonic-table-section" class="table-section" aria-label="배음별 고유 진동수 표" hidden>
+        <h2>허용 배음(고유 모드) &amp; 파장 비교표</h2>
+        <p class="caption">경계 조건(양단 고정, 양단 개방, 일단 폐쇄)에 따라 허용되는 파장과 고유 진동수 비율이 달라집니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">모드</th>
+                <th scope="col" class="num">파장 λₙ</th>
+                <th scope="col" class="num">공명 진동수 fₙ</th>
+                <th scope="col" class="num">변위 마디 수</th>
+                <th scope="col" class="num">변위 배 수</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody id="harmonic-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="notebook-section" class="lower-grid" aria-label="탐구 관찰 노트 및 개념 퀴즈">
+        <div class="panel">
+          <div class="notebook-head">
+            <h2>탐구 관찰 노트</h2>
+            <div class="stage-bar-group">
+              <button id="record-btn" type="button">＋ 현재 상태 기록</button>
+              <button id="csv-btn" type="button">CSV 저장 ↓</button>
+            </div>
+          </div>
+          <p class="caption">실험 중 발견한 공명 진동수, 장력 변화, 배음 조건을 기록하고 CSV로 내보낼 수 있습니다.</p>
+          <div id="records-list" class="records"></div>
+        </div>
+
+        <div class="panel">
+          <div class="quiz-head">
+            <h2>핵심 개념 확인 퀴즈</h2>
+            <span id="quiz-counter" class="caption">1 / 5</span>
+          </div>
+          <p id="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <p id="quiz-feedback" class="quiz-feedback" role="status"></p>
+          <button id="quiz-next" type="button" hidden>다음 문제 →</button>
+        </div>
+      </section>
+
+      <details>
+        <summary>물리 모형 및 근사 가정 안내</summary>
+        <div class="notes">
+          <p><strong>현의 진동과 공명 응답:</strong> 이상적인 1차원 유연 현(굽힘 강성 무시, 완전 고정단)을 가정하고, 구동 진동수에 따른 진폭은 품질 인자 Q ≈ 16~18인 로렌츠 공명 곡선 근사를 사용합니다. 화면 애니메이션은 수백 Hz 음파의 진동 형태를 눈으로 관찰할 수 있도록 시각 시간 축척을 감속하여 표시합니다.</p>
+          <p><strong>기주 공명 근사:</strong> 공기 중 음속은 vₛ ≈ 331.5 + 0.606 T_C (m/s) 선형 근사를 적용하며, 실제 관의 굵기에 따른 열린 끝 말단 보정(ΔL ≈ 0.6 r)은 생략한 이상적 1차원 경계(열린 끝 압력=0, 막힌 끝 변위=0)를 따릅니다.</p>
+          <p><strong>2차원 클라드니 도형:</strong> 정사각 중앙 지지 자유판의 축퇴 모드 중첩 근사식 cos(mπx/L)cos(nπy/L) ± cos(nπx/L)cos(mπy/L) = 0 으로 마디선을 표현하며, 모래 입자는 |z(x,y)| 진폭에 비례해 마디선 쪽으로 이동하도록 모델링한 교육용 표현입니다.</p>
+          <p>참고 자료: <span id="sources-links"></span></p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="lab-footer">
+      <div class="footer-meta">
+        <span>ARCADIA LAB / 정상파·공명과 음향 실험실</span>
+        <a href="../gravity/index.html">시공간 곡률·만유인력 →</a>
+      </div>
+      <img class="team-logo" src="../../assets/images/overflow-team-logo.png" alt="OVERFLOW 팀 로고">
+    </footer>
+  </div>
+  <script>const SCENARIOS = {
+  superposition: {
+    id: 'superposition',
+    shortTitle: '간섭·정상파 원리',
+    title: '마주 오는 두 진행파의 간섭과 정상파 형성',
+    subtitle: '진폭·파장·진동수가 같은 두 진행파가 반대 방향으로 만나 중첩하면 파동이 나아가지 않는 정상파(Standing wave)가 됩니다.',
+    formula: 'y₁ + y₂ = A sin(kx − ωt) + A sin(kx + ωt) = 2A sin(kx) cos(ωt)',
+    defaults: {
+      boundary: 'fixed', // 'fixed' | 'free'
+      wavelength: 1.0, // in fraction of domain L=2.0 m
+      frequency: 1.8, // visual oscillation Hz
+      amplitude: 1.0,
+      showComponents: true,
+      showEnvelope: true,
+      showParticles: true
+    }
+  },
+  string: {
+    id: 'string',
+    shortTitle: '현의 공명·배음',
+    title: '양끝이 고정된 현의 정상파와 고유 진동수',
+    subtitle: '장력(T)과 선밀도(μ)에 의해 전파 속력 v = √(T/μ)가 정해지며, 길이 L 안에 반파장(λ/2)의 정수배가 들어갈 때만 공명이 일어납니다.',
+    formula: 'λₙ = 2L / n   ·   fₙ = (n / 2L) √(T / μ)   (n = 1, 2, 3, …)',
+    defaults: {
+      length: 0.80, // m
+      tension: 80, // N
+      linearDensity: 0.001, // kg/m (1.0 g/m -> v = 282.8 m/s, f1 = 176.8 Hz)
+      driveFreq: 176.78, // Hz
+      qFactor: 18,
+      showEnvelope: true,
+      showParticles: false
+    }
+  },
+  openPipe: {
+    id: 'openPipe',
+    shortTitle: '열린 관 기주 공명',
+    title: '양쪽이 열린 관의 종파 공명과 변위·압력 분포',
+    subtitle: '열린 끝은 공기가 자유롭게 드나드는 변위 배(압력 마디)가 되며, 기본 진동수의 모든 정수배(1, 2, 3, …) 배음이 공명합니다.',
+    formula: 'λₙ = 2L / n   ·   fₙ = n vₛ / (2L)   ·   vₛ ≈ 331.5 + 0.606 T_C',
+    defaults: {
+      pipeLength: 0.80, // m
+      temperatureC: 20, // °C (v_s = 343.62 m/s, f1 = 214.76 Hz)
+      driveFreq: 214.76,
+      qFactor: 16,
+      showPressure: true,
+      showParticles: true
+    }
+  },
+  closedPipe: {
+    id: 'closedPipe',
+    shortTitle: '닫힌 관(피스톤)',
+    title: '한쪽이 막힌 관의 기주 공명과 홀수 차 배음',
+    subtitle: '막힌 피스톤 면은 항상 변위 마디(압력 배), 열린 끝은 변위 배가 되므로 관 길이가 λ/4, 3λ/4, 5λ/4…일 때만 공명합니다.',
+    formula: 'λₙ = 4L / n   ·   fₙ = n vₛ / (4L)   (n = 1, 3, 5, 7, … 홀수만)',
+    defaults: {
+      pipeLength: 0.60, // m (tuned to ~429.5 Hz at n=3: 3*343.62/(4*0.6) = 429.53 Hz)
+      temperatureC: 20,
+      driveFreq: 429.53,
+      qFactor: 16,
+      showPressure: true,
+      showParticles: true
+    }
+  },
+  chladni: {
+    id: 'chladni',
+    shortTitle: '2D 클라드니 도형',
+    title: '2차원 평면 정상파: 클라드니 음향 공명 무늬',
+    subtitle: '진동하는 정사각 금속판 위에서 모래 입자들은 격렬히 떨리는 배를 피해 진폭이 0인 2차원 마디선(Nodal line) 위로 모여듭니다.',
+    formula: 'z(x,y) ∝ cos(mπx/L)cos(nπy/L) ± cos(nπx/L)cos(mπy/L) = 0',
+    defaults: {
+      modeM: 2,
+      modeN: 3,
+      modeSign: -1, // +1 (symmetric) | -1 (antisymmetric)
+      showContours: true,
+      baseFreq: 196
+    }
+  },
+  fourier: {
+    id: 'fourier',
+    shortTitle: '푸리에 합성·맥놀이',
+    title: '배음의 푸리에 정상파 중첩과 두 음의 맥놀이',
+    subtitle: '실제 악기의 음색은 기본파와 여러 배음 정상파의 합으로 결정되며, 비슷한 진동수 f₁, f₂가 만나면 맥놀이(|f₁ − f₂|)가 생깁니다.',
+    formula: 'y(x,t) = Σ cₙ sin(nπx/L) cos(nω₁t)   ·   f_맥놀이 = |f₁ − f₂|',
+    defaults: {
+      subMode: 'harmonics', // 'harmonics' | 'beats'
+      fundamentalFreq: 220, // Hz
+      harmonics: [1.0, 0.45, 0.25, 0.12, 0.06, 0.0],
+      beatF1: 220,
+      beatF2: 224
+    }
+  }
+};
+
+const HARMONIC_PRESETS = {
+  fundamental: { label: '기본 진동', coeffs: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0] },
+  violin: { label: '톱니파(현악기)', coeffs: [1.0, 0.5, 0.33, 0.25, 0.2, 0.16] },
+  clarinet: { label: '홀수배음(사각파)', coeffs: [1.0, 0.0, 0.33, 0.0, 0.2, 0.0] },
+  triangle: { label: '삼각파(부드러운음)', coeffs: [1.0, 0.0, -0.11, 0.0, 0.04, 0.0] }
+};
+
+function speedOfSound(tempC = 20) {
+  return 331.5 + 0.606 * tempC;
+}
+
+function stringWaveSpeed(tension = 80, linearDensity = 0.001) {
+  return Math.sqrt(Math.max(0.1, tension) / Math.max(1e-5, linearDensity));
+}
+
+function getAllowedHarmonics(scenarioId, sim) {
+  if (scenarioId === 'string') {
+    const L = sim.length;
+    const v = stringWaveSpeed(sim.tension, sim.linearDensity);
+    const list = [];
+    for (let n = 1; n <= 8; n++) {
+      const wavelength = (2 * L) / n;
+      const freq = (n * v) / (2 * L);
+      list.push({
+        n,
+        label: `제${n}배음 (n=${n})`,
+        wavelength,
+        freq,
+        nodes: n + 1,
+        antinodes: n
+      });
+    }
+    return { waveSpeed: v, modes: list };
+  }
+
+  if (scenarioId === 'openPipe') {
+    const L = sim.pipeLength;
+    const v = speedOfSound(sim.temperatureC);
+    const list = [];
+    for (let n = 1; n <= 8; n++) {
+      const wavelength = (2 * L) / n;
+      const freq = (n * v) / (2 * L);
+      list.push({
+        n,
+        label: `제${n}배음 (n=${n})`,
+        wavelength,
+        freq,
+        nodes: n,
+        antinodes: n + 1
+      });
+    }
+    return { waveSpeed: v, modes: list };
+  }
+
+  if (scenarioId === 'closedPipe') {
+    const L = sim.pipeLength;
+    const v = speedOfSound(sim.temperatureC);
+    const list = [];
+    for (let k = 1; k <= 7; k++) {
+      const n = 2 * k - 1;
+      const wavelength = (4 * L) / n;
+      const freq = (n * v) / (4 * L);
+      list.push({
+        n,
+        label: `제${n}배음 (n=${n})`,
+        wavelength,
+        freq,
+        nodes: k,
+        antinodes: k
+      });
+    }
+    return { waveSpeed: v, modes: list };
+  }
+
+  return { waveSpeed: 0, modes: [] };
+}
+
+function computeResonanceGain(scenarioId, sim, freqOverride = null) {
+  const { waveSpeed, modes } = getAllowedHarmonics(scenarioId, sim);
+  if (!modes.length) {
+    return { gain: 1, qualityScore: 1, nearest: null, waveSpeed, modes };
+  }
+  const f = freqOverride ?? sim.driveFreq;
+  const Q = sim.qFactor || 16;
+
+  let lorentzSum = 0;
+  let nearest = modes[0];
+  let bestRel = Infinity;
+
+  for (const mode of modes) {
+    const gamma = Math.max(2.0, mode.freq / (2 * Q));
+    const df = f - mode.freq;
+    const contrib = (gamma * gamma) / (df * df + gamma * gamma);
+    lorentzSum += contrib;
+    const rel = Math.abs(df) / mode.freq;
+    if (rel < bestRel) {
+      bestRel = rel;
+      nearest = mode;
+    }
+  }
+  const qualityScore = Math.min(1, lorentzSum);
+  const gain = 0.14 + 0.86 * Math.sqrt(qualityScore);
+  return {
+    gain,
+    qualityScore,
+    isResonant: qualityScore >= 0.72,
+    nearest,
+    relError: bestRel,
+    waveSpeed,
+    modes
+  };
+}
+
+function evaluateSuperposition(sim, xNorm, t = sim.t) {
+  // Domain spans L_vis = 2.0 m; boundary xNorm=1 is fixed or free
+  const L = 2.0;
+  const x = xNorm * L;
+  const lambda = Math.max(0.25, sim.wavelength);
+  const k = (2 * Math.PI) / lambda;
+  const omega = 2 * Math.PI * sim.frequency;
+  const A = sim.amplitude * 0.48;
+
+  if (sim.boundary === 'free') {
+    // Free boundary at x = L: reflected wave suffers 0 phase shift so x = L is an antinode
+    // y1 = A cos(k(x-L) - wt), y2 = A cos(k(x-L) + wt) -> sum = 2A cos(k(L-x)) cos(wt)
+    const argR = k * (x - L) - omega * t;
+    const argL = k * (x - L) + omega * t;
+    const y1 = A * Math.cos(argR);
+    const y2 = A * Math.cos(argL);
+    return {
+      y1,
+      y2,
+      y: y1 + y2,
+      envelope: 2 * A * Math.abs(Math.cos(k * (L - x)))
+    };
+  }
+
+  // Fixed boundary at x = L: phase shift pi upon reflection so y1 + y2 = 0 at x = L
+  const argR = k * (L - x) + omega * t;
+  const argL = k * (L - x) - omega * t;
+  // Incoming wave travels rightward: sin(k*(x-L) - wt) = -sin(k*(L-x) + wt)
+  const y1 = -A * Math.sin(argR);
+  const y2 = -A * Math.sin(argL);
+  // y1 + y2 = -2 A sin(k(L - x)) cos(wt)
+  return {
+    y1,
+    y2,
+    y: y1 + y2,
+    envelope: 2 * A * Math.abs(Math.sin(k * (L - x)))
+  };
+}
+
+function getSuperpositionNodesAntinodes(sim) {
+  const L = 2.0;
+  const lambda = Math.max(0.25, sim.wavelength);
+  const k = (2 * Math.PI) / lambda;
+  const nodes = [];
+  const antinodes = [];
+
+  if (sim.boundary === 'fixed') {
+    // sin(k(L - x)) = 0 => L - x = m * lambda / 2
+    for (let m = 0; m * (lambda * 0.5) <= L + 1e-6; m++) {
+      const x = L - m * (lambda * 0.5);
+      if (x >= -1e-6 && x <= L + 1e-6) nodes.push(x / L);
+    }
+    for (let m = 0; (m + 0.5) * (lambda * 0.5) <= L + 1e-6; m++) {
+      const x = L - (m + 0.5) * (lambda * 0.5);
+      if (x >= -1e-6 && x <= L + 1e-6) antinodes.push(x / L);
+    }
+  } else {
+    // cos(k(L - x)) = 0 => antinodes at L - m*lambda/2, nodes at L - (m+0.5)*lambda/2
+    for (let m = 0; m * (lambda * 0.5) <= L + 1e-6; m++) {
+      const x = L - m * (lambda * 0.5);
+      if (x >= -1e-6 && x <= L + 1e-6) antinodes.push(x / L);
+    }
+    for (let m = 0; (m + 0.5) * (lambda * 0.5) <= L + 1e-6; m++) {
+      const x = L - (m + 0.5) * (lambda * 0.5);
+      if (x >= -1e-6 && x <= L + 1e-6) nodes.push(x / L);
+    }
+  }
+  nodes.sort((a, b) => a - b);
+  antinodes.sort((a, b) => a - b);
+  return { nodes, antinodes };
+}
+
+function evaluateStringDisplacement(sim, xNorm, t = sim.t) {
+  const L = sim.length;
+  const x = xNorm * L;
+  const res = sim._cachedResonance || computeResonanceGain('string', sim);
+  const v = res.waveSpeed;
+  const k = (2 * Math.PI * sim.driveFreq) / v;
+  // Normalize visual oscillation speed so waves remain clearly visible at 60 fps regardless of kHz audio freq
+  const visPhase = sim.visPhase ?? 0;
+
+  let y = res.gain * Math.sin(k * (L - x)) * Math.cos(visPhase);
+  let env = res.gain * Math.abs(Math.sin(k * (L - x)));
+
+  // Add transient plucked modes if active
+  if (sim.pluck && sim.pluck.active) {
+    const dtPluck = Math.max(0, t - sim.pluck.startTime);
+    const dampBase = Math.exp(-dtPluck * 1.15);
+    if (dampBase < 0.008) {
+      sim.pluck.active = false;
+    } else {
+      let yPluck = 0;
+      let envPluck = 0;
+      const coeffs = sim.pluck.coeffs;
+      for (let m = 0; m < coeffs.length; m++) {
+        const n = m + 1;
+        const c = coeffs[m];
+        if (Math.abs(c) < 1e-5) continue;
+        const modeDamp = Math.exp(-dtPluck * (0.9 + 0.25 * n));
+        const spatial = Math.sin(n * Math.PI * xNorm);
+        yPluck += c * modeDamp * spatial * Math.cos(n * sim.pluck.visOmega * dtPluck);
+        envPluck += Math.abs(c) * modeDamp * Math.abs(spatial);
+      }
+      y = sim.driveActive ? y * 0.35 + yPluck : yPluck;
+      env = sim.driveActive ? Math.max(env * 0.35, envPluck) : envPluck;
+    }
+  }
+  return { y, envelope: env };
+}
+
+function pluckString(sim, xNorm, strength = 0.95) {
+  const a = Math.max(0.06, Math.min(0.94, xNorm));
+  const coeffs = [];
+  for (let n = 1; n <= 12; n++) {
+    // Exact Fourier sine series coefficients for a triangular pluck at x/L = a
+    const c =
+      ((2 * strength) / (n * n * Math.PI * Math.PI * a * (1 - a))) *
+      Math.sin(n * Math.PI * a);
+    coeffs.push(c);
+  }
+  sim.pluck = {
+    active: true,
+    startTime: sim.t,
+    pluckXNorm: a,
+    coeffs,
+    visOmega: 8.5 // visible fundamental angular speed rad/s
+  };
+  sim.driveActive = false;
+  return coeffs;
+}
+
+function evaluatePipeField(sim, xNorm) {
+  const L = sim.pipeLength;
+  const x = xNorm * L;
+  const scenarioId = sim.scenarioId === 'closedPipe' ? 'closedPipe' : 'openPipe';
+  const res = sim._cachedResonance || computeResonanceGain(scenarioId, sim);
+  const k = (2 * Math.PI * sim.driveFreq) / res.waveSpeed;
+  const phase = Math.cos(sim.visPhase ?? 0);
+
+  if (scenarioId === 'closedPipe') {
+    // Closed end at x = L: displacement xi = 0, pressure excess dp = max (90 deg out of spatial phase)
+    const spatialDisp = Math.sin(k * (L - x));
+    const spatialPress = Math.cos(k * (L - x));
+    return {
+      displacement: res.gain * spatialDisp * phase,
+      pressure: res.gain * spatialPress * (-phase),
+      dispEnv: res.gain * Math.abs(spatialDisp),
+      pressEnv: res.gain * Math.abs(spatialPress)
+    };
+  }
+
+  // Open end at x = L: displacement xi = max, pressure excess dp = 0
+  const spatialDisp = Math.cos(k * (L - x));
+  const spatialPress = -Math.sin(k * (L - x));
+  return {
+    displacement: res.gain * spatialDisp * phase,
+    pressure: res.gain * spatialPress * phase,
+    dispEnv: res.gain * Math.abs(spatialDisp),
+    pressEnv: res.gain * Math.abs(spatialPress)
+  };
+}
+
+function evaluateChladni(u, v, m, n, sign = -1) {
+  const term1 = Math.cos(m * Math.PI * u) * Math.cos(n * Math.PI * v);
+  const term2 = Math.cos(n * Math.PI * u) * Math.cos(m * Math.PI * v);
+  return 0.5 * (term1 + sign * term2);
+}
+
+function chladniFrequencyEstimate(m, n, baseFreq = 140) {
+  // Chladni's law heuristic scaling for square plate: f ~ C * (m + 2n)^p or (m^2 + n^2)
+  return Math.round(baseFreq * ((m * m + n * n) / 5));
+}
+
+function evaluateFourierString(sim, xNorm) {
+  if (sim.subMode === 'beats') {
+    const f1 = sim.beatF1;
+    const f2 = sim.beatF2;
+    const t = sim.t * 0.45; // time-slowed so beats between ~4 Hz difference oscillate cleanly visually
+    const y1 = 0.5 * Math.sin(2 * Math.PI * f1 * t - xNorm * 6 * Math.PI);
+    const y2 = 0.5 * Math.sin(2 * Math.PI * f2 * t - xNorm * 6 * Math.PI);
+    return { y: y1 + y2, y1, y2, envelope: Math.abs(Math.cos(Math.PI * (f1 - f2) * t)) };
+  }
+
+  let y = 0;
+  let normSum = 0;
+  const visOmega = 7.2;
+  for (let i = 0; i < sim.harmonics.length; i++) {
+    const n = i + 1;
+    const c = sim.harmonics[i];
+    normSum += Math.abs(c);
+    if (Math.abs(c) < 1e-5) continue;
+    y += c * Math.sin(n * Math.PI * xNorm) * Math.cos(n * visOmega * sim.t);
+  }
+  const scale = normSum > 1.2 ? 1.15 / normSum : 1.0;
+  return { y: y * scale, envelope: normSum * scale * 0.85 };
+}
+
+function createChladniSand(count = 1350) {
+  const sand = [];
+  for (let i = 0; i < count; i++) {
+    // Deterministic quasi-uniform initial distribution
+    const u = ((Math.sin(i * 12.9898 + 1.23) * 43758.5453) % 1 + 1) % 1;
+    const v = ((Math.sin(i * 78.233 + 4.56) * 43758.5453) % 1 + 1) % 1;
+    sand.push({ u: 0.02 + u * 0.96, v: 0.02 + v * 0.96, vx: 0, vy: 0 });
+  }
+  return sand;
+}
+
+function createPipeAirParticles(count = 420) {
+  const pts = [];
+  for (let i = 0; i < count; i++) {
+    const baseX = ((i + 0.5) / count) * 0.96 + 0.02;
+    const yFrac = (((Math.sin(i * 91.7 + 0.7) * 43758.5453) % 1) + 1) % 1;
+    pts.push({
+      x0: baseX,
+      yFrac: 0.1 + yFrac * 0.8
+    });
+  }
+  return pts;
+}
+
+function createSimulation(scenarioId = 'superposition', overrides = {}) {
+  const scenario = SCENARIOS[scenarioId] || SCENARIOS.superposition;
+  const d = scenario.defaults;
+
+  const sim = {
+    scenarioId: scenario.id,
+    scenario,
+    t: 0,
+    visPhase: 0,
+    driveActive: true,
+    pluck: null,
+    // Scenario-specific parameters
+    boundary: d.boundary ?? 'fixed',
+    wavelength: d.wavelength ?? 1.0,
+    frequency: d.frequency ?? 1.8,
+    amplitude: d.amplitude ?? 1.0,
+    showComponents: d.showComponents ?? true,
+    showEnvelope: d.showEnvelope ?? true,
+    showParticles: d.showParticles ?? true,
+    showPressure: d.showPressure ?? true,
+    showContours: d.showContours ?? true,
+
+    length: d.length ?? 0.8,
+    tension: d.tension ?? 80,
+    linearDensity: d.linearDensity ?? 0.001,
+    pipeLength: d.pipeLength ?? 0.8,
+    temperatureC: d.temperatureC ?? 20,
+    driveFreq: d.driveFreq ?? 220,
+    qFactor: d.qFactor ?? 16,
+
+    modeM: d.modeM ?? 2,
+    modeN: d.modeN ?? 3,
+    modeSign: d.modeSign ?? -1,
+    baseFreq: d.baseFreq ?? 196,
+
+    subMode: d.subMode ?? 'harmonics',
+    fundamentalFreq: d.fundamentalFreq ?? 220,
+    harmonics: d.harmonics ? [...d.harmonics] : [1, 0.45, 0.25, 0.12, 0.06, 0],
+    beatF1: d.beatF1 ?? 220,
+    beatF2: d.beatF2 ?? 224,
+
+    sand: scenario.id === 'chladni' ? createChladniSand(1350) : [],
+    airParticles:
+      scenario.id === 'openPipe' || scenario.id === 'closedPipe'
+        ? createPipeAirParticles(420)
+        : [],
+    _seed: 1337,
+    ...overrides
+  };
+
+  if (sim.scenarioId === 'string' || sim.scenarioId === 'openPipe' || sim.scenarioId === 'closedPipe') {
+    sim._cachedResonance = computeResonanceGain(sim.scenarioId, sim);
+  }
+  return sim;
+}
+
+function scatterChladniSand(sim) {
+  sim.sand = createChladniSand(sim.sand?.length || 1350);
+}
+
+function nextRand(sim) {
+  sim._seed = (sim._seed * 1664525 + 1013904223) >>> 0;
+  return sim._seed / 4294967296;
+}
+
+function stepSimulation(sim, dt = 1 / 60) {
+  sim.t += dt;
+  // Keep visual oscillation smoothly scaled so every harmonic stays clear visually
+  let visRate = 7.5;
+  if (sim.scenarioId === 'string' || sim.scenarioId === 'openPipe' || sim.scenarioId === 'closedPipe') {
+    const res = computeResonanceGain(sim.scenarioId, sim);
+    sim._cachedResonance = res;
+    const baseF = Math.max(40, res.modes[0]?.freq || 200);
+    visRate = 6.8 * Math.min(3.5, Math.max(0.6, sim.driveFreq / baseF));
+  } else if (sim.scenarioId === 'superposition') {
+    visRate = 2 * Math.PI * sim.frequency;
+  }
+  sim.visPhase += dt * visRate;
+
+  if (sim.scenarioId === 'chladni' && sim.sand.length > 0) {
+    const m = sim.modeM;
+    const n = sim.modeN;
+    const s = sim.modeSign;
+    const eps = 0.004;
+    const steps = Math.max(1, Math.min(4, Math.round(dt * 90)));
+    for (let k = 0; k < steps; k++) {
+      for (let i = 0; i < sim.sand.length; i++) {
+        const p = sim.sand[i];
+        const z = evaluateChladni(p.u, p.v, m, n, s);
+        const amp = Math.abs(z);
+        if (amp < 0.015) continue;
+        // Sand jumps radially proportional to local plate vibration |z| and drifts down gradient of z^2
+        const zx = (Math.abs(evaluateChladni(p.u + eps, p.v, m, n, s)) - amp) / eps;
+        const zy = (Math.abs(evaluateChladni(p.u, p.v + eps, m, n, s)) - amp) / eps;
+        const kick = amp * 0.022;
+        const jx = (nextRand(sim) - 0.5) * kick;
+        const jy = (nextRand(sim) - 0.5) * kick;
+        p.u += -zx * amp * 0.00055 + jx;
+        p.v += -zy * amp * 0.00055 + jy;
+        if (p.u < 0.01) p.u = 0.01 + nextRand(sim) * 0.02;
+        if (p.u > 0.99) p.u = 0.99 - nextRand(sim) * 0.02;
+        if (p.v < 0.01) p.v = 0.01 + nextRand(sim) * 0.02;
+        if (p.v > 0.99) p.v = 0.99 - nextRand(sim) * 0.02;
+      }
+    }
+  }
+}
+
+const SCENARIO_EXPLANATIONS = {
+  superposition: {
+    badge: '파동의 간섭과 정상파',
+    guide: '오른쪽 진행파와 왼쪽 반사파가 겹치면, 항상 상쇄 간섭하여 움직이지 않는 마디(Node)와 진폭이 2배(2A)로 보강되는 배(Antinode)가 번갈아 나타납니다. 인접한 두 마디 사이의 거리는 정확히 λ/2입니다.',
+    tryThis: '경계 조건을 "고정단 반사"와 "자유단 반사"로 전환하며 오른쪽 끝(x = L)이 마디에서 배로 바뀌는 위상 변화를 비교해 보세요.'
+  },
+  string: {
+    badge: '현의 진동과 고유 진동수',
+    guide: '양끝이 고정된 현은 속력 v = √(T/μ)로 파동이 왕복하며, 길이 L 안에 λ/2가 정수배 들어가는 진동수 fₙ = (n/2L)√(T/μ)에서만 크게 공진합니다.',
+    tryThis: '캔버스 위 현을 마우스로 직접 클릭해 튕겨 보거나(중앙 L/2을 튕기면 짝수 배음이 사라집니다!), 장력(T)을 4배로 올려 기본 진동수가 2배가 되는지 확인해 보세요.'
+  },
+  openPipe: {
+    badge: '열린 관의 기주 공명',
+    guide: '양쪽이 열린 관의 양끝은 공기가 자유롭게 드나드는 변위 배(압력 변화는 0인 압력 마디)가 됩니다. 따라서 모든 정수배 배음(n = 1, 2, 3…)이 허용됩니다.',
+    tryThis: '공기 분자 입자를 관찰해 보세요. 변위가 0인 마디에서는 입자들이 정지해 있지만, 양옆 입자가 동시에 모이고 흩어져 압력 변화(색상)가 최대(압력 배)가 됩니다!'
+  },
+  closedPipe: {
+    badge: '닫힌 관과 홀수 배음',
+    guide: '한쪽이 피스톤으로 막힌 관에서는 막힌 끝이 변위 마디(압력 배), 열린 끝이 변위 배가 되어 λ/4, 3λ/4, 5λ/4… 조건인 홀수 차 배음(n = 1, 3, 5…)만 공명합니다.',
+    tryThis: '관 길이(피스톤) 슬라이더를 천천히 움직여 보세요. 길이가 λ/4의 홀수배를 지날 때마다 공명 스펙트럼 피크와 입자 진동이 크게 솟구칩니다.'
+  },
+  chladni: {
+    badge: '2차원 정상파(클라드니)',
+    guide: '금속판 전체가 특정 고유 진동수로 떨릴 때, 진동 폭이 큰 영역(배)에 있던 모래들은 계속 튕겨 나와 진폭이 0인 마디선(Nodal line) 위로 모여 대칭 기하학 무늬를 만듭니다.',
+    tryThis: '모드 (m, n) 숫자나 대칭 부호(±)를 바꾼 뒤 "모래 새로 뿌리기"를 누르면 모래가 새 마디선을 따라 스스로 정렬하는 과정을 볼 수 있습니다.'
+  },
+  fourier: {
+    badge: '푸리에 중첩과 맥놀이',
+    guide: '임의의 주기적 파동(음색)은 기본 진동수와 그 정수배 배음 정상파들의 합으로 분해·합성할 수 있습니다. 또한 진동수가 비슷한 두 음(f₁, f₂)이 겹치면 |f₁ − f₂| 진동수로 소리가 커졌다 작아지는 맥놀이가 발생합니다.',
+    tryThis: '상단에서 "맥놀이(f₁·f₂)" 모드로 전환하고 진동수 차이를 1 Hz~8 Hz로 조절해 포락선(느린 진폭 변화)을 관찰해 보세요.'
+  }
+};
+
+const QUIZ_ITEMS = [
+  {
+    question: '정상파에서 인접한 마디(Node)와 마디 사이의 거리는 파장(λ)의 몇 배인가요?',
+    options: [
+      'λ / 2 (반파장)',
+      'λ / 4 (1/4파장)',
+      'λ (한 파장)',
+      '2λ (두 파장)'
+    ],
+    answer: 0,
+    explanation: '정상파의 공간 성분 sin(kx)는 반 파장(λ/2)마다 0이 되므로 인접한 마디-마디 또는 배-배 간격은 λ/2이며, 마디-배 간격이 λ/4입니다.'
+  },
+  {
+    question: '길이와 선밀도가 같은 기타 줄의 장력(T)을 4배로 당기면 기본 진동수(f₁)는 어떻게 변하나요?',
+    options: [
+      '2배가 된다.',
+      '4배가 된다.',
+      '1/2배가 된다.',
+      '변하지 않는다.'
+    ],
+    answer: 0,
+    explanation: '현에서의 파동 전파 속력은 v = √(T/μ)이고 기본 진동수는 f₁ = v/(2L)이므로, 장력 T가 4배가 되면 f₁은 √4 = 2배(한 옥타브 위)가 됩니다.'
+  },
+  {
+    question: '길이가 L인 관의 한쪽 끝이 막혀 있는 닫힌 관(폐관)에서 공명이 일어나는 배음 조건으로 옳은 것은?',
+    options: [
+      'n = 1, 3, 5, … 인 홀수 차 배음만 공명한다 (fₙ = n vₛ / 4L).',
+      'n = 1, 2, 3, … 인 모든 정수배 배음이 공명한다 (fₙ = n vₛ / 2L).',
+      'n = 2, 4, 6, … 인 짝수 차 배음만 공명한다.',
+      '관 길이와 무관하게 모든 진동수에서 공명한다.'
+    ],
+    answer: 0,
+    explanation: '막힌 끝은 변위 마디, 열린 끝은 변위 배여야 하므로 관 안에 반파장의 홀수배의 절반, 즉 (2k−1)(λ/4)가 들어가야 해 홀수 차 배음만 공명합니다.'
+  },
+  {
+    question: '기주 공명에서 음파(종파)의 "변위 마디(입자가 움직이지 않는 지점)"에서의 압력 변화 크기는 어떠한가요?',
+    options: [
+      '압력 변화(진폭)가 최대인 "압력 배"가 된다.',
+      '압력 변화도 항상 0인 "압력 마디"가 된다.',
+      '열린 끝과 마찬가지로 항상 대기압과 같다.',
+      '공기 밀도가 영구적으로 0이 된다.'
+    ],
+    answer: 0,
+    explanation: '변위 마디를 경계로 좌우 공기 입자가 동시에 가운데로 몰려들고(고압) 동시에 바깥으로 빠져나가므로(저압), 변위 마디는 압력 변화가 가장 큰 압력 배가 됩니다(공간 위상 90° 차이).'
+  },
+  {
+    question: '2차원 클라드니(Chladni) 진동판 실험에서 모래가 모여서 만드는 선은 어떤 곳인가요?',
+    options: [
+      '판의 상하 진폭이 항상 0인 마디선(Nodal line)',
+      '판의 진폭이 가장 큰 배(Antinode) 영역',
+      '정전기에 의해 양전하가 모이는 테두리선',
+      '무작위로 형성되며 진동수와 무관한 선'
+    ],
+    answer: 0,
+    explanation: '배 영역에서는 모래가 판의 진동으로 계속 튕겨 나가다가, 수직 진폭이 0이어서 움직이지 않는 마디선(z(x,y) = 0)에 도달하면 멈춰 선명한 도형을 그립니다.'
+  }
+];
+
+const MODEL_SOURCES = [
+  { label: 'OpenStax University Physics · Standing Waves & Resonance', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance' },
+  { label: 'OpenStax University Physics · Sound Resonance in Air Columns', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave' }
+];
+
+
+class StandingWaveRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+  }
+
+  getPalette() {
+    const isLight = document.body.dataset.theme === 'light';
+    if (isLight) {
+      return {
+        bgTop: '#f3f6fc',
+        bgBottom: '#e7eef9',
+        grid: 'rgba(48, 78, 156, 0.14)',
+        axis: 'rgba(20, 32, 88, 0.4)',
+        waveMain: '#1f1b8d',
+        waveGlow: 'rgba(31, 27, 141, 0.16)',
+        waveRight: '#0284c7',
+        waveLeft: '#c026d3',
+        envelope: 'rgba(31, 27, 141, 0.28)',
+        node: '#dc2626',
+        antinode: '#059669',
+        pressure: '#d97706',
+        particle: '#2563eb',
+        pipeWall: '#1e3a8a',
+        pipeFill: 'rgba(255, 255, 255, 0.65)',
+        plateBg: '#1e293b',
+        plateBorder: '#475569',
+        sand: '#fde047',
+        text: '#142058',
+        muted: '#475569',
+        badgeBg: 'rgba(255, 255, 255, 0.9)'
+      };
+    }
+    return {
+      bgTop: '#080c1a',
+      bgBottom: '#10182b',
+      grid: 'rgba(96, 165, 223, 0.14)',
+      axis: 'rgba(182, 201, 231, 0.36)',
+      waveMain: '#60a5df',
+      waveGlow: 'rgba(96, 165, 223, 0.28)',
+      waveRight: '#38bdf8',
+      waveLeft: '#e879f9',
+      envelope: 'rgba(96, 165, 223, 0.34)',
+      node: '#fb7185',
+      antinode: '#34d399',
+      pressure: '#fbbf24',
+      particle: '#7dd3fc',
+      pipeWall: '#60a5df',
+      pipeFill: 'rgba(15, 23, 42, 0.65)',
+      plateBg: '#0b1020',
+      plateBorder: '#304e9c',
+      sand: '#fde68a',
+      text: '#f8fafc',
+      muted: '#94a3b8',
+      badgeBg: 'rgba(16, 24, 43, 0.88)'
+    };
+  }
+
+  prepareMetrics() {
+    const rect = this.canvas.getBoundingClientRect();
+    const cssW = Math.max(260, rect.width || this.canvas.width);
+    const cssH = Math.max(240, rect.height || this.canvas.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const tw = Math.round(cssW * dpr);
+    const th = Math.round(cssH * dpr);
+    if (this.canvas.width !== tw || this.canvas.height !== th) {
+      this.canvas.width = tw;
+      this.canvas.height = th;
+    }
+    return { cssW, cssH, dpr };
+  }
+
+  render(sim) {
+    const m = this.prepareMetrics();
+    const ctx = this.ctx;
+    const pal = this.getPalette();
+
+    ctx.save();
+    ctx.scale(m.dpr, m.dpr);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, m.cssH);
+    bg.addColorStop(0, pal.bgTop);
+    bg.addColorStop(1, pal.bgBottom);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, m.cssW, m.cssH);
+
+    if (sim.scenarioId === 'superposition') {
+      this.drawSuperposition(ctx, sim, m, pal);
+    } else if (sim.scenarioId === 'string') {
+      this.drawString(ctx, sim, m, pal);
+    } else if (sim.scenarioId === 'openPipe' || sim.scenarioId === 'closedPipe') {
+      this.drawPipe(ctx, sim, m, pal);
+    } else if (sim.scenarioId === 'chladni') {
+      this.drawChladni(ctx, sim, m, pal);
+    } else if (sim.scenarioId === 'fourier') {
+      this.drawFourier(ctx, sim, m, pal);
+    }
+
+    ctx.restore();
+  }
+
+  drawWaveGrid(ctx, box, pal) {
+    ctx.save();
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    const cols = 8;
+    const rows = 4;
+    for (let i = 0; i <= cols; i++) {
+      const x = box.x + (box.w * i) / cols;
+      ctx.beginPath();
+      ctx.moveTo(x, box.y);
+      ctx.lineTo(x, box.y + box.h);
+      ctx.stroke();
+    }
+    for (let j = 0; j <= rows; j++) {
+      const y = box.y + (box.h * j) / rows;
+      ctx.beginPath();
+      ctx.moveTo(box.x, y);
+      ctx.lineTo(box.x + box.w, y);
+      ctx.stroke();
+    }
+    // Equilibrium centerline
+    ctx.strokeStyle = pal.axis;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(box.x, box.midY);
+    ctx.lineTo(box.x + box.w, box.midY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  drawSuperposition(ctx, sim, m, pal) {
+    const padX = Math.max(36, m.cssW * 0.065);
+    const box = {
+      x: padX,
+      y: m.cssH * 0.14,
+      w: m.cssW - padX * 2,
+      h: m.cssH * 0.72,
+      midY: m.cssH * 0.50
+    };
+    const yScale = box.h * 0.42;
+    this.drawWaveGrid(ctx, box, pal);
+
+    const N = 220;
+
+    // 1. Envelope shading
+    if (sim.showEnvelope) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const val = evaluateSuperposition(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY - val.envelope * yScale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      for (let i = N; i >= 0; i--) {
+        const u = i / N;
+        const val = evaluateSuperposition(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY + val.envelope * yScale;
+        ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = pal.waveGlow;
+      ctx.fill();
+
+      ctx.strokeStyle = pal.envelope;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.25;
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const val = evaluateSuperposition(sim, u);
+          const px = box.x + u * box.w;
+          const py = box.midY + sgn * val.envelope * yScale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 2. Traveling components y1 (rightward) & y2 (leftward)
+    if (sim.showComponents) {
+      ctx.save();
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      for (const [key, color] of [
+        ['y1', pal.waveRight],
+        ['y2', pal.waveLeft]
+      ]) {
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const val = evaluateSuperposition(sim, u);
+          const px = box.x + u * box.w;
+          const py = box.midY - val[key] * yScale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 3. Standing wave resultant
+    ctx.save();
+    ctx.strokeStyle = pal.waveMain;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const val = evaluateSuperposition(sim, u);
+      const px = box.x + u * box.w;
+      const py = box.midY - val.y * yScale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Medium beads oscillating purely vertically
+    if (sim.showParticles) {
+      ctx.save();
+      const beadCount = 24;
+      for (let i = 0; i <= beadCount; i++) {
+        const u = i / beadCount;
+        const val = evaluateSuperposition(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY - val.y * yScale;
+        ctx.fillStyle = Math.abs(val.envelope) < 0.06 ? pal.node : pal.particle;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 5. Boundary end visualization (Fixed wall vs Free ring on vertical rod)
+    const rightX = box.x + box.w;
+    ctx.save();
+    if (sim.boundary === 'fixed') {
+      ctx.fillStyle = pal.pipeWall;
+      ctx.fillRect(rightX, box.y + box.h * 0.25, 10, box.h * 0.5);
+      ctx.fillStyle = pal.node;
+      ctx.beginPath();
+      ctx.arc(rightX, box.midY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      const endY = box.midY - evaluateSuperposition(sim, 1.0).y * yScale;
+      ctx.strokeStyle = pal.muted;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(rightX, box.y + 12);
+      ctx.lineTo(rightX, box.y + box.h - 12);
+      ctx.stroke();
+      ctx.strokeStyle = pal.antinode;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(rightX, endY, 6.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 6. Node & Antinode markers + half-wavelength ruler
+    const { nodes, antinodes } = getSuperpositionNodesAntinodes(sim);
+    ctx.save();
+    ctx.font = '700 11px "Gmarket Sans", sans-serif';
+    ctx.textAlign = 'center';
+    for (const nu of nodes) {
+      const px = box.x + nu * box.w;
+      ctx.fillStyle = pal.node;
+      ctx.beginPath();
+      ctx.arc(px, box.midY, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText('마디', px, box.midY + 18);
+    }
+    for (const au of antinodes) {
+      const px = box.x + au * box.w;
+      ctx.fillStyle = pal.antinode;
+      ctx.fillText('배', px, box.y - 6);
+    }
+
+    if (nodes.length >= 2) {
+      const x1 = box.x + nodes[0] * box.w;
+      const x2 = box.x + nodes[1] * box.w;
+      const ry = box.y + box.h + 18;
+      ctx.strokeStyle = pal.pressure;
+      ctx.fillStyle = pal.pressure;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, ry);
+      ctx.lineTo(x2, ry);
+      ctx.moveTo(x1, ry - 4);
+      ctx.lineTo(x1, ry + 4);
+      ctx.moveTo(x2, ry - 4);
+      ctx.lineTo(x2, ry + 4);
+      ctx.stroke();
+      ctx.fillText(`마디 간격 = λ/2 (${(sim.wavelength * 0.5).toFixed(2)} m)`, (x1 + x2) * 0.5, ry + 15);
+    }
+
+    // Legend top-left
+    ctx.textAlign = 'left';
+    if (sim.showComponents) {
+      ctx.fillStyle = pal.waveRight;
+      ctx.fillText('--- 입사파(+x)', box.x, box.y - 22);
+      ctx.fillStyle = pal.waveLeft;
+      ctx.fillText('--- 반사파(−x)', box.x + 110, box.y - 22);
+      ctx.fillStyle = pal.waveMain;
+      ctx.fillText('━ 합성 정상파', box.x + 225, box.y - 22);
+    }
+    ctx.restore();
+  }
+
+  drawString(ctx, sim, m, pal) {
+    const padX = Math.max(40, m.cssW * 0.08);
+    const box = {
+      x: padX,
+      y: m.cssH * 0.16,
+      w: m.cssW - padX * 2,
+      h: m.cssH * 0.68,
+      midY: m.cssH * 0.5
+    };
+    const yScale = box.h * 0.42;
+    this.drawWaveGrid(ctx, box, pal);
+
+    const res = sim._cachedResonance || computeResonanceGain('string', sim);
+    const N = 220;
+
+    if (sim.showEnvelope) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const { envelope } = evaluateStringDisplacement(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY - envelope * yScale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      for (let i = N; i >= 0; i--) {
+        const u = i / N;
+        const { envelope } = evaluateStringDisplacement(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY + envelope * yScale;
+        ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = res.isResonant ? 'rgba(52, 211, 153, 0.18)' : pal.waveGlow;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // String displacement curve
+    ctx.save();
+    ctx.strokeStyle = res.isResonant && sim.driveActive ? pal.antinode : pal.waveMain;
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const { y } = evaluateStringDisplacement(sim, u);
+      const px = box.x + u * box.w;
+      const py = box.midY - y * yScale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Bridge anchors on both ends
+    ctx.save();
+    ctx.fillStyle = pal.pipeWall;
+    ctx.fillRect(box.x - 10, box.midY - 38, 10, 76);
+    ctx.fillRect(box.x + box.w, box.midY - 38, 10, 76);
+    ctx.fillStyle = pal.node;
+    ctx.beginPath();
+    ctx.arc(box.x, box.midY, 5, 0, Math.PI * 2);
+    ctx.arc(box.x + box.w, box.midY, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Show resonant mode nodes if near resonance
+    if (sim.driveActive && res.isResonant && res.nearest) {
+      const n = res.nearest.n;
+      ctx.font = '700 11px "Gmarket Sans", sans-serif';
+      ctx.textAlign = 'center';
+      for (let k = 1; k < n; k++) {
+        const nu = k / n;
+        const px = box.x + nu * box.w;
+        ctx.fillStyle = pal.node;
+        ctx.beginPath();
+        ctx.arc(px, box.midY, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText('마디', px, box.midY + 18);
+      }
+      for (let k = 0; k < n; k++) {
+        const au = (k + 0.5) / n;
+        ctx.fillStyle = pal.antinode;
+        ctx.fillText('배', box.x + au * box.w, box.y - 6);
+      }
+    }
+
+    // Status pill inside canvas
+    ctx.font = '700 12px "Gmarket Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = sim.pluck?.active
+      ? pal.pressure
+      : res.isResonant
+      ? pal.antinode
+      : pal.muted;
+    const statusText = sim.pluck?.active
+      ? `자유 진동(튕김 위치 x/L = ${sim.pluck.pluckXNorm.toFixed(2)})`
+      : res.isResonant
+      ? `공진! ${res.nearest.label} (${res.nearest.freq.toFixed(1)} Hz)`
+      : `비공명 강제 진동 (가장 가까운 공명: ${res.nearest.label} · ${res.nearest.freq.toFixed(1)} Hz)`;
+    ctx.fillText(statusText, box.x, box.y - 20);
+    ctx.restore();
+  }
+
+  drawPipe(ctx, sim, m, pal) {
+    const isClosed = sim.scenarioId === 'closedPipe';
+    const maxLen = 1.20;
+    const ratio = Math.max(0.25, Math.min(1.0, sim.pipeLength / maxLen));
+
+    const padX = Math.max(42, m.cssW * 0.08);
+    const fullW = m.cssW - padX * 2;
+    const pipeW = fullW * ratio;
+    const pipeX = padX;
+    const pipeY = m.cssH * 0.16;
+    const pipeH = m.cssH * 0.34;
+    const pipeMidY = pipeY + pipeH * 0.5;
+
+    const graphY = m.cssH * 0.58;
+    const graphH = m.cssH * 0.28;
+    const graphMidY = graphY + graphH * 0.5;
+
+    const res = sim._cachedResonance || computeResonanceGain(sim.scenarioId, sim);
+
+    // 1. Acoustic Tube Body + Longitudinal Pressure Shading
+    ctx.save();
+    ctx.fillStyle = pal.pipeFill;
+    ctx.fillRect(pipeX, pipeY, pipeW, pipeH);
+
+    const slices = 72;
+    const sw = pipeW / slices;
+    for (let i = 0; i < slices; i++) {
+      const u = (i + 0.5) / slices;
+      const pf = evaluatePipeField(sim, u);
+      const alpha = Math.min(0.45, Math.abs(pf.pressure) * 0.45);
+      if (alpha > 0.01) {
+        ctx.fillStyle =
+          pf.pressure >= 0
+            ? `rgba(251, 191, 36, ${alpha})` // Compression (+)
+            : `rgba(56, 189, 248, ${alpha})`; // Rarefaction (-)
+        ctx.fillRect(pipeX + i * sw, pipeY + 2, sw + 0.8, pipeH - 4);
+      }
+    }
+
+    // Top and bottom glass pipe walls
+    ctx.strokeStyle = pal.pipeWall;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pipeX, pipeY);
+    ctx.lineTo(pipeX + pipeW, pipeY);
+    ctx.moveTo(pipeX, pipeY + pipeH);
+    ctx.lineTo(pipeX + pipeW, pipeY + pipeH);
+    ctx.stroke();
+
+    // Closed piston plug if closedPipe
+    if (isClosed) {
+      ctx.fillStyle = pal.pipeWall;
+      ctx.fillRect(pipeX + pipeW - 6, pipeY - 4, 16, pipeH + 8);
+      // Piston handle
+      ctx.strokeStyle = pal.muted;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(pipeX + pipeW + 10, pipeMidY);
+      ctx.lineTo(pipeX + fullW + 12, pipeMidY);
+      ctx.stroke();
+    }
+
+    // Sound speaker diaphragm on left open end
+    ctx.strokeStyle = pal.waveRight;
+    ctx.lineWidth = 2.5;
+    const coneX = pipeX - 10;
+    ctx.beginPath();
+    ctx.moveTo(coneX - 10, pipeMidY - 12);
+    ctx.lineTo(coneX, pipeMidY - 24);
+    ctx.lineTo(coneX, pipeMidY + 24);
+    ctx.lineTo(coneX - 10, pipeMidY + 12);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Longitudinal Air Molecules inside pipe
+    if (sim.showParticles) {
+      const maxShift = Math.min(24, pipeW * 0.055);
+      for (let i = 0; i < sim.airParticles.length; i++) {
+        const pt = sim.airParticles[i];
+        const pf = evaluatePipeField(sim, pt.x0);
+        const px = pipeX + pt.x0 * pipeW + pf.displacement * maxShift;
+        const py = pipeY + pt.yFrac * pipeH;
+        if (px < pipeX + 2 || px > pipeX + pipeW - (isClosed ? 8 : 2)) continue;
+        ctx.fillStyle = pal.particle;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. Transverse Overlay Plot below pipe: Displacement (blue/green) vs Pressure (amber dashed)
+    const gBox = { x: pipeX, y: graphY, w: pipeW, h: graphH, midY: graphMidY };
+    this.drawWaveGrid(ctx, gBox, pal);
+    const yAmp = graphH * 0.42;
+    const N = 160;
+
+    // Displacement envelope & instantaneous curve
+    ctx.strokeStyle = pal.waveMain;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const pf = evaluatePipeField(sim, u);
+      const px = pipeX + u * pipeW;
+      const py = graphMidY - pf.displacement * yAmp;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Pressure curve
+    if (sim.showPressure) {
+      ctx.strokeStyle = pal.pressure;
+      ctx.lineWidth = 2.1;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const pf = evaluatePipeField(sim, u);
+        const px = pipeX + u * pipeW;
+        const py = graphMidY - pf.pressure * yAmp;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Labels
+    ctx.font = '700 11px "Gmarket Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = res.isResonant ? pal.antinode : pal.muted;
+    ctx.fillText(
+      res.isResonant
+        ? `공명! ${res.nearest.label} (L = ${sim.pipeLength.toFixed(2)} m, f = ${res.nearest.freq.toFixed(1)} Hz)`
+        : `관 길이 L = ${sim.pipeLength.toFixed(2)} m · 가장 가까운 공명: ${res.nearest.label} (${res.nearest.freq.toFixed(1)} Hz)`,
+      pipeX,
+      pipeY - 12
+    );
+
+    ctx.fillStyle = pal.waveMain;
+    ctx.fillText('━ 공기 변위(ξ)', pipeX, graphY - 8);
+    if (sim.showPressure) {
+      ctx.fillStyle = pal.pressure;
+      ctx.fillText('--- 압력 변화(ΔP)', pipeX + 115, graphY - 8);
+    }
+    ctx.restore();
+  }
+
+  drawChladni(ctx, sim, m, pal) {
+    const size = Math.min(m.cssW * 0.78, m.cssH * 0.78);
+    const ox = (m.cssW - size) * 0.5;
+    const oy = (m.cssH - size) * 0.5 + 8;
+
+    ctx.save();
+    // Subtle plate vibration contour backdrop
+    if (sim.showContours) {
+      const cells = 36;
+      const cs = size / cells;
+      for (let iy = 0; iy < cells; iy++) {
+        const v = (iy + 0.5) / cells;
+        for (let ix = 0; ix < cells; ix++) {
+          const u = (ix + 0.5) / cells;
+          const z = evaluateChladni(u, v, sim.modeM, sim.modeN, sim.modeSign);
+          const mag = Math.min(1, Math.abs(z));
+          if (z >= 0) {
+            ctx.fillStyle = `rgba(56, 189, 248, ${(mag * 0.24).toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `rgba(186, 103, 243, ${(mag * 0.24).toFixed(3)})`;
+          }
+          ctx.fillRect(ox + ix * cs, oy + iy * cs, cs + 0.6, cs + 0.6);
+        }
+      }
+    } else {
+      ctx.fillStyle = pal.plateBg;
+      ctx.fillRect(ox, oy, size, size);
+    }
+
+    // Plate border & central driver mount
+    ctx.strokeStyle = pal.plateBorder;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(ox, oy, size, size);
+
+    // Sand grains settling on nodal lines
+    ctx.fillStyle = pal.sand;
+    for (let i = 0; i < sim.sand.length; i++) {
+      const p = sim.sand[i];
+      ctx.fillRect(ox + p.u * size - 1, oy + p.v * size - 1, 2.2, 2.2);
+    }
+
+    // Center clamp bolt
+    ctx.fillStyle = pal.muted;
+    ctx.beginPath();
+    ctx.arc(ox + size * 0.5, oy + size * 0.5, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Header text
+    const fEst = chladniFrequencyEstimate(sim.modeM, sim.modeN, sim.baseFreq);
+    ctx.font = '700 12px "Gmarket Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = pal.text;
+    ctx.fillText(
+      `모드 (m=${sim.modeM}, n=${sim.modeN}, ${sim.modeSign > 0 ? '+' : '−'}) · 공진 주파수 ≈ ${fEst} Hz`,
+      m.cssW * 0.5,
+      oy - 12
+    );
+    ctx.restore();
+  }
+
+  drawFourier(ctx, sim, m, pal) {
+    const padX = Math.max(40, m.cssW * 0.08);
+    const box = {
+      x: padX,
+      y: m.cssH * 0.16,
+      w: m.cssW - padX * 2,
+      h: m.cssH * 0.68,
+      midY: m.cssH * 0.5
+    };
+    const yScale = box.h * 0.40;
+    this.drawWaveGrid(ctx, box, pal);
+
+    const N = 240;
+
+    if (sim.subMode === 'beats') {
+      // Draw f1, f2 faint waves + resultant + slow beat envelope
+      ctx.save();
+      ctx.lineWidth = 1.3;
+      ctx.setLineDash([4, 4]);
+      for (const [key, col] of [
+        ['y1', pal.waveRight],
+        ['y2', pal.waveLeft]
+      ]) {
+        ctx.strokeStyle = col;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const val = evaluateFourierString(sim, u);
+          const px = box.x + u * box.w;
+          const py = box.midY - val[key] * yScale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = pal.waveMain;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const val = evaluateFourierString(sim, u);
+        const px = box.x + u * box.w;
+        const py = box.midY - val.y * yScale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.font = '700 12px "Gmarket Sans", sans-serif';
+      ctx.fillStyle = pal.text;
+      ctx.textAlign = 'left';
+      ctx.fillText(
+        `맥놀이 진동수 f_beat = |${sim.beatF1} − ${sim.beatF2}| = ${Math.abs(sim.beatF1 - sim.beatF2)} Hz`,
+        box.x,
+        box.y - 16
+      );
+      ctx.restore();
+      return;
+    }
+
+    // Draw individual active harmonic dashed lines
+    ctx.save();
+    const visOmega = 7.2;
+    let normSum = 0;
+    for (const c of sim.harmonics) normSum += Math.abs(c);
+    const scale = normSum > 1.2 ? 1.15 / normSum : 1.0;
+
+    for (let hIdx = 0; hIdx < sim.harmonics.length; hIdx++) {
+      const c = sim.harmonics[hIdx];
+      if (Math.abs(c) < 0.02) continue;
+      const n = hIdx + 1;
+      ctx.strokeStyle = hIdx % 2 === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(232, 121, 249, 0.45)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const u = i / 140;
+        const y = c * scale * Math.sin(n * Math.PI * u) * Math.cos(n * visOmega * sim.t);
+        const px = box.x + u * box.w;
+        const py = box.midY - y * yScale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Draw resultant Fourier standing wave
+    ctx.strokeStyle = pal.waveMain;
+    ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      const val = evaluateFourierString(sim, u);
+      const px = box.x + u * box.w;
+      const py = box.midY - val.y * yScale;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = pal.pipeWall;
+    ctx.fillRect(box.x - 8, box.midY - 34, 8, 68);
+    ctx.fillRect(box.x + box.w, box.midY - 34, 8, 68);
+    ctx.restore();
+  }
+}
+
+
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'arcadia-standing-wave-records-v1';
+
+const canvas = $('wave-canvas');
+const plotCanvas = $('wave-plot');
+const plotCtx = plotCanvas.getContext('2d');
+const renderer = new StandingWaveRenderer(canvas);
+
+let sim = createSimulation('superposition');
+let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let speedMultiplier = 1.0;
+
+// Optional Web Audio synthesizer (strictly off until clicked)
+let soundEnabled = false;
+let audioCtx = null;
+let masterGain = null;
+let oscNodes = [];
+
+function ensureAudio() {
+  if (audioCtx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  audioCtx = new AC();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0;
+  masterGain.connect(audioCtx.destination);
+  for (let i = 0; i < 6; i++) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 220 * (i + 1);
+    g.gain.value = 0;
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start();
+    oscNodes.push({ osc, g });
+  }
+  return true;
+}
+
+function syncAudio() {
+  if (!soundEnabled || !audioCtx || !masterGain) return;
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  const now = audioCtx.currentTime;
+  if (!playing) {
+    masterGain.gain.setTargetAtTime(0, now, 0.04);
+    return;
+  }
+
+  if (sim.scenarioId === 'fourier') {
+    if (sim.subMode === 'beats') {
+      masterGain.gain.setTargetAtTime(0.14, now, 0.04);
+      oscNodes[0].osc.frequency.setTargetAtTime(sim.beatF1, now, 0.02);
+      oscNodes[0].g.gain.setTargetAtTime(0.5, now, 0.02);
+      oscNodes[1].osc.frequency.setTargetAtTime(sim.beatF2, now, 0.02);
+      oscNodes[1].g.gain.setTargetAtTime(0.5, now, 0.02);
+      for (let i = 2; i < 6; i++) oscNodes[i].g.gain.setTargetAtTime(0, now, 0.02);
+    } else {
+      masterGain.gain.setTargetAtTime(0.16, now, 0.04);
+      for (let i = 0; i < 6; i++) {
+        oscNodes[i].osc.frequency.setTargetAtTime(sim.fundamentalFreq * (i + 1), now, 0.02);
+        oscNodes[i].g.gain.setTargetAtTime(Math.abs(sim.harmonics[i]) * 0.32, now, 0.02);
+      }
+    }
+    return;
+  }
+
+  if (sim.scenarioId === 'chladni') {
+    const f = chladniFrequencyEstimate(sim.modeM, sim.modeN, sim.baseFreq);
+    masterGain.gain.setTargetAtTime(0.10, now, 0.04);
+    oscNodes[0].osc.frequency.setTargetAtTime(Math.max(80, Math.min(1400, f)), now, 0.02);
+    oscNodes[0].g.gain.setTargetAtTime(0.6, now, 0.02);
+    for (let i = 1; i < 6; i++) oscNodes[i].g.gain.setTargetAtTime(0, now, 0.02);
+    return;
+  }
+
+  if (sim.scenarioId === 'string' || sim.scenarioId === 'openPipe' || sim.scenarioId === 'closedPipe') {
+    const res = computeResonanceGain(sim.scenarioId, sim);
+    masterGain.gain.setTargetAtTime(0.15 * res.gain, now, 0.04);
+    oscNodes[0].osc.frequency.setTargetAtTime(Math.max(60, Math.min(1800, sim.driveFreq)), now, 0.02);
+    oscNodes[0].g.gain.setTargetAtTime(0.8, now, 0.02);
+    oscNodes[1].osc.frequency.setTargetAtTime(Math.max(120, Math.min(3600, sim.driveFreq * 2)), now, 0.02);
+    oscNodes[1].g.gain.setTargetAtTime(res.isResonant ? 0.14 : 0.03, now, 0.02);
+    for (let i = 2; i < 6; i++) oscNodes[i].g.gain.setTargetAtTime(0, now, 0.02);
+    return;
+  }
+
+  // Superposition visual slow wave -> audible carrier proportional to frequency
+  masterGain.gain.setTargetAtTime(0.08, now, 0.04);
+  oscNodes[0].osc.frequency.setTargetAtTime(140 + sim.frequency * 45, now, 0.02);
+  oscNodes[0].g.gain.setTargetAtTime(0.55, now, 0.02);
+  for (let i = 1; i < 6; i++) oscNodes[i].g.gain.setTargetAtTime(0, now, 0.02);
+}
+
+function toggleSound() {
+  if (!soundEnabled) {
+    if (!ensureAudio()) return;
+    soundEnabled = true;
+    $('sound-btn').setAttribute('aria-pressed', 'true');
+    $('sound-btn').textContent = '🔊 소리 켜짐';
+    syncAudio();
+  } else {
+    soundEnabled = false;
+    $('sound-btn').setAttribute('aria-pressed', 'false');
+    $('sound-btn').textContent = '🔇 소리 꺼짐';
+    if (audioCtx && masterGain) {
+      masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+    }
+  }
+}
+
+function loadScenario(id) {
+  sim = createSimulation(id);
+  document.querySelectorAll('.tabs button[data-scenario]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.scenario === id));
+  });
+
+  const info = SCENARIO_EXPLANATIONS[id];
+  $('principle-kicker').textContent = info.badge;
+  $('principle-title').textContent = sim.scenario.title;
+  $('principle-caption').textContent = info.guide;
+  $('main-formula').textContent = sim.scenario.formula;
+  $('story').textContent = info.tryThis;
+
+  syncControlsVisibility();
+  syncControlValues();
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  renderer.render(sim);
+  syncAudio();
+}
+
+function syncControlsVisibility() {
+  const id = sim.scenarioId;
+  const groups = {
+    'grp-superposition': id === 'superposition',
+    'grp-string': id === 'string',
+    'grp-pipe': id === 'openPipe' || id === 'closedPipe',
+    'grp-resonance-freq': id === 'string' || id === 'openPipe' || id === 'closedPipe',
+    'grp-chladni': id === 'chladni',
+    'grp-fourier': id === 'fourier',
+    'grp-fourier-harmonics': id === 'fourier' && sim.subMode === 'harmonics',
+    'grp-fourier-beats': id === 'fourier' && sim.subMode === 'beats'
+  };
+  for (const [elId, show] of Object.entries(groups)) {
+    const el = $(elId);
+    if (el) el.hidden = !show;
+  }
+
+  $('harmonic-table-section').hidden = !(id === 'string' || id === 'openPipe' || id === 'closedPipe');
+  $('foot-hint').textContent =
+    id === 'string'
+      ? '현의 원하는 지점을 클릭해 직접 튕겨 보세요(중앙 L/2 튕김 시 짝수 배음 소거)'
+      : id === 'chladni'
+      ? '모드 (m, n)를 바꾼 뒤 "모래 새로 뿌리기"로 정렬 과정을 관찰하세요'
+      : '상단 버튼 또는 슬라이더로 공명 조건과 파형 변화를 탐구하세요';
+}
+
+function syncControlValues() {
+  // Superposition
+  $('bound-fixed').setAttribute('aria-pressed', String(sim.boundary === 'fixed'));
+  $('bound-free').setAttribute('aria-pressed', String(sim.boundary === 'free'));
+  $('sup-lambda-slider').value = String(sim.wavelength);
+  $('sup-lambda-out').textContent = `${sim.wavelength.toFixed(2)} m`;
+  $('sup-freq-slider').value = String(sim.frequency);
+  $('sup-freq-out').textContent = `${sim.frequency.toFixed(1)} Hz`;
+  $('opt-comp').checked = sim.showComponents;
+  $('opt-env').checked = sim.showEnvelope;
+  $('opt-part').checked = sim.showParticles;
+
+  // String
+  $('str-len-slider').value = String(sim.length);
+  $('str-len-out').textContent = `${sim.length.toFixed(2)} m`;
+  $('str-ten-slider').value = String(sim.tension);
+  $('str-ten-out').textContent = `${sim.tension.toFixed(0)} N`;
+  $('str-mu-slider').value = String(Math.round(sim.linearDensity * 1000));
+  $('str-mu-out').textContent = `${(sim.linearDensity * 1000).toFixed(1)} g/m`;
+
+  // Pipe
+  $('pipe-len-slider').value = String(sim.pipeLength);
+  $('pipe-len-out').textContent = `${sim.pipeLength.toFixed(2)} m`;
+  $('pipe-temp-slider').value = String(sim.temperatureC);
+  $('pipe-temp-out').textContent = `${sim.temperatureC.toFixed(0)} °C`;
+  $('opt-pressure').checked = sim.showPressure;
+  $('opt-pipe-part').checked = sim.showParticles;
+
+  // Shared driving freq
+  $('drive-freq-slider').value = String(Math.round(sim.driveFreq));
+  $('drive-freq-out').textContent = `${sim.driveFreq.toFixed(1)} Hz`;
+
+  // Chladni
+  $('chl-m-slider').value = String(sim.modeM);
+  $('chl-m-out').textContent = `m = ${sim.modeM}`;
+  $('chl-n-slider').value = String(sim.modeN);
+  $('chl-n-out').textContent = `n = ${sim.modeN}`;
+  $('chl-sign-minus').setAttribute('aria-pressed', String(sim.modeSign === -1));
+  $('chl-sign-plus').setAttribute('aria-pressed', String(sim.modeSign === 1));
+  $('opt-chl-contour').checked = sim.showContours;
+
+  // Fourier
+  $('sub-harmonics').setAttribute('aria-pressed', String(sim.subMode === 'harmonics'));
+  $('sub-beats').setAttribute('aria-pressed', String(sim.subMode === 'beats'));
+  $('fourier-f0-slider').value = String(sim.fundamentalFreq);
+  $('fourier-f0-out').textContent = `${sim.fundamentalFreq} Hz`;
+  for (let i = 0; i < 6; i++) {
+    const sl = $(`harm-${i + 1}`);
+    const out = $(`harm-${i + 1}-out`);
+    if (sl && out) {
+      sl.value = String(sim.harmonics[i]);
+      out.textContent = sim.harmonics[i].toFixed(2);
+    }
+  }
+  $('beat-f1-slider').value = String(sim.beatF1);
+  $('beat-f1-out').textContent = `${sim.beatF1} Hz`;
+  $('beat-f2-slider').value = String(sim.beatF2);
+  $('beat-f2-out').textContent = `${sim.beatF2} Hz`;
+
+  $('speed-slider').value = String(speedMultiplier);
+  $('speed-out').textContent = `${speedMultiplier.toFixed(2)}×`;
+}
+
+function syncHarmonicChips() {
+  const wrap = $('harmonic-snap-chips');
+  if (!(sim.scenarioId === 'string' || sim.scenarioId === 'openPipe' || sim.scenarioId === 'closedPipe')) {
+    wrap.replaceChildren();
+    return;
+  }
+  const { modes } = getAllowedHarmonics(sim.scenarioId, sim);
+  const items = modes.slice(0, 6);
+  wrap.replaceChildren(
+    ...items.map(m => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `n=${m.n} (${m.freq.toFixed(0)}Hz)`;
+      btn.setAttribute('aria-pressed', String(Math.abs(sim.driveFreq - m.freq) < 2));
+      btn.addEventListener('click', () => {
+        sim.driveFreq = Number(m.freq.toFixed(2));
+        sim.driveActive = true;
+        sim.pluck = null;
+        $('drive-freq-slider').value = String(Math.round(sim.driveFreq));
+        $('drive-freq-out').textContent = `${sim.driveFreq.toFixed(1)} Hz`;
+        syncHarmonicChips();
+        updateTelemetry();
+        drawAnalysisPlot();
+        syncAudio();
+      });
+      return btn;
+    })
+  );
+}
+
+function updateTelemetry() {
+  $('stage-title-bar').textContent = sim.scenario.shortTitle;
+  $('clock-out').textContent = `t = ${sim.t.toFixed(2)} s`;
+
+  const id = sim.scenarioId;
+  if (id === 'superposition') {
+    const { nodes, antinodes } = getSuperpositionNodesAntinodes(sim);
+    const v = sim.wavelength * sim.frequency;
+    $('r1-label').textContent = '파장 λ';
+    $('r1-val').textContent = sim.wavelength.toFixed(2);
+    $('r1-unit').textContent = 'm';
+    $('r2-label').textContent = '마디 간격 (λ/2)';
+    $('r2-val').textContent = (sim.wavelength * 0.5).toFixed(2);
+    $('r2-unit').textContent = 'm';
+    $('r3-label').textContent = '마디 / 배 수';
+    $('r3-val').textContent = `${nodes.length} / ${antinodes.length}`;
+    $('r3-unit').textContent = '개';
+    $('r4-label').textContent = '파동 속력 v';
+    $('r4-val').textContent = v.toFixed(2);
+    $('r4-unit').textContent = 'm/s';
+    $('res-badge').textContent = sim.boundary === 'fixed' ? '고정단 (x=L 마디)' : '자유단 (x=L 배)';
+    return;
+  }
+
+  if (id === 'string' || id === 'openPipe' || id === 'closedPipe') {
+    const res = computeResonanceGain(id, sim);
+    const curLambda = res.waveSpeed / Math.max(1, sim.driveFreq);
+    $('r1-label').textContent = '전파 속력 v';
+    $('r1-val').textContent = res.waveSpeed.toFixed(1);
+    $('r1-unit').textContent = 'm/s';
+    $('r2-label').textContent = '현재 파장 λ';
+    $('r2-val').textContent = curLambda.toFixed(3);
+    $('r2-unit').textContent = 'm';
+    $('r3-label').textContent = '기본 진동수 f₁';
+    $('r3-val').textContent = res.modes[0].freq.toFixed(1);
+    $('r3-unit').textContent = 'Hz';
+    $('r4-label').textContent = '진폭 응답도';
+    $('r4-val').textContent = `${Math.round(res.qualityScore * 100)}`;
+    $('r4-unit').textContent = '%';
+    $('res-badge').textContent = sim.pluck?.active
+      ? '자유 진동(손 튕김)'
+      : res.isResonant
+      ? `공명 상태 (${res.nearest.label})`
+      : `비공명 (근접: ${res.nearest.label})`;
+    updateHarmonicTable(res);
+    return;
+  }
+
+  if (id === 'chladni') {
+    const fEst = chladniFrequencyEstimate(sim.modeM, sim.modeN, sim.baseFreq);
+    $('r1-label').textContent = '모드 지수';
+    $('r1-val').textContent = `(${sim.modeM}, ${sim.modeN})`;
+    $('r1-unit').textContent = '';
+    $('r2-label').textContent = '추정 공진수';
+    $('r2-val').textContent = String(fEst);
+    $('r2-unit').textContent = 'Hz';
+    $('r3-label').textContent = '모래 입자';
+    $('r3-val').textContent = String(sim.sand.length);
+    $('r3-unit').textContent = '개';
+    $('r4-label').textContent = '대칭 조건';
+    $('r4-val').textContent = sim.modeSign > 0 ? '대칭(+)' : '반대칭(−)';
+    $('r4-unit').textContent = '';
+    $('res-badge').textContent = '2D 정상파 마디선 정렬';
+    return;
+  }
+
+  if (id === 'fourier') {
+    if (sim.subMode === 'beats') {
+      const df = Math.abs(sim.beatF1 - sim.beatF2);
+      const favg = 0.5 * (sim.beatF1 + sim.beatF2);
+      $('r1-label').textContent = '진동수 f₁ / f₂';
+      $('r1-val').textContent = `${sim.beatF1} / ${sim.beatF2}`;
+      $('r1-unit').textContent = 'Hz';
+      $('r2-label').textContent = '맥놀이 진동수';
+      $('r2-val').textContent = String(df);
+      $('r2-unit').textContent = 'Hz';
+      $('r3-label').textContent = '맥놀이 주기';
+      $('r3-val').textContent = df > 0 ? (1 / df).toFixed(2) : '∞';
+      $('r3-unit').textContent = 's';
+      $('r4-label').textContent = '합성 음높이';
+      $('r4-val').textContent = favg.toFixed(1);
+      $('r4-unit').textContent = 'Hz';
+      $('res-badge').textContent = `초당 ${df}회 맥놀이`;
+    } else {
+      const activeCount = sim.harmonics.filter(v => Math.abs(v) > 0.02).length;
+      $('r1-label').textContent = '기본 진동수 f₁';
+      $('r1-val').textContent = String(sim.fundamentalFreq);
+      $('r1-unit').textContent = 'Hz';
+      $('r2-label').textContent = '활성 배음 수';
+      $('r2-val').textContent = String(activeCount);
+      $('r2-unit').textContent = '개';
+      $('r3-label').textContent = '최대 고조파';
+      $('r3-val').textContent = String(sim.fundamentalFreq * 6);
+      $('r3-unit').textContent = 'Hz';
+      $('r4-label').textContent = '파형 대칭';
+      $('r4-val').textContent = Math.abs(sim.harmonics[1]) < 0.03 && Math.abs(sim.harmonics[3]) < 0.03 ? '홀수 배음' : '복합 배음';
+      $('r4-unit').textContent = '';
+      $('res-badge').textContent = '푸리에 정상파 중첩';
+    }
+  }
+}
+
+function updateHarmonicTable(res) {
+  const tbody = $('harmonic-table-body');
+  const rows = res.modes.slice(0, 6).map(m => {
+    const tr = document.createElement('tr');
+    const active = res.isResonant && res.nearest && res.nearest.n === m.n;
+    if (active) tr.className = 'active-harmonic';
+    const cells = [
+      m.label,
+      `${m.wavelength.toFixed(3)} m`,
+      `${m.freq.toFixed(1)} Hz`,
+      `${m.nodes}개`,
+      `${m.antinodes}개`,
+      active ? '공명 중' : '대기'
+    ];
+    cells.forEach((txt, idx) => {
+      const td = document.createElement('td');
+      if (idx >= 1 && idx <= 4) td.className = 'num';
+      td.textContent = txt;
+      tr.appendChild(td);
+    });
+    return tr;
+  });
+  tbody.replaceChildren(...rows);
+}
+
+function drawAnalysisPlot() {
+  const isLight = document.body.dataset.theme === 'light';
+  const bg = isLight ? '#f7f9fd' : '#10182b';
+  const gridCol = isLight ? '#dce4f0' : '#223875';
+  const textCol = isLight ? '#526581' : '#b6c9e7';
+  const accent = isLight ? '#1f1b8d' : '#60a5df';
+  const hi = isLight ? '#059669' : '#34d399';
+  const warn = isLight ? '#d97706' : '#fbbf24';
+
+  const w = plotCanvas.width;
+  const h = plotCanvas.height;
+  plotCtx.clearRect(0, 0, w, h);
+  plotCtx.fillStyle = bg;
+  plotCtx.fillRect(0, 0, w, h);
+
+  const pad = { l: 54, r: 22, t: 22, b: 36 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+
+  plotCtx.strokeStyle = gridCol;
+  plotCtx.lineWidth = 1;
+  plotCtx.strokeRect(pad.l, pad.t, pw, ph);
+
+  const id = sim.scenarioId;
+
+  if (id === 'string' || id === 'openPipe' || id === 'closedPipe') {
+    $('plot-title').textContent = '진동수별 공명 응답 스펙트럼 (로렌츠 공명 곡선)';
+    $('plot-sub').textContent = '허용 배음(점선)에서 진폭 피크 발생';
+
+    const { modes } = getAllowedHarmonics(id, sim);
+    const fMin = Math.max(20, Math.floor(modes[0].freq * 0.4));
+    const fMax = Math.ceil(modes[Math.min(4, modes.length - 1)].freq * 1.15);
+
+    plotCtx.font = '12px ui-monospace, Consolas, monospace';
+    plotCtx.fillStyle = textCol;
+    plotCtx.textAlign = 'center';
+
+    // Harmonic marker lines
+    for (const m of modes) {
+      if (m.freq > fMax) break;
+      const x = pad.l + ((m.freq - fMin) / (fMax - fMin)) * pw;
+      plotCtx.strokeStyle = gridCol;
+      plotCtx.setLineDash([4, 4]);
+      plotCtx.beginPath();
+      plotCtx.moveTo(x, pad.t);
+      plotCtx.lineTo(x, pad.t + ph);
+      plotCtx.stroke();
+      plotCtx.setLineDash([]);
+      plotCtx.fillText(`f${m.n}`, x, pad.t + ph + 16);
+    }
+
+    // Response curve
+    plotCtx.strokeStyle = accent;
+    plotCtx.lineWidth = 2.5;
+    plotCtx.beginPath();
+    const N = 220;
+    for (let i = 0; i <= N; i++) {
+      const f = fMin + (i / N) * (fMax - fMin);
+      const res = computeResonanceGain(id, sim, f);
+      const x = pad.l + (i / N) * pw;
+      const y = pad.t + ph - res.gain * ph * 0.92;
+      if (i === 0) plotCtx.moveTo(x, y);
+      else plotCtx.lineTo(x, y);
+    }
+    plotCtx.stroke();
+
+    // Current drive freq marker
+    const curX = pad.l + (Math.max(0, Math.min(1, (sim.driveFreq - fMin) / (fMax - fMin)))) * pw;
+    const curRes = computeResonanceGain(id, sim);
+    const curY = pad.t + ph - curRes.gain * ph * 0.92;
+    plotCtx.strokeStyle = curRes.isResonant ? hi : warn;
+    plotCtx.lineWidth = 2;
+    plotCtx.beginPath();
+    plotCtx.moveTo(curX, pad.t);
+    plotCtx.lineTo(curX, pad.t + ph);
+    plotCtx.stroke();
+    plotCtx.fillStyle = curRes.isResonant ? hi : warn;
+    plotCtx.beginPath();
+    plotCtx.arc(curX, curY, 6, 0, Math.PI * 2);
+    plotCtx.fill();
+    return;
+  }
+
+  if (id === 'fourier') {
+    if (sim.subMode === 'beats') {
+      $('plot-title').textContent = '시간에 따른 맥놀이 파형 (진폭 포락선 변화)';
+      $('plot-sub').textContent = '느린 포락선 주기 T_beat = 1 / |f₁ − f₂|';
+      const midY = pad.t + ph * 0.5;
+      plotCtx.strokeStyle = accent;
+      plotCtx.lineWidth = 1.8;
+      plotCtx.beginPath();
+      const samples = 300;
+      const tSpan = 2.0; // seconds
+      for (let i = 0; i <= samples; i++) {
+        const tau = (i / samples) * tSpan;
+        const val =
+          0.5 * Math.sin(2 * Math.PI * sim.beatF1 * tau * 0.15) +
+          0.5 * Math.sin(2 * Math.PI * sim.beatF2 * tau * 0.15);
+        const x = pad.l + (i / samples) * pw;
+        const y = midY - val * (ph * 0.42);
+        if (i === 0) plotCtx.moveTo(x, y);
+        else plotCtx.lineTo(x, y);
+      }
+      plotCtx.stroke();
+      return;
+    }
+
+    $('plot-title').textContent = '푸리에 고조파 스펙트럼 (배음별 상대 진폭)';
+    $('plot-sub').textContent = 'cₙ 계수가 클수록 해당 배음 정상파의 기여가 큼';
+    const barW = pw / 9;
+    plotCtx.font = '12px ui-monospace, Consolas, monospace';
+    plotCtx.textAlign = 'center';
+    for (let i = 0; i < 6; i++) {
+      const c = Math.abs(sim.harmonics[i]);
+      const bx = pad.l + (i + 1.15) * (pw / 7.2);
+      const bh = c * ph * 0.85;
+      plotCtx.fillStyle = i === 0 ? hi : accent;
+      plotCtx.fillRect(bx, pad.t + ph - bh, barW * 0.75, bh);
+      plotCtx.fillStyle = textCol;
+      plotCtx.fillText(`n=${i + 1}`, bx + barW * 0.375, pad.t + ph + 16);
+      plotCtx.fillText(sim.harmonics[i].toFixed(2), bx + barW * 0.375, pad.t + ph - bh - 6);
+    }
+    return;
+  }
+
+  if (id === 'chladni') {
+    $('plot-title').textContent = '중앙 단면(y = L/2)에서의 판 수직 진폭 |z(x, L/2)|';
+    $('plot-sub').textContent = '값이 0이 되는 가로 위치에 모래가 모입니다';
+    plotCtx.strokeStyle = accent;
+    plotCtx.lineWidth = 2.2;
+    plotCtx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const u = i / 180;
+      const amp = Math.abs(evaluateChladni(u, 0.5, sim.modeM, sim.modeN, sim.modeSign));
+      const x = pad.l + u * pw;
+      const y = pad.t + ph - amp * ph * 0.88;
+      if (i === 0) plotCtx.moveTo(x, y);
+      else plotCtx.lineTo(x, y);
+    }
+    plotCtx.stroke();
+    return;
+  }
+
+  // Superposition plot
+  $('plot-title').textContent = '위치 x/L에 따른 정상파 진폭 포락선 |2A sin(kx)|';
+  $('plot-sub').textContent = '포락선이 0에 닿는 지점이 마디(Node)';
+  const { nodes } = getSuperpositionNodesAntinodes(sim);
+  plotCtx.strokeStyle = accent;
+  plotCtx.lineWidth = 2.4;
+  plotCtx.beginPath();
+  for (let i = 0; i <= 180; i++) {
+    const u = i / 180;
+    const val = Math.abs(
+      sim.boundary === 'fixed'
+        ? Math.sin(((2 * Math.PI) / sim.wavelength) * 2.0 * (1 - u))
+        : Math.cos(((2 * Math.PI) / sim.wavelength) * 2.0 * (1 - u))
+    );
+    const x = pad.l + u * pw;
+    const y = pad.t + ph - val * ph * 0.85;
+    if (i === 0) plotCtx.moveTo(x, y);
+    else plotCtx.lineTo(x, y);
+  }
+  plotCtx.stroke();
+
+  plotCtx.fillStyle = isLight ? '#dc2626' : '#fb7185';
+  for (const nu of nodes) {
+    const x = pad.l + nu * pw;
+    plotCtx.beginPath();
+    plotCtx.arc(x, pad.t + ph, 5, 0, Math.PI * 2);
+    plotCtx.fill();
+  }
+}
+
+// Pluck interaction directly on string canvas
+canvas.addEventListener('pointerdown', e => {
+  if (sim.scenarioId !== 'string') return;
+  const rect = canvas.getBoundingClientRect();
+  const padX = Math.max(40, rect.width * 0.08);
+  const w = rect.width - padX * 2;
+  const u = (e.clientX - rect.left - padX) / w;
+  if (u > 0.04 && u < 0.96) {
+    pluckString(sim, u, 0.95);
+    updateTelemetry();
+    renderer.render(sim);
+    if (soundEnabled && audioCtx && masterGain) {
+      // Brief chime burst using fundamental & non-vanishing harmonics
+      const { modes } = getAllowedHarmonics('string', sim);
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(0.24, now);
+      masterGain.gain.exponentialRampToValueAtTime(0.01, now + 0.9);
+      for (let i = 0; i < 6; i++) {
+        const amp = Math.abs(sim.pluck.coeffs[i]);
+        oscNodes[i].osc.frequency.setValueAtTime(Math.min(2000, modes[i].freq), now);
+        oscNodes[i].g.gain.setValueAtTime(amp * 0.35, now);
+      }
+    }
+  }
+});
+
+// Wire controls
+document.querySelectorAll('.tabs button[data-scenario]').forEach(btn => {
+  btn.addEventListener('click', () => loadScenario(btn.dataset.scenario));
+});
+
+$('play-btn').addEventListener('click', () => {
+  playing = !playing;
+  $('play-btn').setAttribute('aria-pressed', String(playing));
+  $('play-btn').textContent = playing ? 'Ⅱ 일시정지' : '▶ 재생';
+  syncAudio();
+});
+
+$('step-btn').addEventListener('click', () => {
+  playing = false;
+  $('play-btn').setAttribute('aria-pressed', 'false');
+  $('play-btn').textContent = '▶ 재생';
+  stepSimulation(sim, 0.03);
+  updateTelemetry();
+  drawAnalysisPlot();
+  renderer.render(sim);
+  syncAudio();
+});
+
+$('reset-btn').addEventListener('click', () => loadScenario(sim.scenarioId));
+$('sound-btn').addEventListener('click', toggleSound);
+
+// Superposition controls
+$('bound-fixed').addEventListener('click', () => {
+  sim.boundary = 'fixed';
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+});
+$('bound-free').addEventListener('click', () => {
+  sim.boundary = 'free';
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+});
+$('sup-lambda-slider').addEventListener('input', e => {
+  sim.wavelength = Number(e.target.value);
+  $('sup-lambda-out').textContent = `${sim.wavelength.toFixed(2)} m`;
+  updateTelemetry();
+  drawAnalysisPlot();
+});
+$('sup-freq-slider').addEventListener('input', e => {
+  sim.frequency = Number(e.target.value);
+  $('sup-freq-out').textContent = `${sim.frequency.toFixed(1)} Hz`;
+  updateTelemetry();
+  syncAudio();
+});
+$('opt-comp').addEventListener('change', e => { sim.showComponents = e.target.checked; });
+$('opt-env').addEventListener('change', e => { sim.showEnvelope = e.target.checked; });
+$('opt-part').addEventListener('change', e => { sim.showParticles = e.target.checked; });
+
+// String controls
+$('str-len-slider').addEventListener('input', e => {
+  sim.length = Number(e.target.value);
+  $('str-len-out').textContent = `${sim.length.toFixed(2)} m`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('str-ten-slider').addEventListener('input', e => {
+  sim.tension = Number(e.target.value);
+  $('str-ten-out').textContent = `${sim.tension.toFixed(0)} N`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('str-mu-slider').addEventListener('input', e => {
+  const gpm = Number(e.target.value);
+  sim.linearDensity = gpm / 1000;
+  $('str-mu-out').textContent = `${gpm.toFixed(1)} g/m`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('pluck-center-btn').addEventListener('click', () => {
+  pluckString(sim, 0.5, 0.95);
+  updateTelemetry();
+});
+$('pluck-third-btn').addEventListener('click', () => {
+  pluckString(sim, 0.25, 0.95);
+  updateTelemetry();
+});
+
+// Pipe controls
+$('pipe-len-slider').addEventListener('input', e => {
+  sim.pipeLength = Number(e.target.value);
+  $('pipe-len-out').textContent = `${sim.pipeLength.toFixed(2)} m`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('pipe-temp-slider').addEventListener('input', e => {
+  sim.temperatureC = Number(e.target.value);
+  $('pipe-temp-out').textContent = `${sim.temperatureC.toFixed(0)} °C`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('opt-pressure').addEventListener('change', e => { sim.showPressure = e.target.checked; });
+$('opt-pipe-part').addEventListener('change', e => { sim.showParticles = e.target.checked; });
+
+// Shared driving freq
+$('drive-freq-slider').addEventListener('input', e => {
+  sim.driveFreq = Number(e.target.value);
+  sim.driveActive = true;
+  sim.pluck = null;
+  $('drive-freq-out').textContent = `${sim.driveFreq.toFixed(1)} Hz`;
+  syncHarmonicChips();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+
+// Chladni controls
+function guardChladniMode() {
+  if (sim.modeM === sim.modeN && sim.modeSign === -1) {
+    sim.modeSign = 1;
+    $('chl-sign-minus').setAttribute('aria-pressed', 'false');
+    $('chl-sign-plus').setAttribute('aria-pressed', 'true');
+  }
+}
+$('chl-m-slider').addEventListener('input', e => {
+  sim.modeM = Number(e.target.value);
+  $('chl-m-out').textContent = `m = ${sim.modeM}`;
+  guardChladniMode();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('chl-n-slider').addEventListener('input', e => {
+  sim.modeN = Number(e.target.value);
+  $('chl-n-out').textContent = `n = ${sim.modeN}`;
+  guardChladniMode();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('chl-sign-minus').addEventListener('click', () => {
+  sim.modeSign = -1;
+  guardChladniMode();
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+});
+$('chl-sign-plus').addEventListener('click', () => {
+  sim.modeSign = 1;
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+});
+$('opt-chl-contour').addEventListener('change', e => { sim.showContours = e.target.checked; });
+$('scatter-sand-btn').addEventListener('click', () => {
+  scatterChladniSand(sim);
+  renderer.render(sim);
+});
+
+// Fourier & Beats controls
+$('sub-harmonics').addEventListener('click', () => {
+  sim.subMode = 'harmonics';
+  syncControlsVisibility();
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('sub-beats').addEventListener('click', () => {
+  sim.subMode = 'beats';
+  syncControlsVisibility();
+  syncControlValues();
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('fourier-f0-slider').addEventListener('input', e => {
+  sim.fundamentalFreq = Number(e.target.value);
+  $('fourier-f0-out').textContent = `${sim.fundamentalFreq} Hz`;
+  updateTelemetry();
+  syncAudio();
+});
+for (let i = 0; i < 6; i++) {
+  $(`harm-${i + 1}`).addEventListener('input', e => {
+    sim.harmonics[i] = Number(e.target.value);
+    $(`harm-${i + 1}-out`).textContent = sim.harmonics[i].toFixed(2);
+    updateTelemetry();
+    drawAnalysisPlot();
+    syncAudio();
+  });
+}
+document.querySelectorAll('#fourier-presets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = HARMONIC_PRESETS[btn.dataset.preset];
+    if (!p) return;
+    sim.harmonics = [...p.coeffs];
+    syncControlValues();
+    updateTelemetry();
+    drawAnalysisPlot();
+    syncAudio();
+  });
+});
+$('beat-f1-slider').addEventListener('input', e => {
+  sim.beatF1 = Number(e.target.value);
+  $('beat-f1-out').textContent = `${sim.beatF1} Hz`;
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+$('beat-f2-slider').addEventListener('input', e => {
+  sim.beatF2 = Number(e.target.value);
+  $('beat-f2-out').textContent = `${sim.beatF2} Hz`;
+  updateTelemetry();
+  drawAnalysisPlot();
+  syncAudio();
+});
+
+$('speed-slider').addEventListener('input', e => {
+  speedMultiplier = Number(e.target.value);
+  $('speed-out').textContent = `${speedMultiplier.toFixed(2)}×`;
+});
+
+// Observation notebook & CSV export
+let records = [];
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) records = JSON.parse(saved);
+} catch {
+  records = [];
+}
+
+function renderRecords() {
+  const list = $('records-list');
+  if (!records.length) {
+    const p = document.createElement('p');
+    p.className = 'caption';
+    p.textContent = '아직 저장한 기록이 없습니다. 원하는 순간에 "현재 상태 기록"을 눌러 보세요.';
+    list.replaceChildren(p);
+    return;
+  }
+  list.replaceChildren(
+    ...records.slice().reverse().map((r, revIdx) => {
+      const realIdx = records.length - 1 - revIdx;
+      const div = document.createElement('div');
+      div.className = 'record-item';
+      const txt = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = r.title;
+      const span = document.createElement('span');
+      span.textContent = r.summary;
+      txt.append(strong, span);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '삭제';
+      del.setAttribute('aria-label', `${r.title} 기록 삭제`);
+      del.addEventListener('click', () => {
+        records.splice(realIdx, 1);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch {}
+        renderRecords();
+      });
+      div.append(txt, del);
+      return div;
+    })
+  );
+}
+
+$('record-btn').addEventListener('click', () => {
+  const entry = {
+    scenario: sim.scenario.shortTitle,
+    title: `${sim.scenario.shortTitle} · ${$('res-badge').textContent}`,
+    summary: `${$('r1-label').textContent}: ${$('r1-val').textContent}${$('r1-unit').textContent}, ${$('r2-label').textContent}: ${$('r2-val').textContent}${$('r2-unit').textContent}`,
+    t: sim.t.toFixed(2)
+  };
+  records.push(entry);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch {}
+  renderRecords();
+});
+
+$('csv-btn').addEventListener('click', () => {
+  const header = 'scenario,time_s,status,summary\n';
+  const body = records
+    .map(r => `"${r.scenario}",${r.t},"${r.title.replaceAll('"', '""')}","${r.summary.replaceAll('"', '""')}"`)
+    .join('\n');
+  const blob = new Blob([`\uFEFF${header}${body}`], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'standing-wave-records.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// Quiz
+let quizIndex = 0;
+function renderQuiz() {
+  const q = QUIZ_ITEMS[quizIndex];
+  $('quiz-counter').textContent = `${quizIndex + 1} / ${QUIZ_ITEMS.length}`;
+  $('quiz-question').textContent = q.question;
+  $('quiz-feedback').textContent = '';
+  $('quiz-next').hidden = true;
+  const optWrap = $('quiz-options');
+  optWrap.replaceChildren(
+    ...q.options.map((txt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `${idx + 1}. ${txt}`;
+      btn.addEventListener('click', () => {
+        const all = optWrap.querySelectorAll('button');
+        all.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add('is-correct');
+          else if (i === idx) b.classList.add('is-wrong');
+        });
+        $('quiz-feedback').textContent =
+          idx === q.answer ? `정답입니다! ${q.explanation}` : `오답입니다. ${q.explanation}`;
+        $('quiz-next').hidden = false;
+      });
+      return btn;
+    })
+  );
+}
+
+$('quiz-next').addEventListener('click', () => {
+  quizIndex = (quizIndex + 1) % QUIZ_ITEMS.length;
+  renderQuiz();
+});
+
+// Theme toggle & sources
+$('theme').addEventListener('click', () => {
+  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.body.dataset.theme = next;
+  $('theme').textContent = next === 'dark' ? '밝은 테마' : '어두운 테마';
+  $('theme').setAttribute('aria-label', next === 'dark' ? '밝은 테마로 전환' : '어두운 테마로 전환');
+  drawAnalysisPlot();
+  renderer.render(sim);
+});
+
+$('sources-links').replaceChildren(
+  ...MODEL_SOURCES.flatMap((s, i) => {
+    const a = document.createElement('a');
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = s.label;
+    return i === 0 ? [a] : [document.createTextNode(' · '), a];
+  })
+);
+
+// Main animation loop
+let lastFrame = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+  lastFrame = now;
+  if (playing) {
+    stepSimulation(sim, dt * speedMultiplier);
+    $('clock-out').textContent = `t = ${sim.t.toFixed(2)} s`;
+    if (sim.pluck?.active) {
+      updateTelemetry();
+    }
+  }
+  renderer.render(sim);
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('resize', () => {
+  renderer.render(sim);
+  drawAnalysisPlot();
+});
+
+renderRecords();
+renderQuiz();
+loadScenario('superposition');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

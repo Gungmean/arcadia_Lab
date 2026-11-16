@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기 회로 실험실 (Circuit Lab Pro) | Arcadia Lab</title>
+<link rel="stylesheet" href="../assets/arcadia.css">
+<link rel="stylesheet" href="../assets/arcadia-experiments.css">
+<script src="../assets/arcadia-experiments.js" defer></script>
+<style>
+    :root {
+        --canvas-bg: #0b1120;
+        --wire: #f59e0b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body.arcadia-experiment {
+        font-family: 'Gmarket Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text-main);
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        user-select: none;
+    }
+
+    .ar-lab-nav {
+        margin-bottom: 0 !important;
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .nav-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #60a5fa;
+        text-transform: uppercase;
+    }
+
+    .reset-nav-btn {
+        min-height: 36px !important;
+        padding: 6px 12px !important;
+        font-size: 0.78rem !important;
+        border-radius: 6px !important;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .workspace {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        background: var(--canvas-bg);
+        overflow: hidden;
+    }
+
+    canvas#cvs {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+    }
+
+    /* 좌측 플로팅 제어 패널 */
+    .interface {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: calc(100% - 36px);
+        overflow-y: auto;
+    }
+
+    .panel {
+        border-radius: 10px !important;
+        padding: 16px;
+        width: 288px;
+        box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .panel-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #93c5fd;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        letter-spacing: 0.06em;
+    }
+
+    .toolbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    button.tool {
+        padding: 8px 9px !important;
+        min-height: 38px !important;
+        border-radius: 6px !important;
+        cursor: pointer;
+        font-size: 0.78rem !important;
+        font-family: inherit;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.tool:active {
+        transform: scale(0.98);
+    }
+
+    button.tool.full-width {
+        grid-column: span 2;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    button.tool.danger-tool {
+        color: #fecaca !important;
+    }
+
+    /* 계측 데스크 스태츠 */
+    .stats {
+        margin-top: 10px;
+        border-top: 1px solid rgba(96, 165, 223, 0.35);
+        padding: 12px 12px 6px;
+        border-radius: 6px;
+    }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 7px;
+        font-size: 0.82rem;
+        color: #cbd5e1;
+    }
+
+    .stat-row span {
+        color: var(--wire);
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.94rem;
+    }
+
+    /* 우클릭 커스텀 컨텍스트 메뉴 */
+    #ctx-menu {
+        position: fixed;
+        display: none;
+        background: #10182b;
+        border: 1px solid #304e9c;
+        border-radius: 8px;
+        padding: 5px;
+        z-index: 1000;
+        box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.65);
+        min-width: 164px;
+    }
+
+    #ctx-menu button {
+        width: 100%;
+        min-height: 36px !important;
+        padding: 7px 11px !important;
+        text-align: left;
+        font-size: 0.82rem !important;
+        font-family: inherit;
+        border: 0 !important;
+        background: transparent !important;
+        border-radius: 5px;
+        color: #e2e8f0 !important;
+        cursor: pointer;
+    }
+
+    #ctx-menu button:hover {
+        background: #304e9c !important;
+        color: #ffffff !important;
+    }
+
+    #ctx-menu button.delete-item {
+        color: #fca5a5 !important;
+    }
+
+    .guide {
+        position: absolute;
+        bottom: 16px;
+        right: 20px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        background: rgba(16, 24, 43, 0.78);
+        border: 1px solid rgba(96, 165, 223, 0.25);
+        backdrop-filter: blur(8px);
+        text-align: right;
+        color: #cbd5e1;
+        font-size: 0.74rem;
+        line-height: 1.55;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    @media (max-width: 800px) {
+        body.arcadia-experiment {
+            height: auto;
+            min-height: 100dvh;
+            overflow-y: auto;
+        }
+        .nav-badge {
+            display: none;
+        }
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100dvh - 68px);
+            overflow: visible;
+        }
+        canvas#cvs {
+            height: 400px;
+            flex: none;
+        }
+        .interface {
+            position: relative;
+            top: auto;
+            left: auto;
+            max-height: none;
+            padding: 14px 16px 8px;
+        }
+        .panel {
+            width: 100%;
+        }
+        .guide {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            margin: 8px 16px 18px;
+            text-align: left;
+        }
+    }
+</style>
+</head>
+<body class="arcadia-experiment">
+
+<nav class="ar-lab-nav" aria-label="아르카디아 실험실">
+    <a class="brand-lockup" href="../index.html">
+        <img class="club-logo" src="../assets/images/arcadia-club-logo.png" alt="아르카디아 동아리 로고">
+        <span>ARCADIA / LAB</span>
+    </a>
+    <div class="nav-actions">
+        <span class="nav-badge">CIRCUIT LAB PRO</span>
+        <button class="reset-nav-btn" type="button" onclick="location.reload()">새로고침</button>
+        <a class="ar-return" href="../2d.html">실험 목록</a>
+    </div>
+</nav>
+
+<div class="workspace" id="workspace">
+    <div class="interface">
+        <div class="panel">
+            <div class="panel-title">소자 배치 (Components)</div>
+            <div class="toolbar">
+                <button class="tool" type="button" onclick="addComp('battery')">🔋 DC 전원</button>
+                <button class="tool" type="button" onclick="addComp('resistor')">🟦 고정 저항</button>
+                <button class="tool" type="button" onclick="addComp('rheostat')">🎛 가변 저항</button>
+                <button class="tool" type="button" onclick="addComp('bulb')">💡 필라멘트 전구</button>
+                <button class="tool" type="button" onclick="addComp('switch')">⏻ 토글 스위치</button>
+                <button class="tool" type="button" onclick="addComp('voltmeter')">📟 전압계</button>
+                <button class="tool" type="button" onclick="addComp('ammeter')">📟 전류계</button>
+                <button class="tool" type="button" onclick="loadSampleCircuit()">⚡ 예시 회로</button>
+                <button id="wireBtn" class="tool full-width" type="button" onclick="toggleWireMode()">🔌 도선 연결 모드 활성화</button>
+                <button class="tool full-width danger-tool" type="button" onclick="clearAll()">🗑 전체 초기화</button>
+            </div>
+
+            <div class="panel-title" style="margin-top:18px;">전체 분석 계측기</div>
+            <div class="stats">
+                <div class="stat-row">총 공급 전압 <span><small id="v-val">0.0</small> V</span></div>
+                <div class="stat-row">주 회로 전류 <span><small id="a-val">0.00</small> A</span></div>
+                <div class="stat-row">부하 합성 저항 <span><small id="r-val">0.0</small> Ω</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide">
+        부품 드래그: 배치 이동 · 더블클릭/우클릭: 소자 값 변경 및 스위치 전환<br>
+        도선 연결 모드: 두 단자(원형 노드)를 차례대로 클릭해 연결
+    </div>
+
+    <canvas id="cvs" aria-label="직류 전기 회로 시뮬레이션 캔버스"></canvas>
+</div>
+
+<div id="ctx-menu" role="menu">
+    <button type="button" onclick="ctxEditValue()">✏️ 소자 조작 / 설정</button>
+    <button type="button" onclick="ctxRotate()">🔄 90° 회전</button>
+    <button type="button" class="delete-item" onclick="ctxDelete()">🗑 회로에서 제거</button>
+</div>
+
+<script>
+const workspace = document.getElementById('workspace');
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+const ctxMenu = document.getElementById('ctx-menu');
+const vVal = document.getElementById('v-val');
+const aVal = document.getElementById('a-val');
+const rVal = document.getElementById('r-val');
+
+let components = [];
+let wires = [];
+let compCounter = 0;
+let isWireMode = false;
+let selectedNode = null;
+let hoverNode = null;
+let pointerPos = { x: 0, y: 0 };
+let dragTarget = null;
+let menuTarget = null;
+let offset = { x: 0, y: 0 };
+let flowOffset = 0;
+let currentAmp = 0;
+
+const WIRE_COLOR = '#f59e0b';
+
+function resize() {
+    const rect = cvs.getBoundingClientRect();
+    cvs.width = Math.max(320, Math.round(rect.width));
+    cvs.height = Math.max(360, Math.round(rect.height));
+}
+window.addEventListener('resize', resize);
+resize();
+
+class Component {
+    constructor(type, x, y) {
+        this.id = compCounter++;
+        this.type = type;
+        this.x = x;
+        this.y = y;
+        this.w = 116;
+        this.h = 64;
+        this.angle = 0;
+        this.on = true;
+        this.isActive = false;
+
+        if (type === 'battery') this.val = 12;
+        else if (type === 'resistor') this.val = 10;
+        else if (type === 'rheostat') this.val = 20;
+        else if (type === 'bulb') this.val = 5;
+        else this.val = 0;
+
+        this.updateNodes();
+    }
+
+    updateNodes() {
+        const cx = this.x + this.w / 2;
+        const cy = this.y + this.h / 2;
+        if (this.angle === 0) {
+            this.nodes = [
+                { x: this.x, y: cy, id: 0 },
+                { x: this.x + this.w, y: cy, id: 1 }
+            ];
+        } else {
+            this.nodes = [
+                { x: cx, y: cy - this.w / 2, id: 0 },
+                { x: cx, y: cy + this.w / 2, id: 1 }
+            ];
+        }
+    }
+
+    containsPoint(mx, my) {
+        const cx = this.x + this.w / 2;
+        const cy = this.y + this.h / 2;
+        const hw = (this.angle === 0 ? this.w : this.h) / 2;
+        const hh = (this.angle === 0 ? this.h : this.w) / 2;
+        return Math.abs(mx - cx) <= hw && Math.abs(my - cy) <= hh;
+    }
+
+    drawGlyph() {
+        const isLightUp = this.isActive && currentAmp > 0 && this.type === 'bulb';
+        ctx.save();
+        ctx.lineWidth = 1.8;
+
+        if (this.type === 'battery') {
+            ctx.strokeStyle = '#60a5fa';
+            ctx.beginPath();
+            ctx.moveTo(-18, -14); ctx.lineTo(-8, -14);
+            ctx.moveTo(-13, -19); ctx.lineTo(-13, -9);
+            ctx.stroke();
+            ctx.fillStyle = '#f87171';
+            ctx.fillRect(-4, -22, 4, 14);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(4, -19, 3, 8);
+        } else if (this.type === 'resistor') {
+            ctx.strokeStyle = '#93c5fd';
+            ctx.beginPath();
+            ctx.moveTo(-26, -14);
+            ctx.lineTo(-16, -14); ctx.lineTo(-12, -21); ctx.lineTo(-4, -7);
+            ctx.lineTo(4, -21); ctx.lineTo(12, -7); ctx.lineTo(16, -14);
+            ctx.lineTo(26, -14);
+            ctx.stroke();
+        } else if (this.type === 'rheostat') {
+            ctx.strokeStyle = '#c4b5fd';
+            ctx.beginPath();
+            ctx.moveTo(-22, -14); ctx.lineTo(22, -14);
+            ctx.stroke();
+            ctx.fillStyle = '#a78bfa';
+            ctx.fillRect(-12, -20, 24, 12);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.moveTo(0, -26); ctx.lineTo(0, -18);
+            ctx.stroke();
+        } else if (this.type === 'bulb') {
+            ctx.beginPath();
+            ctx.arc(0, -15, 11, 0, Math.PI * 2);
+            ctx.fillStyle = isLightUp ? 'rgba(250, 204, 21, 0.35)' : 'rgba(148, 163, 184, 0.08)';
+            ctx.strokeStyle = isLightUp ? '#facc15' : '#64748b';
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-5, -12); ctx.lineTo(-2, -18); ctx.lineTo(2, -12); ctx.lineTo(5, -18);
+            ctx.strokeStyle = isLightUp ? '#fef08a' : '#94a3b8';
+            ctx.stroke();
+        } else if (this.type === 'switch') {
+            ctx.fillStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.arc(-16, -13, 3, 0, Math.PI * 2);
+            ctx.arc(16, -13, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = this.on ? '#34d399' : '#f87171';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-16, -13);
+            if (this.on) ctx.lineTo(16, -13);
+            else ctx.lineTo(12, -25);
+            ctx.stroke();
+        } else if (this.type === 'voltmeter' || this.type === 'ammeter') {
+            ctx.strokeStyle = this.type === 'voltmeter' ? '#38bdf8' : '#34d399';
+            ctx.beginPath();
+            ctx.arc(0, -15, 11, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = ctx.strokeStyle;
+            ctx.font = 'bold 11px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(this.type === 'voltmeter' ? 'V' : 'A', 0, -11);
+        }
+
+        ctx.restore();
+    }
+
+    draw() {
+        ctx.save();
+        ctx.translate(this.x + this.w / 2, this.y + this.h / 2);
+        ctx.rotate((this.angle * Math.PI) / 180);
+
+        const isLightUp = this.isActive && currentAmp > 0 && this.type === 'bulb';
+        ctx.fillStyle = '#111a2e';
+        ctx.strokeStyle = isLightUp ? '#eab308' : (this.isActive && currentAmp > 0 ? '#60a5df' : '#334155');
+        ctx.lineWidth = 2.2;
+
+        if (isLightUp) {
+            ctx.shadowBlur = 28;
+            ctx.shadowColor = 'rgba(234, 179, 8, 0.55)';
+        } else if (this.isActive && currentAmp > 0) {
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = 'rgba(96, 165, 250, 0.25)';
+        }
+
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(-this.w / 2, -this.h / 2, this.w, this.h, 9);
+        } else {
+            ctx.rect(-this.w / 2, -this.h / 2, this.w, this.h);
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        this.drawGlyph();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 10.5px "Gmarket Sans", sans-serif';
+        ctx.textAlign = 'center';
+
+        const labelMap = {
+            battery: 'DC 전원',
+            resistor: '고정 저항',
+            rheostat: '가변 저항',
+            bulb: '필라멘트 전구',
+            switch: this.on ? '스위치 (닫힘)' : '스위치 (열림)',
+            voltmeter: '전압계',
+            ammeter: '전류계'
+        };
+        ctx.fillText(labelMap[this.type] || this.type.toUpperCase(), 0, 7);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 11px ui-monospace, Consolas, monospace';
+        if (this.type === 'battery') {
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText(this.val + ' V', 0, 22);
+        } else if (this.type === 'resistor' || this.type === 'bulb') {
+            ctx.fillText(this.val + ' Ω', 0, 22);
+        } else if (this.type === 'rheostat') {
+            ctx.fillText(this.val + ' Ω (가변)', 0, 22);
+        } else if (this.type === 'switch') {
+            ctx.fillStyle = this.on ? '#34d399' : '#f87171';
+            ctx.fillText(this.on ? 'CLOSED' : 'OPENED', 0, 22);
+        } else if (this.type === 'voltmeter') {
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText((this.isActive ? (currentAmp * 10).toFixed(1) : '0.0') + ' V', 0, 22);
+        } else if (this.type === 'ammeter') {
+            ctx.fillStyle = '#34d399';
+            ctx.fillText((this.isActive ? currentAmp.toFixed(2) : '0.00') + ' A', 0, 22);
+        }
+
+        ctx.restore();
+
+        this.nodes.forEach((n) => {
+            const isSelected = selectedNode && selectedNode.c === this && selectedNode.idx === n.id;
+            const isHovered = hoverNode && hoverNode.c === this && hoverNode.idx === n.id;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, isSelected || isHovered ? 6.5 : 5, 0, Math.PI * 2);
+            ctx.fillStyle = isSelected ? '#ffffff' : (isHovered ? '#60a5df' : '#1e293b');
+            ctx.fill();
+            ctx.strokeStyle = isSelected ? '#f59e0b' : '#94a3b8';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+        });
+    }
+}
+
+// '접점-그래프(Junction-Graph)' 물리 해석 알고리즘
+function updateCircuit() {
+    components.forEach((c) => (c.isActive = false));
+
+    if (components.length === 0 || components.filter((c) => c.type === 'battery').length === 0) {
+        currentAmp = 0;
+        setStats(0, 0, 0);
+        return;
+    }
+
+    // 1단계: 모든 단자(Terminal)들을 전선 연결 기반으로 '접점(Junction)' 구역으로 묶습니다.
+    const adj = {};
+    components.forEach((c) => {
+        adj[`${c.id}_0`] = [];
+        adj[`${c.id}_1`] = [];
+    });
+
+    wires.forEach((w) => {
+        const t1 = `${w.fromComp.id}_${w.fromIdx}`;
+        const t2 = `${w.toComp.id}_${w.toIdx}`;
+        if (adj[t1] && adj[t2]) {
+            adj[t1].push(t2);
+            adj[t2].push(t1);
+        }
+    });
+
+    const junctionMap = {};
+    let jId = 0;
+    const visited = new Set();
+
+    Object.keys(adj).forEach((t) => {
+        if (!visited.has(t)) {
+            const q = [t];
+            visited.add(t);
+            junctionMap[t] = jId;
+            while (q.length > 0) {
+                const curr = q.shift();
+                adj[curr].forEach((neighbor) => {
+                    if (!visited.has(neighbor)) {
+                        visited.add(neighbor);
+                        junctionMap[neighbor] = jId;
+                        q.push(neighbor);
+                    }
+                });
+            }
+            jId++;
+        }
+    });
+
+    // 2단계: 접점(Node)과 소자(Edge)로 이루어진 회로망 그래프를 구축합니다.
+    const graph = {};
+    for (let i = 0; i < jId; i++) graph[i] = [];
+
+    components.forEach((c) => {
+        const j0 = junctionMap[`${c.id}_0`];
+        const j1 = junctionMap[`${c.id}_1`];
+
+        if (c.type === 'switch' && !c.on) return;
+        if (j0 === j1) return;
+
+        graph[j0].push({ to: j1, comp: c });
+        graph[j1].push({ to: j0, comp: c });
+    });
+
+    // 3단계: 배터리를 기준으로 완벽하게 순환하는 길(Path) 찾기
+    const activeComps = new Set();
+
+    components.filter((c) => c.type === 'battery').forEach((b) => {
+        const j0 = junctionMap[`${b.id}_0`];
+        const j1 = junctionMap[`${b.id}_1`];
+
+        if (j0 === j1) {
+            activeComps.add(b);
+            return;
+        }
+
+        const pathVisited = new Set();
+        const currentPathComps = [];
+
+        function dfs(currJunction) {
+            if (currJunction === j1) {
+                currentPathComps.forEach((c) => activeComps.add(c));
+                activeComps.add(b);
+                return;
+            }
+
+            pathVisited.add(currJunction);
+
+            graph[currJunction].forEach((edge) => {
+                if (edge.comp === b) return;
+
+                if (!pathVisited.has(edge.to)) {
+                    currentPathComps.push(edge.comp);
+                    dfs(edge.to);
+                    currentPathComps.pop();
+                }
+            });
+
+            pathVisited.delete(currJunction);
+        }
+
+        dfs(j0);
+    });
+
+    // 4단계: 결과 적용 및 연산
+    components.forEach((c) => {
+        c.isActive = activeComps.has(c);
+    });
+
+    if (activeComps.size > 1) {
+        let totalV = 0;
+        let totalR = 0;
+
+        activeComps.forEach((c) => {
+            if (c.type === 'battery') totalV += c.val;
+            if (['resistor', 'bulb', 'rheostat'].includes(c.type)) totalR += c.val;
+            if (c.type === 'ammeter') totalR += 0.1;
+            if (c.type === 'voltmeter') totalR += 0.01;
+        });
+
+        currentAmp = totalV / (totalR || 0.1);
+        setStats(totalV, currentAmp, totalR);
+    } else {
+        currentAmp = 0;
+        setStats(0, 0, 0);
+    }
+}
+
+function setStats(v, a, r) {
+    vVal.innerText = v.toFixed(1);
+    aVal.innerText = a.toFixed(2);
+    rVal.innerText = r.toFixed(1);
+}
+
+function getCanvasCoords(e) {
+    const rect = cvs.getBoundingClientRect();
+    return {
+        mx: e.clientX - rect.left,
+        my: e.clientY - rect.top
+    };
+}
+
+// 이벤트 핸들러 로직
+cvs.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getCanvasCoords(e);
+    pointerPos = { x: mx, y: my };
+    ctxMenu.style.display = 'none';
+
+    if (e.button === 0) {
+        for (const c of components) {
+            for (const n of c.nodes) {
+                if (Math.hypot(n.x - mx, n.y - my) < 12) {
+                    if (isWireMode) {
+                        if (!selectedNode) {
+                            selectedNode = { c, idx: n.id };
+                        } else {
+                            if (selectedNode.c !== c || selectedNode.idx !== n.id) {
+                                wires.push({
+                                    fromComp: selectedNode.c, fromIdx: selectedNode.idx,
+                                    toComp: c, toIdx: n.id
+                                });
+                            }
+                            selectedNode = null;
+                        }
+                    }
+                    return;
+                }
+            }
+            if (c.containsPoint(mx, my)) {
+                dragTarget = c;
+                cvs.style.cursor = 'grabbing';
+                offset = { x: mx - c.x, y: my - c.y };
+                cvs.setPointerCapture?.(e.pointerId);
+                return;
+            }
+        }
+    }
+});
+
+cvs.addEventListener('pointermove', (e) => {
+    const { mx, my } = getCanvasCoords(e);
+    pointerPos = { x: mx, y: my };
+
+    if (dragTarget) {
+        dragTarget.x = Math.max(8, Math.min(cvs.width - dragTarget.w - 8, mx - offset.x));
+        dragTarget.y = Math.max(8, Math.min(cvs.height - dragTarget.h - 8, my - offset.y));
+        dragTarget.updateNodes();
+    } else {
+        let onComp = false;
+        hoverNode = null;
+        for (const c of components) {
+            if (c.containsPoint(mx, my)) onComp = true;
+            for (const n of c.nodes) {
+                if (Math.hypot(n.x - mx, n.y - my) < 12) {
+                    hoverNode = { c, idx: n.id, x: n.x, y: n.y };
+                    onComp = true;
+                }
+            }
+        }
+        cvs.style.cursor = onComp ? (isWireMode ? 'crosshair' : 'grab') : (isWireMode ? 'crosshair' : 'default');
+    }
+});
+
+window.addEventListener('pointerup', () => {
+    dragTarget = null;
+    if (cvs.style.cursor === 'grabbing') cvs.style.cursor = 'grab';
+});
+
+cvs.addEventListener('dblclick', (e) => {
+    const { mx, my } = getCanvasCoords(e);
+    const hit = components.find((c) => c.containsPoint(mx, my));
+    if (!hit) return;
+    menuTarget = hit;
+    ctxEditValue();
+});
+
+cvs.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const { mx, my } = getCanvasCoords(e);
+    menuTarget = components.find((c) => c.containsPoint(mx, my));
+
+    if (menuTarget) {
+        ctxMenu.style.display = 'block';
+        const menuW = ctxMenu.offsetWidth || 170;
+        const menuH = ctxMenu.offsetHeight || 120;
+        ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - menuW - 10) + 'px';
+        ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - menuH - 10) + 'px';
+    }
+});
+
+function ctxEditValue() {
+    if (!menuTarget) return;
+    if (menuTarget.type === 'switch') {
+        menuTarget.on = !menuTarget.on;
+    } else if (menuTarget.type === 'voltmeter' || menuTarget.type === 'ammeter') {
+        alert('계측기 장치는 내부 수치를 임의 조작할 수 없습니다.');
+    } else {
+        const label = menuTarget.type === 'battery' ? '전압 (V)' : '저항 값 (Ω)';
+        const v = prompt(`새로운 ${label} 입력하세요:`, menuTarget.val);
+        if (v !== null && v.trim() !== '' && !isNaN(v) && Number(v) >= 0) {
+            menuTarget.val = Number(v);
+        }
+    }
+    ctxMenu.style.display = 'none';
+}
+
+function ctxRotate() {
+    if (!menuTarget) return;
+    menuTarget.angle = menuTarget.angle === 0 ? 90 : 0;
+    menuTarget.updateNodes();
+    ctxMenu.style.display = 'none';
+}
+
+function ctxDelete() {
+    if (!menuTarget) return;
+    wires = wires.filter((w) => w.fromComp !== menuTarget && w.toComp !== menuTarget);
+    components = components.filter((c) => c !== menuTarget);
+    if (selectedNode && selectedNode.c === menuTarget) selectedNode = null;
+    ctxMenu.style.display = 'none';
+}
+
+function addComp(type) {
+    const safeLeft = cvs.width > 720 ? 330 : 20;
+    const centerX = safeLeft + Math.max(40, (cvs.width - safeLeft) * 0.45) - 58;
+    const centerY = cvs.height * 0.48 - 32;
+    const step = (components.length % 6) * 20;
+    const x = Math.min(cvs.width - 130, Math.max(safeLeft, centerX + step - 40));
+    const y = Math.min(cvs.height - 90, Math.max(24, centerY + step - 40));
+    components.push(new Component(type, x, y));
+}
+
+function toggleWireMode() {
+    isWireMode = !isWireMode;
+    const btn = document.getElementById('wireBtn');
+    btn.classList.toggle('active', isWireMode);
+    btn.innerText = isWireMode ? '🔌 도선 연결 모드 해제' : '🔌 도선 연결 모드 활성화';
+    selectedNode = null;
+}
+
+function clearAll() {
+    components = [];
+    wires = [];
+    compCounter = 0;
+    selectedNode = null;
+    hoverNode = null;
+}
+
+function loadSampleCircuit() {
+    clearAll();
+    const ox = cvs.width > 760 ? Math.max(360, Math.round((cvs.width + 300) / 2 - 220)) : 24;
+    const oy = Math.max(52, Math.round(cvs.height / 2 - 125));
+
+    const bat = new Component('battery', ox, oy);
+    const sw = new Component('switch', ox + 170, oy);
+    const res = new Component('resistor', ox + 320, oy + 78);
+    res.angle = 90;
+    res.updateNodes();
+    const bulb = new Component('bulb', ox + 170, oy + 176);
+    const amp = new Component('ammeter', ox, oy + 176);
+
+    components.push(bat, sw, res, bulb, amp);
+    wires.push(
+        { fromComp: bat, fromIdx: 1, toComp: sw, toIdx: 0 },
+        { fromComp: sw, fromIdx: 1, toComp: res, toIdx: 0 },
+        { fromComp: res, fromIdx: 1, toComp: bulb, toIdx: 1 },
+        { fromComp: bulb, fromIdx: 0, toComp: amp, toIdx: 1 },
+        { fromComp: amp, fromIdx: 0, toComp: bat, toIdx: 0 }
+    );
+}
+
+function drawBlueprintGrid() {
+    const step = 28;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(48, 78, 156, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = step; x < cvs.width; x += step) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, cvs.height);
+    }
+    for (let y = step; y < cvs.height; y += step) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(cvs.width, y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(96, 165, 223, 0.22)';
+    for (let x = step * 4; x < cvs.width; x += step * 4) {
+        for (let y = step * 4; y < cvs.height; y += step * 4) {
+            ctx.fillRect(x - 1, y - 1, 2, 2);
+        }
+    }
+    ctx.restore();
+}
+
+function render() {
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    drawBlueprintGrid();
+
+    wires.forEach((w) => {
+        const fromNode = w.fromComp.nodes.find((n) => n.id === w.fromIdx);
+        const toNode = w.toComp.nodes.find((n) => n.id === w.toIdx);
+
+        if (fromNode && toNode) {
+            ctx.beginPath();
+            ctx.moveTo(fromNode.x, fromNode.y);
+            ctx.lineTo(toNode.x, toNode.y);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // 도선 양단에 연결된 두 소자가 모두 활성화(isActive) 상태일 때만 전류 애니메이션 표기
+            if (currentAmp > 0 && w.fromComp.isActive && w.toComp.isActive) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(fromNode.x, fromNode.y);
+                ctx.lineTo(toNode.x, toNode.y);
+                ctx.setLineDash([7, 10]);
+                ctx.lineDashOffset = -flowOffset;
+                ctx.strokeStyle = WIRE_COLOR;
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+    });
+
+    if (isWireMode && selectedNode) {
+        const start = selectedNode.c.nodes.find((n) => n.id === selectedNode.idx);
+        if (start) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(start.x, start.y);
+            ctx.lineTo(pointerPos.x, pointerPos.y);
+            ctx.setLineDash([5, 6]);
+            ctx.strokeStyle = '#60a5df';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+        }
+    }
+
+    components.forEach((c) => c.draw());
+
+    flowOffset += currentAmp * 3;
+    updateCircuit();
+    requestAnimationFrame(render);
+}
+
+render();
+</script>
+</body>
+</html>
