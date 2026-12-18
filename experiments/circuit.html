@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>전기 회로 실험실 | Arcadia Lab</title>
-<link rel="stylesheet" href="../assets/arcadia.css">
+<script src="../assets/arcadia-theme.js"></script><link rel="stylesheet" href="../assets/arcadia.css">
 <link rel="stylesheet" href="../assets/arcadia-experiments.css">
 <script src="../assets/arcadia-experiments.js" defer></script>
 <style>
@@ -13,6 +13,8 @@
         --text-main: #f8fafc;
         --text-muted: #94a3b8;
     }
+
+    html[data-theme="dark"] { --canvas-bg: #0b1120; }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -131,6 +133,10 @@
 
     button.tool.danger-tool {
         color: var(--ar-danger) !important;
+    }
+
+    button.tool.danger-tool:hover {
+        background: var(--ar-tint) !important;
     }
 
     /* 계측 데스크 스태츠 */
@@ -323,7 +329,6 @@ let offset = { x: 0, y: 0 };
 let flowOffset = 0;
 let currentAmp = 0;
 
-const WIRE_COLOR = '#a45209';
 
 function resize() {
     const rect = cvs.getBoundingClientRect();
@@ -892,7 +897,7 @@ function render() {
                 ctx.lineTo(toNode.x, toNode.y);
                 ctx.setLineDash([7, 10]);
                 ctx.lineDashOffset = -flowOffset;
-                ctx.strokeStyle = WIRE_COLOR;
+                ctx.strokeStyle = document.documentElement.dataset.theme === 'dark' ? '#f59e0b' : '#a45209';
                 ctx.lineWidth = 2.2;
                 ctx.stroke();
                 ctx.restore();
@@ -908,7 +913,7 @@ function render() {
             ctx.moveTo(start.x, start.y);
             ctx.lineTo(pointerPos.x, pointerPos.y);
             ctx.setLineDash([5, 6]);
-            ctx.strokeStyle = '#304e9c';
+            ctx.strokeStyle = document.documentElement.dataset.theme === 'dark' ? '#60a5df' : '#304e9c';
             ctx.lineWidth = 2;
             ctx.stroke();
             ctx.restore();

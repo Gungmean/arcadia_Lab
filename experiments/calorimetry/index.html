@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>열량계·반응 엔탈피 실험실 | Arcadia Lab</title><style>
+<!doctype html><html lang="ko" data-theme="light"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../../assets/arcadia-theme.js"></script><title>열량계·반응 엔탈피 실험실 | Arcadia Lab</title><style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
@@ -151,7 +151,6 @@ function reset(){stop();time=target=0;dirty=true;draw();start();}
 function chooseMode(mode){options.mode=mode;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));reset();}
 function draw(){
  if(!dirty)return;
- $('#theme').textContent=document.body.dataset.theme==='dark'?'밝은 테마':'어두운 테마';$('#theme').setAttribute('aria-label',$('#theme').textContent+'로 전환');
  const s=observe(options,time,usedCapacity(),$('#include-cal').checked),cal=options.mode==='calibration',r=REACTIONS[options.reaction];
  // Only the exposed front wedge is tinted. The back half remains behind
  // the opaque vessel, while immersed probes receive a translucent tint.
@@ -218,7 +217,7 @@ $('#play').onclick=()=>{if(playing){stop();target=time;}else if(reduced.matches)
 $('#source-end').onclick=()=>{stop();target=setup(options).duration;dirty=true;start();};$('#reset').onclick=reset;
 $('#quick-end').onclick=()=>$('#source-end').click();
 $('#adopt').onclick=()=>{const s=observe(options,time,usedCapacity());if(s.estimatedCapacity===null)return;adopted=Math.max(0,s.estimatedCapacity);chooseMode('reaction');};
-$('#theme').onclick=()=>{document.body.dataset.theme=document.body.dataset.theme==='light'?'dark':'light';dirty=true;draw();};
+document.addEventListener('arcadia-theme-change',()=>{dirty=true;draw();});
 const descriptions={cup:'이중 컵과 사이의 공기층은 외부 열교환을 줄입니다. 내컵·뚜껑·센서 등 장치의 열용량을 합쳐 C열량계로 모델링합니다.',lid:'뚜껑은 실제로 덮여 있지만 구조를 보여 주기 위해 앞부분을 절개했습니다. 일정 압력 용액 열량계이므로 기밀 압력 용기가 아닙니다.',sensor:'센서와 가열 카트리지가 통합된 모식 장치입니다. 보정에서는 전기 에너지를 전달하고, 반응 실험에서는 가열하지 않고 온도만 읽습니다.',stirrer:'교반 봉은 온도를 고르게 섞는 역할입니다. 이 모델은 항상 균일한 온도를 가정하며 교반 일은 무시합니다.',power:'전기 보정 때 20 W를 60 s 공급합니다. 전기 에너지 E를 반응의 일정 압력 열 qₚ와 구분하세요.'};
 function selectPart(group){if(!descriptions[group])return;set('part-description',descriptions[group]);$$('[data-item]').forEach(n=>n.classList.toggle('selected',n.dataset.group===group));}
 $$('[data-part]').forEach(b=>b.onclick=()=>selectPart(b.dataset.part));$('#parts').onclick=e=>{const n=e.target.closest('[data-item]');if(n)selectPart(n.dataset.group);};

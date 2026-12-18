@@ -43,7 +43,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B8D'/%3E%3Ccircle cx='38' cy='32' r='18' fill='none' stroke='%2360A5DF' stroke-width='3'/%3E%3Ccircle cx='34' cy='32' r='11' fill='none' stroke='%2360A5DF' stroke-width='3'/%3E%3Ccircle cx='28' cy='32' r='4' fill='%2334d399'/%3E%3C/svg%3E">
-  <title>도플러 효과 · 음원·청취자 이동 &amp; 마하 콘 실험실 | Arcadia Lab</title>
+  <script src="../../assets/arcadia-theme.js"></script><title>도플러 효과 · 음원·청취자 이동 &amp; 마하 콘 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
   <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">

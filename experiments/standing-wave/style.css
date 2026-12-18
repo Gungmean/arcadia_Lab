@@ -147,9 +147,9 @@
 .sw-lab #play-btn[aria-pressed='true'],
 .sw-lab #sound-btn[aria-pressed='true'],
 .sw-lab .chip-grid button[aria-pressed='true'] {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #fff !important;
+  background: var(--ar-action) !important;
+  border-color: var(--ar-action) !important;
+  color: var(--ar-on-action) !important;
 }
 
 .sw-lab .frame-foot {

@@ -32,7 +32,7 @@
   --ar-ink: #fff;
   --ar-muted: #b6c9e7;
   --ar-border: #526eaa;
-  --ar-accent: #9ccaf0;
+  --ar-accent: #a5d1f4;
   --ar-button: #304e9c;
   --ar-hover: #3d5eaf;
   --ar-input-border: #7898cf;
@@ -40,7 +40,7 @@
   --ar-action-hover: #8cc4ee;
   --ar-on-action: #142058;
   --ar-focus: #b9cbff;
-  --ar-danger: #fda4af;
+  --ar-danger: #ffc0c9;
   color-scheme: dark;
 }
 
@@ -127,6 +127,31 @@ button:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']),
   height: 46px;
   flex: 0 0 auto;
   object-fit: contain;
+}
+
+.theme-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arcadia-experiment button.theme-toggle,
+.arcadia-instrument button.theme-toggle,
+button.theme-toggle {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--ar-input-border);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .topbar:has(.theme-actions) { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+  .theme-actions { gap: 8px; }
 }
 
 .site-footer {

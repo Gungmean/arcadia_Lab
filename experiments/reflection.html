@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../assets/arcadia.css">
+    <script src="../assets/arcadia-theme.js"></script><link rel="stylesheet" href="../assets/arcadia.css">
     <title>거울 반사 실험실</title>
     <style>
         :root {
@@ -12,10 +12,13 @@
             --card-bg: #1e293b;
             --accent-red: #ef4444;
             --accent-yellow: #f59e0b;
+            --incident-angle: #85500b;
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
             --canvas-bg: #020617;
         }
+
+        html[data-theme="dark"] { --incident-angle: #fbbf24; }
 
         body {
             font-family: 'Gmarket Sans', sans-serif;
@@ -206,7 +209,7 @@
 
             // 7. 각도 텍스트 업데이트
             document.getElementById('stats').innerHTML =
-                `입사각(<span style="color:#85500b">θi</span>): ${angleDeg}° |
+                `입사각(<span style="color:var(--incident-angle)">θi</span>): ${angleDeg}° |
                  반사각(<span style="color:var(--ar-danger)">θr</span>): ${angleDeg}°`;
         }
 

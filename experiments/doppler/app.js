@@ -19,7 +19,7 @@ const renderer = new DopplerRenderer(canvas);
 
 const NOTE_STORAGE_KEY = 'arcadia_doppler_notes_v1';
 let state = createSimulationState('movingSource');
-let theme = document.body.dataset.theme;
+
 let rafId = null;
 let lastFrameTime = null;
 let audioEngine = null;
@@ -311,6 +311,7 @@ function updateUI() {
     badge.textContent = '기준 진동수 (도플러 편이 ≈ 0)';
   }
 
+  const theme = document.documentElement.dataset.theme;
   renderer.render(state, metrics, theme);
   renderFrequencyPlot(plotCanvas, state, metrics, theme);
   renderComparisonTable(metrics);
@@ -491,13 +492,7 @@ function bindEvents() {
     dragWhich = null;
   });
 
-  // Theme toggle
-  $('theme').addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    document.body.dataset.theme = theme;
-    $('theme').textContent = theme === 'dark' ? '밝은 테마' : '어두운 테마';
-    updateUI();
-  });
+  document.addEventListener('arcadia-theme-change', updateUI);
 }
 
 function loadNotes() {

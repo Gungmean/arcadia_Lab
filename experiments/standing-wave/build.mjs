@@ -32,7 +32,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B8D'/%3E%3Cpath d='M8 32 Q20 12 32 32 T56 32' fill='none' stroke='%2360A5DF' stroke-width='4'/%3E%3Cpath d='M8 32 Q20 52 32 32 T56 32' fill='none' stroke='%2334d399' stroke-width='3' stroke-dasharray='4 3'/%3E%3C/svg%3E">
-  <title>정상파 · 현과 기주의 공명 &amp; 2D 클라드니 실험실 | Arcadia Lab</title>
+  <script src="../../assets/arcadia-theme.js"></script><title>정상파 · 현과 기주의 공명 &amp; 2D 클라드니 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
   <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">

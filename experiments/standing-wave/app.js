@@ -397,7 +397,7 @@ function updateHarmonicTable(res) {
 }
 
 function drawAnalysisPlot() {
-  const isLight = document.body.dataset.theme === 'light';
+  const isLight = document.documentElement.dataset.theme === 'light';
   const bg = isLight ? '#f7f9fd' : '#10182b';
   const gridCol = isLight ? '#dce4f0' : '#223875';
   const textCol = isLight ? '#526581' : '#b6c9e7';
@@ -928,12 +928,7 @@ $('quiz-next').addEventListener('click', () => {
   renderQuiz();
 });
 
-// Theme toggle & sources
-$('theme').addEventListener('click', () => {
-  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.body.dataset.theme = next;
-  $('theme').textContent = next === 'dark' ? '밝은 테마' : '어두운 테마';
-  $('theme').setAttribute('aria-label', next === 'dark' ? '밝은 테마로 전환' : '어두운 테마로 전환');
+document.addEventListener('arcadia-theme-change', () => {
   drawAnalysisPlot();
   renderer.render(sim);
 });

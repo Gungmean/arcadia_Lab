@@ -30,7 +30,6 @@ function draw(){
  const t=reduced.matches?0:phase;
  particles.forEach((c,i)=>{const r=Math.sin(i*3.7+t*(.5+i%3*.07))*16,z=44+((i*.618+t*.12*Math.sqrt(s.T/T0))%1)*(s.height-4),[x,y]=iso(point(r,z));c.setAttribute('cx',x);c.setAttribute('cy',y);});
  if(!dirty)return;
- $('#theme').textContent=document.body.dataset.theme==='dark'?'밝은 테마':'어두운 테마';$('#theme').setAttribute('aria-label',$('#theme').textContent+'로 전환');
  text('temperature',fmt(s.T));text('pressure',fmt(s.P/1000));text('volume',fmt(s.V*1000,3));
  text('height-readout',`피스톤 높이 ${fmt(s.V/A*100,1)} cm`);text('progress-out',fmt(progress*100,0)+'%');
  if(document.activeElement!==$('#progress'))$('#progress').value=progress*100;
@@ -77,7 +76,7 @@ $('#progress').oninput=e=>{stop();target=Number(e.target.value)/100;dirty=true;s
 $('#play').onclick=()=>{if(playing){stop();target=progress;}else{if(progress>.999)progress=target=0;if(reduced.matches){target=1;}else{playing=true;$('#play').textContent='일시정지';$('#play').setAttribute('aria-pressed','true');}}dirty=true;start();};
 $('#finish').onclick=()=>{stop();target=1;dirty=true;start();};
 $('#insulation').onclick=()=>{insulated=!insulated;$('#insulation').setAttribute('aria-checked',insulated);$('#insulation').textContent=insulated?'켜짐':'꺼짐';$('#heat').disabled=insulated;$('#cool').disabled=insulated;$('#heat100').disabled=insulated;resetPath();};
-$('#theme').onclick=()=>{document.body.dataset.theme=document.body.dataset.theme==='light'?'dark':'light';dirty=true;draw();};
+document.addEventListener('arcadia-theme-change',()=>{dirty=true;draw();});
  $$('[data-case]').forEach(b=>b.onclick=()=>{
   if(insulated)$('#insulation').click();
   mode=b.dataset.case==='fixed'?'locked':'free';heat=b.dataset.case==='cool'?-60:100;

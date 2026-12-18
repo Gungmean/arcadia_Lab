@@ -274,7 +274,7 @@ function updateKeplerTable() {
 }
 
 function drawEnergyPlot() {
-  const isLight = document.body.dataset.theme === 'light';
+  const isLight = document.documentElement.dataset.theme === 'light';
   const bg = isLight ? '#f7f9fd' : '#10182b';
   const gridCol = isLight ? '#dce4f0' : '#223875';
   const textCol = isLight ? '#526581' : '#b6c9e7';
@@ -755,13 +755,7 @@ $('quiz-next').addEventListener('click', () => {
 });
 
 // Theme Toggle
-$('theme').addEventListener('click', () => {
-  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.body.dataset.theme = next;
-  $('theme').textContent = next === 'dark' ? '밝은 테마' : '어두운 테마';
-  $('theme').setAttribute('aria-label', next === 'dark' ? '밝은 테마로 전환' : '어두운 테마로 전환');
-  renderAll();
-});
+document.addEventListener('arcadia-theme-change', renderAll);
 
 // Render model source links
 $('sources-links').innerHTML = MODEL_SOURCES

@@ -286,7 +286,6 @@ $$('.instrument').forEach(instrument=>{
 });
 $('#prev').onclick=()=>{setPlaying(false);chooseStep(step-1);};$('#next').onclick=()=>{setPlaying(false);chooseStep(step+1);};
 $('#play').onclick=()=>{if(reduced.matches){chooseStep(step+1);return;}setPlaying(!playing);};
-$('#theme').onclick=()=>{document.body.dataset.theme=document.body.dataset.theme==='light'?'dark':'light';};
 $('#reset').onclick=()=>{states[mode]=structuredClone(defaults[mode]);setPlaying(false);setMode(mode);};
 $('#beam-toggle').onclick=()=>{beamOn=!beamOn;$('#beam-toggle').setAttribute('aria-pressed',beamOn);svg().classList.toggle('hide-beam',!beamOn);};
 $('#isolate').onclick=()=>{isolate=!isolate;$('#isolate').setAttribute('aria-pressed',isolate);svg().classList.toggle('isolate',isolate);};

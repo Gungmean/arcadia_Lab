@@ -41,7 +41,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231F1B8D'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fde047'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='10' fill='none' stroke='%2360A5DF' stroke-width='3' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
-  <title>시공간 곡률 · 만유인력과 궤도 역학 실험실 | Arcadia Lab</title>
+  <script src="../../assets/arcadia-theme.js"></script><title>시공간 곡률 · 만유인력과 궤도 역학 실험실 | Arcadia Lab</title>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
   <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">

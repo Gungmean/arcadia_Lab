@@ -120,8 +120,6 @@ document.querySelectorAll('[data-solution]').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>choosePreset('cell',b.dataset.cell)));
 document.querySelectorAll('.process-nav [data-process]').forEach(b=>b.addEventListener('click',()=>{processId=b.dataset.process;renderProcess();}));
 document.querySelector('.process-nav').addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('.process-nav [data-process]')];let i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tabs[i].click();tabs[i].focus();});
-$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'밝은 테마로 전환':'어두운 테마로 전환');try{localStorage.setItem('arcadia-bio-theme',dark?'dark':'light');}catch{}});
-try{const dark=localStorage.getItem('arcadia-bio-theme')==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-label',dark?'밝은 테마로 전환':'어두운 테마로 전환');}catch{}
 
 function renderRecords(){
  if(!records.length)return;
