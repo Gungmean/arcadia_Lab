@@ -2,79 +2,105 @@
 @font-face { font-family: 'Gmarket Sans'; src: url('fonts/GmarketSansTTFMedium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Gmarket Sans'; src: url('fonts/GmarketSansTTFBold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 
-/* BUGWANG UI palette: UI chrome only. Canvas/WebGL experiment objects keep their scientific colors. */
+/* Page chrome uses the Arcadia palette. Experiment canvases own their colors. */
 :root {
-  --bugwang-indigo: #1F1B8D;
-  --bugwang-sky: #60A5DF;
-  --bugwang-blue: #304E9C;
-  --bugwang-dark-blue: #142058;
-  --bugwang-violet: #BA67F3;
-  --bugwang-black: #191919;
-  --bugwang-white: #FFFFFF;
-  --bg-color: var(--bugwang-black) !important;
-  --card-bg: var(--bugwang-dark-blue) !important;
-  --accent-blue: var(--bugwang-sky) !important;
-  --text-main: var(--bugwang-white) !important;
-  --text-dim: var(--bugwang-sky) !important;
-  --canvas-bg: var(--bugwang-black) !important;
-  --paper: var(--bugwang-black) !important;
-  --ink: var(--bugwang-white) !important;
-  --quiet: var(--bugwang-sky) !important;
-  --line: var(--bugwang-blue) !important;
-  --accent: var(--bugwang-sky) !important;
-  --accent-soft: var(--bugwang-dark-blue) !important;
-  --soft: var(--bugwang-dark-blue) !important;
+  --bugwang-indigo: #1f1b8d;
+  --bugwang-sky: #60a5df;
+  --bugwang-blue: #304e9c;
+  --ar-page: #fff;
+  --ar-surface: #fff;
+  --ar-tint: #f3f6fb;
+  --ar-ink: #17243d;
+  --ar-muted: #4e607c;
+  --ar-border: #c9d4e5;
+  --ar-accent: var(--bugwang-blue);
+  --ar-button: #eaf0fa;
+  --ar-hover: #dce7f8;
+  --ar-input-border: #7c8fac;
+  --ar-action: var(--bugwang-blue);
+  --ar-action-hover: #233b7c;
+  --ar-on-action: #fff;
+  --ar-focus: #425fca;
+  --ar-danger: #9f2c42;
+  color-scheme: light;
 }
 
-/* Panels, inputs and navigation are interface chrome—not experiment media. */
+[data-theme='dark'] {
+  --ar-page: #191919;
+  --ar-surface: #142058;
+  --ar-tint: #10182b;
+  --ar-ink: #fff;
+  --ar-muted: #b6c9e7;
+  --ar-border: #526eaa;
+  --ar-accent: #9ccaf0;
+  --ar-button: #304e9c;
+  --ar-hover: #3d5eaf;
+  --ar-input-border: #7898cf;
+  --ar-action: #60a5df;
+  --ar-action-hover: #8cc4ee;
+  --ar-on-action: #142058;
+  --ar-focus: #b9cbff;
+  --ar-danger: #fda4af;
+  color-scheme: dark;
+}
+
 body {
-  background: var(--bugwang-black) !important;
-  background-image: none !important;
-  color: var(--bugwang-white) !important;
+  --bg-color: var(--ar-page) !important;
+  --card-bg: var(--ar-surface) !important;
+  --accent-blue: var(--ar-accent) !important;
+  --text-main: var(--ar-ink) !important;
+  --text-dim: var(--ar-muted) !important;
+  --paper: var(--ar-page) !important;
+  --ink: var(--ar-ink) !important;
+  --quiet: var(--ar-muted) !important;
+  --line: var(--ar-border) !important;
+  --accent: var(--ar-accent) !important;
+  --accent-soft: var(--ar-button) !important;
+  --soft: var(--ar-button) !important;
+  background: var(--ar-page) !important;
+  color: var(--ar-ink) !important;
 }
 
 .topbar, .lab-list, .directory, .category-nav,
 .card, .entry, .lab-link {
-  border-color: var(--bugwang-blue) !important;
+  border-color: var(--ar-border) !important;
 }
 
 .controls, .panel, .control-card, .control-group, .stats, .guide-card,
 .header, .bottom-bar, .sidebar, .file-upload-zone, .metric-item,
-.status-pill, .secretion-hud, #controls, #info-panel, #element-panel,
+.secretion-hud, #controls, #info-panel, #element-panel,
 #observer-view-panel, #status-panel, #instructions {
-  background-color: var(--bugwang-dark-blue) !important;
-  border-color: var(--bugwang-blue) !important;
-  color: var(--bugwang-white) !important;
+  background-color: var(--ar-tint) !important;
+  border-color: var(--ar-border) !important;
+  color: var(--ar-ink) !important;
 }
 
 button, .btn, .tab-btn, .action-btn, .ctrl-btn, .toggle-play,
 .speed-btn, .clear-btn, .back-btn, body > a[style*='position: fixed'] {
-  background: var(--bugwang-blue) !important;
-  border-color: var(--bugwang-sky) !important;
-  color: var(--bugwang-white) !important;
+  background: var(--ar-button) !important;
+  border-color: var(--ar-input-border) !important;
+  color: var(--ar-ink) !important;
   box-shadow: none !important;
 }
 
-button:hover, .btn:hover, .tab-btn:hover, .action-btn:hover, .ctrl-btn:hover,
-.toggle-play:hover, .speed-btn:hover, .clear-btn:hover, .back-btn:hover,
-body > a[style*='position: fixed']:hover {
-  background: var(--bugwang-violet) !important;
-  border-color: var(--bugwang-violet) !important;
-  color: var(--bugwang-white) !important;
+:is(button, .btn, .tab-btn, .action-btn, .ctrl-btn, .toggle-play,
+  .speed-btn, .clear-btn, .back-btn, body > a[style*='position: fixed']):hover {
+  background: var(--ar-hover) !important;
 }
 
-button.active, .active, .tab-btn.active, .speed-btn.active, .toggle-play.playing {
-  background-color: var(--bugwang-indigo) !important;
-  border-color: var(--bugwang-sky) !important;
-  color: var(--bugwang-white) !important;
+:is(button, .btn, .tab-btn, .speed-btn).active,
+button:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']),
+.toggle-play.playing {
+  background: var(--ar-action) !important;
+  border-color: var(--ar-action) !important;
+  color: var(--ar-on-action) !important;
 }
 
-/* Labels communicate category or state; unlike controls, they do not need a filled chip. */
 .badge, .state, .status-pill, .badge.soon {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  color: var(--bugwang-sky) !important;
+  color: var(--ar-accent) !important;
 }
 
 .brand-lockup {
@@ -128,7 +154,7 @@ button.active, .active, .tab-btn.active, .speed-btn.active, .toggle-play.playing
 
 .experiment-search label {
   flex: 0 0 auto;
-  color: var(--bugwang-sky);
+  color: var(--ar-accent);
   font-size: .8rem;
   font-weight: 700;
 }
@@ -137,42 +163,39 @@ button.active, .active, .tab-btn.active, .speed-btn.active, .toggle-play.playing
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid var(--bugwang-blue) !important;
+  border: 1px solid var(--ar-input-border) !important;
   border-radius: 4px;
   font: 500 .85rem/1.3 'Gmarket Sans', sans-serif;
 }
 
 .search-empty {
   margin: 22px 0 0;
-  color: var(--bugwang-sky);
+  color: var(--ar-accent);
   font-size: .9rem;
 }
 
 input, select, textarea {
-  background: var(--bugwang-black) !important;
-  border-color: var(--bugwang-blue) !important;
-  color: var(--bugwang-white) !important;
-  accent-color: var(--bugwang-sky) !important;
+  background: var(--ar-surface) !important;
+  border-color: var(--ar-input-border) !important;
+  color: var(--ar-ink) !important;
+  accent-color: var(--ar-accent) !important;
 }
 
-input[type='range'] { accent-color: var(--bugwang-sky) !important; }
-input[type='range']::-webkit-slider-runnable-track { background: var(--bugwang-blue) !important; }
-input[type='range']::-webkit-slider-thumb { background: var(--bugwang-sky) !important; border-color: var(--bugwang-white) !important; }
+input[type='range']::-webkit-slider-runnable-track { background: var(--ar-input-border) !important; }
+input[type='range']::-webkit-slider-thumb { background: var(--ar-accent) !important; border-color: var(--ar-page) !important; }
 
 a, .brand, .feedback, .actions a, .entry, .lab-link, .card, .card h2,
 .entry h2, h1, h2, h3, .title, .highlight, .lab-number, .entry-kind,
 .card-footer, .arrow, .entry-arrow, .eyebrow, .folio {
-  color: var(--bugwang-white) !important;
+  color: var(--ar-ink) !important;
 }
 
 .description, .lead, .desc, .card p, .entry p, .lab-link p, .footnote,
 .guide-text, .mission-step-desc, .stats, label, .text-dim {
-  color: var(--bugwang-sky) !important;
+  color: var(--ar-muted) !important;
 }
 
-:focus-visible {
-  outline-color: var(--bugwang-violet) !important;
-}
+::selection { background: var(--ar-hover); color: var(--ar-ink); }
 
 /* Common safeguards for every standalone experiment page. */
 html {
@@ -203,7 +226,7 @@ button, input, label, a {
 }
 
 :focus-visible {
-  outline: 3px solid #84a7ff;
+  outline: 3px solid var(--ar-focus);
   outline-offset: 3px;
 }
 

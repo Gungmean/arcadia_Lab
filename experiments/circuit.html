@@ -9,8 +9,7 @@
 <script src="../assets/arcadia-experiments.js" defer></script>
 <style>
     :root {
-        --canvas-bg: #0b1120;
-        --wire: #f59e0b;
+        --canvas-bg: var(--ar-tint);
         --text-main: #f8fafc;
         --text-muted: #94a3b8;
     }
@@ -93,7 +92,7 @@
     .panel-title {
         font-size: 0.72rem;
         font-weight: 700;
-        color: #93c5fd;
+        color: var(--ar-ink);
         text-transform: uppercase;
         margin-bottom: 10px;
         letter-spacing: 0.06em;
@@ -108,6 +107,7 @@
     button.tool {
         padding: 8px 9px !important;
         min-height: 38px !important;
+        border: 1px solid var(--ar-input-border);
         border-radius: 6px !important;
         cursor: pointer;
         font-size: 0.78rem !important;
@@ -130,7 +130,7 @@
     }
 
     button.tool.danger-tool {
-        color: #fecaca !important;
+        color: var(--ar-danger) !important;
     }
 
     /* 계측 데스크 스태츠 */
@@ -147,11 +147,11 @@
         align-items: center;
         margin-bottom: 7px;
         font-size: 0.82rem;
-        color: #cbd5e1;
+        color: var(--ar-muted);
     }
 
     .stat-row span {
-        color: var(--wire);
+        color: var(--ar-accent);
         font-weight: 700;
         font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
         font-variant-numeric: tabular-nums;
@@ -162,12 +162,12 @@
     #ctx-menu {
         position: fixed;
         display: none;
-        background: #10182b;
-        border: 1px solid #304e9c;
+        background: var(--ar-surface);
+        border: 1px solid var(--ar-border);
         border-radius: 8px;
         padding: 5px;
         z-index: 1000;
-        box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 8px 24px rgba(27, 44, 70, 0.15);
         min-width: 164px;
     }
 
@@ -181,17 +181,16 @@
         border: 0 !important;
         background: transparent !important;
         border-radius: 5px;
-        color: #e2e8f0 !important;
+        color: var(--ar-ink) !important;
         cursor: pointer;
     }
 
     #ctx-menu button:hover {
-        background: #304e9c !important;
-        color: #ffffff !important;
+        background: var(--ar-hover) !important;
     }
 
     #ctx-menu button.delete-item {
-        color: #fca5a5 !important;
+        color: var(--ar-danger) !important;
     }
 
     .guide {
@@ -204,7 +203,7 @@
         border: 1px solid rgba(96, 165, 223, 0.25);
         backdrop-filter: blur(8px);
         text-align: right;
-        color: #cbd5e1;
+        color: var(--ar-muted);
         font-size: 0.74rem;
         line-height: 1.55;
         pointer-events: none;
@@ -324,7 +323,7 @@ let offset = { x: 0, y: 0 };
 let flowOffset = 0;
 let currentAmp = 0;
 
-const WIRE_COLOR = '#f59e0b';
+const WIRE_COLOR = '#a45209';
 
 function resize() {
     const rect = cvs.getBoundingClientRect();
@@ -909,7 +908,7 @@ function render() {
             ctx.moveTo(start.x, start.y);
             ctx.lineTo(pointerPos.x, pointerPos.y);
             ctx.setLineDash([5, 6]);
-            ctx.strokeStyle = '#60a5df';
+            ctx.strokeStyle = '#304e9c';
             ctx.lineWidth = 2;
             ctx.stroke();
             ctx.restore();

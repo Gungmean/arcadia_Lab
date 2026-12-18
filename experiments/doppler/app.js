@@ -19,7 +19,7 @@ const renderer = new DopplerRenderer(canvas);
 
 const NOTE_STORAGE_KEY = 'arcadia_doppler_notes_v1';
 let state = createSimulationState('movingSource');
-let theme = 'dark';
+let theme = document.body.dataset.theme;
 let rafId = null;
 let lastFrameTime = null;
 let audioEngine = null;

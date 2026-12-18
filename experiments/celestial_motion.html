@@ -13,7 +13,7 @@
         h3 { margin: 0 0 12px 0; color: #38bdf8; font-size: 1.1em; border-bottom: 1px solid #334155; padding-bottom: 6px; }
         
         #controls { top: 20px; left: 20px; width: 340px; }
-        .control-row { margin-bottom: 14px; background: rgba(30, 41, 59, 0.4); padding: 10px; border-radius: 8px; border: 1px solid #1e293b; }
+        .control-row { margin-bottom: 14px; background: var(--ar-surface); padding: 10px; border-radius: 8px; border: 1px solid var(--ar-border); }
         label { display: block; margin-bottom: 6px; font-size: 0.9em; color: #bae6fd; font-weight: bold; }
         input[type=range] { width: 100%; cursor: pointer; accent-color: #38bdf8; }
         
@@ -30,8 +30,8 @@
 
         #status-panel { bottom: 20px; right: 20px; width: 320px; }
         .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9em; border-bottom: 1px dashed #1e293b; padding-bottom: 4px;}
-        .highlight { color: #facc15; font-weight: bold; }
-        .special-case { color: #f43f5e; font-weight: bold; text-shadow: 0 0 8px rgba(244, 63, 94, 0.4); }
+        .highlight { color: var(--ar-accent); font-weight: bold; }
+        .special-case { color: var(--ar-danger); font-weight: bold; }
 
         #instructions { position: absolute; bottom: 20px; left: 20px; color: #94a3b8; font-size: 0.85em; pointer-events: none; line-height: 1.6; text-shadow: 0 0 5px #000; }
         .back-btn { position:absolute; z-index:20; top:20px; left:20px; padding:8px 11px; border:1px solid #475569; border-radius:6px; background:rgba(2,6,23,.78); color:#e2e8f0; font-size:.78rem; text-decoration:none; }
@@ -72,7 +72,7 @@
         <div class="control-row">
             <label>관측자 위도 (현재: <span id="val-latitude" class="highlight">북위 90° · 북극</span>)</label>
             <input type="range" id="slide-latitude" min="0" max="90" step="1" value="90">
-            <div style="font-size:0.75em; color:#94a3b8; margin-top:4px;">북위 90°에서는 태양이 지평선을 따라 움직입니다. 위도를 낮추면 뜨고 지는 모습을 볼 수 있습니다.</div>
+            <div style="font-size:0.75em; color:var(--ar-muted); margin-top:4px;">북위 90°에서는 태양이 지평선을 따라 움직입니다. 위도를 낮추면 뜨고 지는 모습을 볼 수 있습니다.</div>
         </div>
 
         <div class="control-row">
@@ -81,7 +81,7 @@
             <div class="btn-group">
                 <button id="play-orbit" class="toggle-play">행성 위치 재생</button>
             </div>
-            <div style="font-size:0.75em; color:#94a3b8; margin-top:6px;">* 원형·동일 평면 궤도와 춘분 조건을 가정한 기하학 모형입니다. 자동 이동은 실제 공전 주기 재현이 아닙니다.</div>
+            <div style="font-size:0.75em; color:var(--ar-muted); margin-top:6px;">* 원형·동일 평면 궤도와 춘분 조건을 가정한 기하학 모형입니다. 자동 이동은 실제 공전 주기 재현이 아닙니다.</div>
         </div>
         
         <div class="btn-group">
