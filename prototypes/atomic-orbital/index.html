@@ -1,0 +1,3415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F1B8D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B8D'/%3E%3Cellipse cx='32' cy='20' rx='11' ry='14' fill='%2338bdf8' fill-opacity='.85'/%3E%3Cellipse cx='32' cy='44' rx='11' ry='14' fill='%23f472b6' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde047'/%3E%3C/svg%3E">
+  <title>원자 구조 &amp; 3D 양자 오비탈 실험실 | Arcadia Lab</title>
+  <link rel="stylesheet" href="../../assets/arcadia.css">
+  <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
+  <style>.orbital-lab * {
+  box-sizing: border-box;
+}
+
+.orbital-lab {
+  --bg: var(--paper, #191919);
+  --panel: var(--surface, #142058);
+  --muted: var(--quiet, #b6c9e7);
+}
+
+.orbital-lab .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.orbital-lab .wrap {
+  margin: 0 auto;
+}
+
+.orbital-lab .instrument-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orbital-lab .tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.orbital-lab .tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 13px 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.orbital-lab .tabs button + button {
+  border-left: 1px solid var(--line);
+}
+
+.orbital-lab .tabs small {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.orbital-lab .principle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.orbital-lab .principle .eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.orbital-lab .principle .story {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.orbital-lab .formula {
+  font-size: 15.5px;
+  word-break: break-word;
+}
+
+.orbital-lab .layout {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.95fr);
+}
+
+.orbital-lab .layout > * {
+  min-width: 0;
+}
+
+.orbital-lab .figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orbital-lab .frame-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.orbital-lab .frame-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.orbital-lab .stage {
+  position: relative;
+  min-height: 0;
+  height: clamp(340px, 54vh, 540px);
+  background: #060c1c;
+}
+
+.orbital-lab[data-theme='light'] .stage {
+  background: #f4f7fc;
+}
+
+.orbital-lab .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.orbital-lab .stage canvas:active {
+  cursor: grabbing;
+}
+
+.orbital-lab .stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.orbital-lab .stage-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.orbital-lab .stage-bar button {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.orbital-lab .stage-note {
+  margin: 0;
+  padding: 8px 14px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.orbital-lab .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.orbital-lab .metric-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 12px;
+  min-width: 0;
+}
+
+.orbital-lab .metric-box small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.orbital-lab .metric-box output {
+  display: block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.orbital-lab .plot-card {
+  margin-top: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.orbital-lab .plot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.orbital-lab .plot-head strong {
+  font-size: 13px;
+}
+
+.orbital-lab .plot-head span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.orbital-lab #radial-plot {
+  display: block;
+  width: 100%;
+  height: 175px;
+  border-radius: 4px;
+}
+
+.orbital-lab .controls-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 18px 20px;
+}
+
+.orbital-lab .controls-card h2 {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+
+.orbital-lab .ctrl {
+  margin-bottom: 14px;
+}
+
+.orbital-lab .ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.orbital-lab .ctrl-head label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.orbital-lab .ctrl-head output {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.orbital-lab .ctrl input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+
+.orbital-lab .ctrl select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.orbital-lab .seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orbital-lab .seg-row button {
+  flex: 1 1 auto;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orbital-lab .check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  margin: 12px 0 14px;
+}
+
+.orbital-lab .check-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.orbital-lab .preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.orbital-lab .preset-grid button {
+  padding: 7px 9px;
+  font-size: 11.5px;
+  text-align: left;
+  line-height: 1.35;
+}
+
+/* Aufbau electron boxes */
+.orbital-lab .aufbau-panel {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.orbital-lab[data-theme='light'] .aufbau-panel {
+  background: #f8fafc;
+}
+
+.orbital-lab .aufbau-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.orbital-lab .subshell-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 11.5px;
+}
+
+.orbital-lab .spin-slots {
+  display: flex;
+  gap: 3px;
+}
+
+.orbital-lab .spin-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.orbital-lab .subshell-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.orbital-lab .mode-group[hidden] {
+  display: none !important;
+}
+
+.orbital-lab .data-section,
+.orbital-lab .notebook-section,
+.orbital-lab .quiz-section {
+  margin-top: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+
+.orbital-lab .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.orbital-lab .section-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.orbital-lab .table-wrap {
+  overflow-x: auto;
+}
+
+.orbital-lab table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.orbital-lab th,
+.orbital-lab td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.orbital-lab th {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.orbital-lab td.num {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.orbital-lab .note-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.orbital-lab .note-form input {
+  flex: 1 1 240px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.orbital-lab .quiz-q {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.orbital-lab .quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.orbital-lab .quiz-options button {
+  text-align: left;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.orbital-lab .quiz-options button.correct {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.2) !important;
+}
+
+.orbital-lab .quiz-options button.wrong {
+  border-color: #f43f5e !important;
+  background: rgba(244, 63, 94, 0.18) !important;
+}
+
+.orbital-lab .quiz-feedback {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 1120px) {
+  .orbital-lab .layout {
+    grid-template-columns: 1fr;
+  }
+  .orbital-lab .principle {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .orbital-lab .stage.is-spectrum {
+    height: 460px;
+  }
+  .orbital-lab .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orbital-lab .tabs button + button {
+    border-left: 0;
+  }
+  .orbital-lab .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orbital-lab .quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body class="arcadia-instrument orbital-lab" data-theme="dark">
+  <div class="wrap">
+    <nav class="instrument-nav" aria-label="아르카디아 실험실">
+      <a class="brand brand-lockup" href="../../index.html">
+        <img class="club-logo" src="../../assets/images/arcadia-club-logo.png" alt="아르카디아 동아리 로고">
+        <span>ARCADIA / LAB</span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="../../2d.html">실험 목록</a>
+        <a class="back-link" href="#quantum-table-section">양자수 표</a>
+        <a class="back-link" href="#notebook-section">관찰 노트</a>
+        <button id="theme" type="button" aria-label="밝은 테마로 전환">밝은 테마</button>
+      </div>
+    </nav>
+
+    <header>
+      <h1>원자 속 전자는 어떤 3차원 양자 파동으로 분포할까?</h1>
+      <p class="course">화학 I·II · 물리학 II · 슈뢰딩거 수소꼴 파동함수 ψₙₗₘ, 방사·각 마디, 보어 선스펙트럼, sp·sp²·sp³ 혼성화, 훈트 규칙</p>
+      <p>1s부터 4f까지 30가지 실제 양자 오비탈 확률 구름을 3D로 회전·절개하고, 2D 단면 마디와 발머 선스펙트럼, 분자 혼성 오비탈까지 직접 탐구해 보세요.</p>
+    </header>
+
+    <main>
+      <div class="tabs" role="group" aria-label="원자 오비탈 실험 모드 선택">
+        <button type="button" data-mode="orbital3d" aria-pressed="true"><small>01</small>3D 오비탈 구름</button><button type="button" data-mode="slice2d" aria-pressed="false"><small>02</small>2D 단면 · 마디</button><button type="button" data-mode="spectrum" aria-pressed="false"><small>03</small>보어 준위·스펙트럼</button><button type="button" data-mode="hybrid" aria-pressed="false"><small>04</small>혼성 오비탈</button><button type="button" data-mode="aufbau" aria-pressed="false"><small>05</small>전자 배치·훈트</button>
+      </div>
+
+      <section class="principle" aria-live="polite">
+        <div>
+          <span class="eyebrow" id="principle-kicker"></span>
+          <h2 id="principle-title"></h2>
+          <p id="principle-caption"></p>
+        </div>
+        <div>
+          <div class="formula" id="main-formula"></div>
+          <p id="story" class="story"></p>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section aria-label="3D 양자 오비탈 시뮬레이터">
+          <div class="figure">
+            <div class="frame-head">
+              <span id="stage-title-bar">3D 오비탈 구름</span>
+              <output id="camera-out">시야각 yaw=36° · pitch=21°</output>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="orbital-canvas" width="900" height="540" aria-label="3D 양자 오비탈 전자 확률 구름 및 단면·스펙트럼 캔버스"></canvas>
+            </div>
+            <div class="stage-bar">
+              <div class="stage-bar-group">
+                <button id="rotate-btn" type="button" aria-pressed="true">Ⅱ 자동 회전</button>
+                <button id="cutaway-btn" type="button" aria-pressed="false">✂ 단면 절개</button>
+                <button id="reset-view-btn" type="button">시점 초기화</button>
+              </div>
+              <span class="caption">마우스 드래그: 3D 회전 · 스크롤: 확대/축소</span>
+            </div>
+            <p class="stage-note">2D 단면 모드에서는 캔버스 위에 마우스를 올리면 해당 좌표의 거리 r, 파동함수 ψ, 확률 밀도 |ψ|²가 실시간 표시됩니다.</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box"><small id="m1-label">에너지 준위 Eₙ</small><output id="m1-val">-1.51 eV</output></div>
+            <div class="metric-box"><small id="m2-label">평균 반지름 ⟨r⟩</small><output id="m2-val">10.50 a₀</output></div>
+            <div class="metric-box"><small id="m3-label">마디 수 (방사 / 각)</small><output id="m3-val">0 / 2</output></div>
+            <div class="metric-box"><small id="m4-label">최빈 반지름 rₘₐₓ</small><output id="m4-val">9.00 a₀</output></div>
+          </div>
+
+          <div class="plot-card">
+            <div class="plot-head">
+              <strong id="plot-title">방사 확률 분포 P(r) = r²|Rₙₗ(r)|² 및 파동함수 Rₙₗ(r)</strong>
+              <span id="plot-sub">노란 점: 방사 마디 위치 · 녹색 점선: 기대값 ⟨r⟩</span>
+            </div>
+            <canvas id="radial-plot" width="840" height="175" aria-label="방사 확률 밀도와 방사 파동함수 그래프"></canvas>
+          </div>
+        </section>
+
+        <aside class="rail" aria-label="양자수 및 실험 변수 제어 패널">
+          <div class="controls-card">
+            <h2>양자수 &amp; 실험 제어</h2>
+
+            <div class="mode-group" id="grp-orbital">
+              <div class="ctrl">
+                <div class="ctrl-head"><label>주양자수 (n · 전자껍질)</label></div>
+                <div class="seg-row" id="n-seg" role="group" aria-label="주양자수 선택">
+                  <button type="button" data-n="1" aria-pressed="false">n = 1 (K)</button>
+                  <button type="button" data-n="2" aria-pressed="false">n = 2 (L)</button>
+                  <button type="button" data-n="3" aria-pressed="true">n = 3 (M)</button>
+                  <button type="button" data-n="4" aria-pressed="false">n = 4 (N)</button>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head"><label>방위양자수 (l · 오비탈 모양)</label></div>
+                <div class="seg-row" id="l-seg" role="group" aria-label="방위양자수 선택">
+                  <button type="button" data-l="0" aria-pressed="false">l = 0 (s)</button>
+                  <button type="button" data-l="1" aria-pressed="false">l = 1 (p)</button>
+                  <button type="button" data-l="2" aria-pressed="true">l = 2 (d)</button>
+                  <button type="button" data-l="3" aria-pressed="false">l = 3 (f)</button>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="ctrl-sub">자기양자수 방향 (실수 오비탈)</label></div>
+                <select id="ctrl-sub"></select>
+              </div>
+            </div>
+
+            <div class="mode-group" id="grp-slice" hidden>
+              <div class="ctrl">
+                <div class="ctrl-head"><label>단면 절단 평면</label></div>
+                <div class="seg-row" id="slice-seg" role="group" aria-label="단면 평면 선택">
+                  <button type="button" data-plane="xz" aria-pressed="true">xz 평면 (y=0)</button>
+                  <button type="button" data-plane="xy" aria-pressed="false">xy 평면 (z=0)</button>
+                  <button type="button" data-plane="yz" aria-pressed="false">yz 평면 (x=0)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mode-group" id="grp-spectrum" hidden>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="ctrl-n-init">초기 에너지 준위 (n₁)</label><output id="out-n-init">n = 3</output></div>
+                <input id="ctrl-n-init" type="range" min="1" max="6" step="1" value="3">
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="ctrl-n-final">나중 에너지 준위 (n₂)</label><output id="out-n-final">n = 2</output></div>
+                <input id="ctrl-n-final" type="range" min="1" max="6" step="1" value="2">
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-head"><label>대표 선스펙트럼 빠른 선택</label></div>
+                <div class="preset-grid">
+                  <button type="button" data-trans="3,2">발머 Hα (3→2, 빨강)</button>
+                  <button type="button" data-trans="4,2">발머 Hβ (4→2, 청록)</button>
+                  <button type="button" data-trans="5,2">발머 Hγ (5→2, 파랑)</button>
+                  <button type="button" data-trans="6,2">발머 Hδ (6→2, 보라)</button>
+                  <button type="button" data-trans="2,1">라이만 α (2→1, UV)</button>
+                  <button type="button" data-trans="4,3">파셴 α (4→3, IR)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mode-group" id="grp-hybrid" hidden>
+              <div class="ctrl">
+                <div class="ctrl-head"><label>혼성 오비탈 종류</label></div>
+                <div class="seg-row" id="hybrid-seg" role="group" aria-label="혼성 오비탈 종류 선택">
+                  <button type="button" data-hybrid="sp" aria-pressed="false">sp (180°)</button>
+                  <button type="button" data-hybrid="sp2" aria-pressed="false">sp² (120°)</button>
+                  <button type="button" data-hybrid="sp3" aria-pressed="true">sp³ (109.5°)</button>
+                </div>
+              </div>
+              <div class="ctrl">
+                <button id="btn-hybrid-mode" type="button" style="width:100%" aria-pressed="true">전체 기하 구조 (모든 로브)</button>
+              </div>
+            </div>
+
+            <div class="mode-group" id="grp-aufbau" hidden>
+              <div class="ctrl">
+                <div class="ctrl-head"><label for="ctrl-element">원소 선택 (H~Ar · Cr · Cu)</label></div>
+                <select id="ctrl-element"></select>
+              </div>
+              <div class="aufbau-panel">
+                <div class="ctrl-head"><label>오비탈 전자 상자 (클릭 시 3D 오비탈 표시)</label></div>
+                <div class="aufbau-boxes" id="aufbau-boxes"></div>
+                <p class="subshell-note" id="aufbau-note"></p>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-z">핵전하 / 수소꼴 이온 (Z)</label></div>
+              <select id="ctrl-z">
+                <option value="1">Z = 1 · 수소 원자 (H)</option>
+                <option value="2">Z = 2 · 헬륨 이온 (He⁺ · 반지름 ½)</option>
+                <option value="3">Z = 3 · 리튬 이온 (Li²⁺ · 반지름 ⅓)</option>
+              </select>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-points">몬테카를로 입자 샘플 수</label><output id="out-points">4,200개</output></div>
+              <input id="ctrl-points" type="range" min="1800" max="6000" step="300" value="4200">
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label for="ctrl-zoom">화면 배율 (줌)</label><output id="out-zoom">1.00×</output></div>
+              <input id="ctrl-zoom" type="range" min="0.6" max="1.8" step="0.05" value="1.0">
+            </div>
+
+            <div class="check-grid">
+              <label class="check-item"><input id="chk-cutaway" type="checkbox"> 단면 절개 (내부 마디)</label>
+              <label class="check-item"><input id="chk-nodes" type="checkbox" checked> 마디면 가이드</label>
+              <label class="check-item"><input id="chk-axes" type="checkbox" checked> 3D 좌표축</label>
+              <label class="check-item"><input id="chk-rotate" type="checkbox" checked> 자동 회전</label>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-head"><label>대표 오비탈 프리셋</label></div>
+              <div class="preset-grid" id="preset-grid"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="data-section" id="quantum-table-section" aria-label="양자수 및 전이 정량 데이터 표">
+        <div class="section-head">
+          <h2>양자수 · 에너지 · 마디 정량 비교표</h2>
+          <span id="table-subtitle"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>부껍질 / 전이</th>
+                <th>에너지 E / ΔE</th>
+                <th>평균 반지름 ⟨r⟩ / 파장 λ</th>
+                <th>마디 수 (방사/각) / 진동수</th>
+                <th>오비탈 수 / 계열</th>
+                <th>방사 마디 위치 / 영역</th>
+              </tr>
+            </thead>
+            <tbody id="quantum-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notebook-section" id="notebook-section" aria-label="원자 오비탈 관찰 노트">
+        <div class="section-head">
+          <h2>관찰 노트 &amp; 데이터 기록</h2>
+          <button id="csv-btn" type="button">CSV 내보내기</button>
+        </div>
+        <form class="note-form" id="note-form">
+          <label for="note-input" class="sr-only">관찰 메모 입력</label>
+          <input id="note-input" type="text" placeholder="예: 3s 단면 절개에서 위상 부호가 바뀌는 구형 방사 마디 2개를 확인함">
+          <button type="submit">현재 오비탈 기록</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>오비탈</th>
+                <th>핵전하</th>
+                <th>에너지</th>
+                <th>방사/각 마디</th>
+                <th>관찰 메모</th>
+                <th>삭제</th>
+              </tr>
+            </thead>
+            <tbody id="note-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="quiz-section" aria-label="양자 오비탈 개념 확인 퀴즈">
+        <div class="section-head">
+          <h2>핵심 개념 확인 퀴즈</h2>
+          <span id="quiz-progress">문제 1 / 5</span>
+        </div>
+        <p class="quiz-q" id="quiz-q"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button id="quiz-next" type="button" hidden>다음 문제 →</button>
+      </section>
+
+      <details>
+        <summary>물리·양자 모형 및 가정 안내</summary>
+        <div class="notes">
+          <p><strong>수소꼴 슈뢰딩거 해:</strong> 비상대론적·고정 원자핵 근사 아래 정확히 풀리는 수소꼴 원자(단전자 이온 H, He⁺, Li²⁺)의 정규화된 일반화 라게르 다항식 방사 파동함수 Rₙₗ(r)과 실수 구면 조화 함수 Yₗₘ(θ,φ)를 사용합니다.</p>
+          <p><strong>다전자 원자의 쌓음 원리:</strong> 전자 배치 탭은 실제 중성 다전자 원자의 바닥상태 배치(1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s ≤ 3d 및 Cr·Cu 예외)를 보여주며, 선택한 부껍질의 3D 형상은 수소꼴 오비탈 기저 함수로 시각화합니다.</p>
+          <p><strong>스펙트럼 전이 중첩:</strong> 보어 준위 탭의 좌측 3D 구름은 전이 도중 두 고유상태의 결맞은 양자 중첩 |ψ₁ + ψ₂ e⁻ⁱωᵗ|²이 만드는 쌍극자 밀도 진동을 시각적으로 감속해 표현한 것입니다.</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="lab-footer">
+      <div class="footer-meta">
+        <span>ARCADIA LAB · 원자 구조 &amp; 3D 양자 오비탈 실험실</span>
+        <a href="../calorimetry/index.html">열량계·반응 엔탈피 →</a>
+      </div>
+      <img class="team-logo" src="../../assets/images/overflow-team-logo.png" alt="OVERFLOW 팀 로고">
+    </footer>
+  </div>
+
+  <script>// Exact Hydrogenic Quantum Wavefunctions, Hybrid Orbitals, Rydberg Spectrum & Monte Carlo Samplers
+// Units: distance r in Bohr radii (a0 = 0.529177 Angstrom), energy in eV, wavelength in nm.
+
+const BOHR_RADIUS_ANGSTROM = 0.529177210903;
+const RYDBERG_EV = 13.605693122994;
+const HC_EV_NM = 1239.8419843320026;
+
+const L_LETTERS = ['s', 'p', 'd', 'f'];
+
+// Ordered list of real spherical harmonic sub-orbitals for each l = 0..3
+const SUBORBITALS = {
+  0: [{ key: 's', label: 's', mDesc: 'm = 0', angularNodes: '없음 (구형 대칭)' }],
+  1: [
+    { key: 'pz', label: 'pz', mDesc: 'm = 0', angularNodes: 'xy 평면 (z = 0)' },
+    { key: 'px', label: 'px', mDesc: 'm = ±1 (cos φ)', angularNodes: 'yz 평면 (x = 0)' },
+    { key: 'py', label: 'py', mDesc: 'm = ±1 (sin φ)', angularNodes: 'xz 평면 (y = 0)' }
+  ],
+  2: [
+    { key: 'dz2', label: 'dz²', display: 'dz²', mDesc: 'm = 0', angularNodes: '원뿔면 2개 (θ ≈ 54.7°, 125.3°)' },
+    { key: 'dxz', label: 'dxz', display: 'dxz', mDesc: 'm = ±1 (cos φ)', angularNodes: 'xy, yz 평면 (2개)' },
+    { key: 'dyz', label: 'dyz', display: 'dyz', mDesc: 'm = ±1 (sin φ)', angularNodes: 'xy, xz 평면 (2개)' },
+    { key: 'dx2y2', label: 'dx²-y²', display: 'dx²−y²', mDesc: 'm = ±2 (cos 2φ)', angularNodes: '평면 x = ±y (2개)' },
+    { key: 'dxy', label: 'dxy', display: 'dxy', mDesc: 'm = ±2 (sin 2φ)', angularNodes: 'xz, yz 평면 (2개)' }
+  ],
+  3: [
+    { key: 'fz3', label: 'fz³', display: 'fz³', mDesc: 'm = 0', angularNodes: 'xy 평면 + 원뿔 2개 (3개)' },
+    { key: 'fxz2', label: 'fxz²', display: 'fxz²', mDesc: 'm = ±1 (cos φ)', angularNodes: 'yz 평면 + 원뿔 2개 (3개)' },
+    { key: 'fyz2', label: 'fyz²', display: 'fyz²', mDesc: 'm = ±1 (sin φ)', angularNodes: 'xz 평면 + 원뿔 2개 (3개)' },
+    { key: 'fz_x2y2', label: 'fz(x²-y²)', display: 'fz(x²−y²)', mDesc: 'm = ±2 (cos 2φ)', angularNodes: '평면 3개 (z=0, x=±y)' },
+    { key: 'fxyz', label: 'fxyz', display: 'fxyz', mDesc: 'm = ±2 (sin 2φ)', angularNodes: '좌표 평면 3개 (x,y,z=0)' },
+    { key: 'fx_x2_3y2', label: 'fx(x²-3y²)', display: 'fx(x²−3y²)', mDesc: 'm = ±3 (cos 3φ)', angularNodes: '수직 평면 3개 (60° 간격)' },
+    { key: 'fy_3x2_y2', label: 'fy(3x²-y²)', display: 'fy(3x²−y²)', mDesc: 'm = ±3 (sin 3φ)', angularNodes: '수직 평면 3개 (60° 간격)' }
+  ]
+};
+
+const ORBITAL_PRESETS = [
+  { id: '1s', label: '1s 바닥상태', n: 1, l: 0, sub: 's', Z: 1, cutaway: false },
+  { id: '2s', label: '2s 구형 마디 (절개)', n: 2, l: 0, sub: 's', Z: 1, cutaway: true },
+  { id: '2pz', label: '2pz 아령형', n: 2, l: 1, sub: 'pz', Z: 1, cutaway: false },
+  { id: '3s', label: '3s 이중 마디 (절개)', n: 3, l: 0, sub: 's', Z: 1, cutaway: true },
+  { id: '3dz2', label: '3dz² 도넛 링', n: 3, l: 2, sub: 'dz2', Z: 1, cutaway: false },
+  { id: '3dx2y2', label: '3dx²−y² 네잎클로버', n: 3, l: 2, sub: 'dx2y2', Z: 1, cutaway: false },
+  { id: '4fz3', label: '4fz³ 3중 마디', n: 4, l: 3, sub: 'fz3', Z: 1, cutaway: false },
+  { id: '4fxyz', label: '4fxyz 8엽 대칭', n: 4, l: 3, sub: 'fxyz', Z: 1, cutaway: false }
+];
+
+const ELEMENTS_DATA = [
+  { Z: 1, sym: 'H', name: '수소', config: [['1s', 1]] },
+  { Z: 2, sym: 'He', name: '헬륨', config: [['1s', 2]] },
+  { Z: 3, sym: 'Li', name: '리튬', config: [['1s', 2], ['2s', 1]] },
+  { Z: 4, sym: 'Be', name: '베릴륨', config: [['1s', 2], ['2s', 2]] },
+  { Z: 5, sym: 'B', name: '붕소', config: [['1s', 2], ['2s', 2], ['2p', 1]] },
+  { Z: 6, sym: 'C', name: '탄소', config: [['1s', 2], ['2s', 2], ['2p', 2]] },
+  { Z: 7, sym: 'N', name: '질소', config: [['1s', 2], ['2s', 2], ['2p', 3]] },
+  { Z: 8, sym: 'O', name: '산소', config: [['1s', 2], ['2s', 2], ['2p', 4]] },
+  { Z: 9, sym: 'F', name: '플루오린', config: [['1s', 2], ['2s', 2], ['2p', 5]] },
+  { Z: 10, sym: 'Ne', name: '네온', config: [['1s', 2], ['2s', 2], ['2p', 6]] },
+  { Z: 11, sym: 'Na', name: '나트륨', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 1]] },
+  { Z: 12, sym: 'Mg', name: '마그네슘', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2]] },
+  { Z: 13, sym: 'Al', name: '알루미늄', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 1]] },
+  { Z: 14, sym: 'Si', name: '규소', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 2]] },
+  { Z: 15, sym: 'P', name: '인', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 3]] },
+  { Z: 16, sym: 'S', name: '황', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 4]] },
+  { Z: 17, sym: 'Cl', name: '염소', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 5]] },
+  { Z: 18, sym: 'Ar', name: '아르곤', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6]] },
+  { Z: 24, sym: 'Cr', name: '크로뮴 · 예외', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 1], ['3d', 5]], note: '반채워진 3d⁵ 안정성 때문에 4s¹ 3d⁵ 배치를 가집니다.' },
+  { Z: 29, sym: 'Cu', name: '구리 · 예외', config: [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 1], ['3d', 10]], note: '완전히 채워진 3d¹⁰ 안정성 때문에 4s¹ 3d¹⁰ 배치를 가집니다.' }
+];
+
+function factorial(n) {
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return res;
+}
+
+/**
+ * Generalized Laguerre polynomial L_k^alpha(x) using stable 3-term recurrence.
+ */
+function generalizedLaguerre(k, alpha, x) {
+  if (k <= 0) return 1;
+  let L0 = 1;
+  let L1 = 1 + alpha - x;
+  if (k === 1) return L1;
+  for (let i = 2; i <= k; i++) {
+    const Li = ((2 * i - 1 + alpha - x) * L1 - (i - 1 + alpha) * L0) / i;
+    L0 = L1;
+    L1 = Li;
+  }
+  return L1;
+}
+
+/**
+ * Normalized hydrogenic radial wavefunction R_{n,l}(r) where r is in Bohr radii (a0).
+ * Satisfies: integral_0^inf r^2 * |R_{n,l}(r)|^2 dr = 1.
+ */
+function radialWavefunction(n, l, r, Z = 1) {
+  if (n < 1 || l < 0 || l >= n || r < 0) return 0;
+  const rho = (2 * Z * r) / n;
+  const k = n - l - 1;
+  const norm = Math.sqrt(
+    Math.pow((2 * Z) / n, 3) * (factorial(k) / (2 * n * factorial(n + l)))
+  );
+  return norm * Math.exp(-rho * 0.5) * Math.pow(rho, l) * generalizedLaguerre(k, 2 * l + 1, rho);
+}
+
+/**
+ * Radial probability density P_{n,l}(r) = r^2 |R_{n,l}(r)|^2 (integrates to 1 over r in [0, inf)).
+ */
+function radialProbabilityDensity(n, l, r, Z = 1) {
+  const R = radialWavefunction(n, l, r, Z);
+  return r * r * R * R;
+}
+
+/**
+ * Real normalized spherical harmonics Y_{l,key}(ux, uy, uz) on unit sphere.
+ * Satisfies: double_integral |Y|^2 dOmega = 1.
+ */
+function realSphericalHarmonic(key, ux, uy, uz) {
+  const PI = Math.PI;
+  switch (key) {
+    case 's':
+      return Math.sqrt(1 / (4 * PI));
+    case 'px':
+      return Math.sqrt(3 / (4 * PI)) * ux;
+    case 'py':
+      return Math.sqrt(3 / (4 * PI)) * uy;
+    case 'pz':
+      return Math.sqrt(3 / (4 * PI)) * uz;
+    case 'dz2':
+      return Math.sqrt(5 / (16 * PI)) * (3 * uz * uz - 1);
+    case 'dxz':
+      return Math.sqrt(15 / (4 * PI)) * ux * uz;
+    case 'dyz':
+      return Math.sqrt(15 / (4 * PI)) * uy * uz;
+    case 'dx2y2':
+      return Math.sqrt(15 / (16 * PI)) * (ux * ux - uy * uy);
+    case 'dxy':
+      return Math.sqrt(15 / (4 * PI)) * ux * uy;
+    case 'fz3':
+      return Math.sqrt(7 / (16 * PI)) * uz * (5 * uz * uz - 3);
+    case 'fxz2':
+      return Math.sqrt(21 / (32 * PI)) * ux * (5 * uz * uz - 1);
+    case 'fyz2':
+      return Math.sqrt(21 / (32 * PI)) * uy * (5 * uz * uz - 1);
+    case 'fz_x2y2':
+      return Math.sqrt(105 / (16 * PI)) * uz * (ux * ux - uy * uy);
+    case 'fxyz':
+      return Math.sqrt(105 / (4 * PI)) * ux * uy * uz;
+    case 'fx_x2_3y2':
+      return Math.sqrt(35 / (32 * PI)) * ux * (ux * ux - 3 * uy * uy);
+    case 'fy_3x2_y2':
+      return Math.sqrt(35 / (32 * PI)) * uy * (3 * ux * ux - uy * uy);
+    default:
+      return Math.sqrt(1 / (4 * PI));
+  }
+}
+
+/**
+ * Full 3D hydrogenic real wavefunction psi(x, y, z) in units of a0^(-3/2).
+ */
+function evaluateWavefunction(n, l, subKey, x, y, z, Z = 1) {
+  const r = Math.hypot(x, y, z);
+  const R = radialWavefunction(n, l, r, Z);
+  if (r < 1e-10) {
+    return l === 0 ? R * Math.sqrt(1 / (4 * Math.PI)) : 0;
+  }
+  const Y = realSphericalHarmonic(subKey, x / r, y / r, z / r);
+  return R * Y;
+}
+
+/**
+ * Hybrid orbitals (n=2 linear combinations of 2s, 2px, 2py, 2pz).
+ */
+const HYBRID_CONFIGS = {
+  sp: {
+    id: 'sp',
+    name: 'sp 혼성 오비탈 (선형 · 180°)',
+    angleDeg: 180,
+    geometry: '선형 (Linear) · 예: BeH₂, C₂H₂, CO₂',
+    sChar: '50%',
+    pChar: '50%',
+    lobes: [
+      { label: 'sp (1)', coeffs: { s: Math.SQRT1_2, px: Math.SQRT1_2, py: 0, pz: 0 }, color: '#38bdf8' },
+      { label: 'sp (2)', coeffs: { s: Math.SQRT1_2, px: -Math.SQRT1_2, py: 0, pz: 0 }, color: '#f472b6' }
+    ]
+  },
+  sp2: {
+    id: 'sp2',
+    name: 'sp² 혼성 오비탈 (평면 삼각형 · 120°)',
+    angleDeg: 120,
+    geometry: '평면 삼각형 (Trigonal Planar) · 예: BF₃, C₂H₄',
+    sChar: '33.3%',
+    pChar: '66.7%',
+    lobes: [
+      { label: 'sp² (1)', coeffs: { s: 1 / Math.sqrt(3), px: Math.sqrt(2 / 3), py: 0, pz: 0 }, color: '#38bdf8' },
+      { label: 'sp² (2)', coeffs: { s: 1 / Math.sqrt(3), px: -1 / Math.sqrt(6), py: Math.SQRT1_2, pz: 0 }, color: '#34d399' },
+      { label: 'sp² (3)', coeffs: { s: 1 / Math.sqrt(3), px: -1 / Math.sqrt(6), py: -Math.SQRT1_2, pz: 0 }, color: '#f472b6' }
+    ]
+  },
+  sp3: {
+    id: 'sp3',
+    name: 'sp³ 혼성 오비탈 (정사면체 · 109.5°)',
+    angleDeg: 109.4712,
+    geometry: '정사면체 (Tetrahedral) · 예: CH₄, NH₃, H₂O',
+    sChar: '25%',
+    pChar: '75%',
+    lobes: [
+      { label: 'sp³ (1)', coeffs: { s: 0.5, px: 0.5, py: 0.5, pz: 0.5 }, color: '#38bdf8' },
+      { label: 'sp³ (2)', coeffs: { s: 0.5, px: 0.5, py: -0.5, pz: -0.5 }, color: '#34d399' },
+      { label: 'sp³ (3)', coeffs: { s: 0.5, px: -0.5, py: 0.5, pz: -0.5 }, color: '#f472b6' },
+      { label: 'sp³ (4)', coeffs: { s: 0.5, px: -0.5, py: -0.5, pz: 0.5 }, color: '#fbbf24' }
+    ]
+  }
+};
+
+function evaluateHybridWavefunction(hybridId, lobeIndex, x, y, z, Z = 1) {
+  const cfg = HYBRID_CONFIGS[hybridId] || HYBRID_CONFIGS.sp3;
+  const lobe = cfg.lobes[lobeIndex % cfg.lobes.length];
+  const c = lobe.coeffs;
+  const r = Math.hypot(x, y, z);
+  // Use standard outer-valence positive phase convention (-R_{2,0} > 0 for r > 2 a0/Z)
+  // so constructive interference with +2p occurs along +d (psi > 0) and destructive back-lobe along -d (psi < 0).
+  const R2s = -radialWavefunction(2, 0, r, Z);
+  const R2p = radialWavefunction(2, 1, r, Z);
+  const psiS = R2s * Math.sqrt(1 / (4 * Math.PI));
+  if (r < 1e-10) return c.s * psiS;
+  const ux = x / r;
+  const uy = y / r;
+  const uz = z / r;
+  const kP = Math.sqrt(3 / (4 * Math.PI)) * R2p;
+  return c.s * psiS + kP * (c.px * ux + c.py * uy + c.pz * uz);
+}
+
+/**
+ * Analytical orbital metrics: energy, <r>, node counts, radial node positions, and most probable radius.
+ */
+function getOrbitalProperties(n, l, Z = 1) {
+  const energyEv = -(RYDBERG_EV * Z * Z) / (n * n);
+  const meanRadiusA0 = (3 * n * n - l * (l + 1)) / (2 * Z);
+  const radialNodesCount = n - l - 1;
+  const angularNodesCount = l;
+  const totalNodesCount = n - 1;
+  const maxR = getOrbitalExtent(n, Z);
+
+  // Locate radial nodes & most probable radius r_max numerically on fine grid
+  const steps = 900;
+  const dr = maxR / steps;
+  const radialNodes = [];
+  let prevRVal = radialWavefunction(n, l, dr * 0.1, Z);
+  let rMostProb = dr;
+  let maxP = -1;
+
+  for (let i = 1; i <= steps; i++) {
+    const r = i * dr;
+    const R = radialWavefunction(n, l, r, Z);
+    const P = r * r * R * R;
+    if (P > maxP) {
+      maxP = P;
+      rMostProb = r;
+    }
+    if (i > 1 && prevRVal * R < 0) {
+      // Bisection refinement for exact radial node radius
+      let lo = (i - 1) * dr;
+      let hi = r;
+      let fLo = prevRVal;
+      for (let b = 0; b < 24; b++) {
+        const mid = 0.5 * (lo + hi);
+        const fMid = radialWavefunction(n, l, mid, Z);
+        if (fLo * fMid <= 0) {
+          hi = mid;
+        } else {
+          lo = mid;
+          fLo = fMid;
+        }
+      }
+      radialNodes.push(0.5 * (lo + hi));
+    }
+    prevRVal = R;
+  }
+
+  return {
+    n,
+    l,
+    Z,
+    energyEv,
+    meanRadiusA0,
+    meanRadiusAngstrom: meanRadiusA0 * BOHR_RADIUS_ANGSTROM,
+    mostProbableRadiusA0: rMostProb,
+    radialNodesCount,
+    angularNodesCount,
+    totalNodesCount,
+    radialNodes,
+    angularMomentumHbar: Math.sqrt(l * (l + 1)),
+    extentA0: maxR
+  };
+}
+
+function getOrbitalExtent(n, Z = 1) {
+  return ((2.6 * n * n + 4.5 * n + 2) / Math.max(1, Z));
+}
+
+/**
+ * Exact hydrogenic photon transition calculator (Rydberg formula) + CIE-inspired wavelength-to-RGB.
+ */
+function computeTransition(nInitial, nFinal, Z = 1) {
+  const eInitial = -(RYDBERG_EV * Z * Z) / (nInitial * nInitial);
+  const eFinal = -(RYDBERG_EV * Z * Z) / (nFinal * nFinal);
+  const deltaE = eInitial - eFinal; // positive for emission (nInitial > nFinal)
+  const absDeltaE = Math.abs(deltaE);
+  const isEmission = nInitial > nFinal;
+  const isZero = nInitial === nFinal;
+  const wavelengthNm = isZero ? Infinity : HC_EV_NM / absDeltaE;
+  const freqTHz = isZero ? 0 : 299792.458 / wavelengthNm;
+
+  const lower = Math.min(nInitial, nFinal);
+  let series = '변화 없음';
+  if (!isZero) {
+    if (lower === 1) series = '라이만 계열 (n=1)';
+    else if (lower === 2) series = '발머 계열 (n=2)';
+    else if (lower === 3) series = '파셴 계열 (n=3)';
+    else if (lower === 4) series = '브래킷 계열 (n=4)';
+    else series = '푼트·고차 계열';
+  }
+
+  let region = '전이 없음';
+  if (!isZero) {
+    if (wavelengthNm < 380) region = '자외선 (UV)';
+    else if (wavelengthNm > 750) region = '적외선 (IR)';
+    else region = '가시광선';
+  }
+
+  return {
+    nInitial,
+    nFinal,
+    Z,
+    eInitial,
+    eFinal,
+    deltaE,
+    absDeltaE,
+    isEmission,
+    isZero,
+    wavelengthNm,
+    freqTHz,
+    series,
+    region,
+    rgbHex: wavelengthToHex(wavelengthNm)
+  };
+}
+
+function wavelengthToHex(nm) {
+  if (!Number.isFinite(nm)) return '#94a3b8';
+  if (nm < 380) return '#a855f7'; // UV indicator violet
+  if (nm > 750) return '#ef4444'; // IR indicator deep red
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  if (nm >= 380 && nm < 440) {
+    r = -(nm - 440) / (440 - 380);
+    g = 0;
+    b = 1;
+  } else if (nm >= 440 && nm < 490) {
+    r = 0;
+    g = (nm - 440) / (490 - 440);
+    b = 1;
+  } else if (nm >= 490 && nm < 510) {
+    r = 0;
+    g = 1;
+    b = -(nm - 510) / (510 - 490);
+  } else if (nm >= 510 && nm < 580) {
+    r = (nm - 510) / (580 - 510);
+    g = 1;
+    b = 0;
+  } else if (nm >= 580 && nm < 645) {
+    r = 1;
+    g = -(nm - 645) / (645 - 580);
+    b = 0;
+  } else if (nm >= 645 && nm <= 750) {
+    r = 1;
+    g = 0;
+    b = 0;
+  }
+
+  let factor = 1;
+  if (nm >= 380 && nm < 420) factor = 0.35 + (0.65 * (nm - 380)) / (420 - 380);
+  else if (nm > 700 && nm <= 750) factor = 0.35 + (0.65 * (750 - nm)) / (750 - 700);
+
+  const toHex = (c) =>
+    Math.round(Math.max(0, Math.min(255, 255 * Math.pow(c * factor, 0.8))))
+      .toString(16)
+      .padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+// Fast deterministic PRNG (Mulberry32)
+function createRng(seed = 1337) {
+  let s = seed >>> 0;
+  return () => {
+    s += 0x6d2b79f5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Exact 3D Monte Carlo cloud sampler for hydrogenic eigenstate (n, l, subKey, Z).
+ * Uses exact radial inverse-CDF on P_{n,l}(r) and exact angular rejection on |Y_{l,m}|^2.
+ */
+function sampleOrbitalCloud(n, l, subKey, Z = 1, count = 4200, seed = 42) {
+  const rng = createRng(seed + n * 97 + l * 31 + Z * 13);
+  const maxR = getOrbitalExtent(n, Z) * 1.12;
+  const gridN = 640;
+  const dr = maxR / gridN;
+  const cdf = new Float64Array(gridN + 1);
+  let sum = 0;
+  for (let i = 1; i <= gridN; i++) {
+    const rMid = (i - 0.5) * dr;
+    sum += radialProbabilityDensity(n, l, rMid, Z) * dr;
+    cdf[i] = sum;
+  }
+  const invSum = sum > 0 ? 1 / sum : 1;
+  for (let i = 1; i <= gridN; i++) cdf[i] *= invSum;
+
+  // Estimate max |Y|^2 on S^2 for rejection upper bound
+  const maxY2 =
+    l === 0
+      ? 1 / (4 * Math.PI)
+      : l === 1
+        ? 3 / (4 * Math.PI)
+        : l === 2
+          ? (5 / (4 * Math.PI)) * 1.05
+          : (7 / (4 * Math.PI)) * 1.1;
+
+  const points = new Float32Array(count * 4); // x, y, z, sign (+1 or -1)
+  let filled = 0;
+
+  // Sample exact radii via binary search + exact angular distribution via rejection
+  let guard = 0;
+  const maxGuard = count * 80;
+  while (filled < count && guard < maxGuard) {
+    guard++;
+    // Uniform point on unit sphere S^2
+    const u = rng() * 2 - 1;
+    const phi = rng() * Math.PI * 2;
+    const sinT = Math.sqrt(Math.max(0, 1 - u * u));
+    const ux = sinT * Math.cos(phi);
+    const uy = sinT * Math.sin(phi);
+    const uz = u;
+
+    const Y = realSphericalHarmonic(subKey, ux, uy, uz);
+    if (rng() * maxY2 > Y * Y) continue;
+
+    // Binary search radial CDF
+    const target = rng();
+    let lo = 0;
+    let hi = gridN;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cdf[mid] < target) lo = mid + 1;
+      else hi = mid;
+    }
+    const r = Math.max(0.02, (lo - 0.5 + (rng() - 0.5)) * dr);
+    const R = radialWavefunction(n, l, r, Z);
+    const sign = R * Y >= 0 ? 1 : -1;
+
+    const idx = filled * 4;
+    points[idx] = r * ux;
+    points[idx + 1] = r * uy;
+    points[idx + 2] = r * uz;
+    points[idx + 3] = sign;
+    filled++;
+  }
+
+  return {
+    points: filled === count ? points : points.subarray(0, filled * 4),
+    count: filled,
+    extent: getOrbitalExtent(n, Z)
+  };
+}
+
+/**
+ * Exact 3D Monte Carlo cloud sampler for hybrid orbitals (sp, sp2, sp3).
+ * mode = 'single' (lobe 0 showing phase + and -) or 'all' (all lobes color-coded).
+ */
+function sampleHybridCloud(hybridId = 'sp3', showAll = true, Z = 1, count = 4200, seed = 99) {
+  const cfg = HYBRID_CONFIGS[hybridId] || HYBRID_CONFIGS.sp3;
+  const rng = createRng(seed + hybridId.length * 131 + (showAll ? 7 : 0));
+  const maxR = getOrbitalExtent(2, Z) * 1.1;
+  const gridN = 480;
+  const dr = maxR / gridN;
+  const cdf = new Float64Array(gridN + 1);
+  let sum = 0;
+  for (let i = 1; i <= gridN; i++) {
+    const rMid = (i - 0.5) * dr;
+    const env = radialProbabilityDensity(2, 0, rMid, Z) + radialProbabilityDensity(2, 1, rMid, Z);
+    sum += env * dr;
+    cdf[i] = sum;
+  }
+  const invSum = sum > 0 ? 1 / sum : 1;
+  for (let i = 1; i <= gridN; i++) cdf[i] *= invSum;
+
+  const lobeCount = showAll ? cfg.lobes.length : 1;
+  const perLobe = Math.floor(count / lobeCount);
+  const points = new Float32Array(perLobe * lobeCount * 4); // x, y, z, tag (sign if single, or lobeIdx if showAll)
+  let filled = 0;
+
+  for (let li = 0; li < lobeCount; li++) {
+    let lobeFilled = 0;
+    let guard = 0;
+    while (lobeFilled < perLobe && guard < perLobe * 60) {
+      guard++;
+      const target = rng();
+      let lo = 0;
+      let hi = gridN;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (cdf[mid] < target) lo = mid + 1;
+        else hi = mid;
+      }
+      const r = Math.max(0.05, (lo - 0.5 + (rng() - 0.5)) * dr);
+      const u = rng() * 2 - 1;
+      const phi = rng() * Math.PI * 2;
+      const sinT = Math.sqrt(Math.max(0, 1 - u * u));
+      const x = r * sinT * Math.cos(phi);
+      const y = r * sinT * Math.sin(phi);
+      const z = r * u;
+
+      const psi = evaluateHybridWavefunction(hybridId, li, x, y, z, Z);
+      const envAtR =
+        (radialProbabilityDensity(2, 0, r, Z) + radialProbabilityDensity(2, 1, r, Z)) / (r * r) * (0.45);
+      // Accept proportional to |psi|^2 / env
+      if (rng() * envAtR > psi * psi) continue;
+      // When showing full molecular geometry, emphasize major bonding lobes (psi > 0) cleanly
+      if (showAll && psi < 0 && rng() < 0.72) continue;
+
+      const idx = filled * 4;
+      points[idx] = x;
+      points[idx + 1] = y;
+      points[idx + 2] = z;
+      points[idx + 3] = showAll ? li : psi >= 0 ? 1 : -1;
+      filled++;
+      lobeFilled++;
+    }
+  }
+
+  return {
+    points: points.subarray(0, filled * 4),
+    count: filled,
+    extent: getOrbitalExtent(2, Z) * 0.92
+  };
+}
+
+/**
+ * Sample two-state superposition cloud for time-dependent transition visualization (e.g. 1s + 2pz).
+ * Stores [x, y, z, psi1, psi2] per point so the renderer can animate |c1 psi1 + c2 psi2 e^{-iwt}|^2 in real time!
+ */
+function sampleTransitionCloud(n1, l1, sub1, n2, l2, sub2, Z = 1, count = 3400, seed = 77) {
+  const half = Math.floor(count / 2);
+  const c1 = sampleOrbitalCloud(n1, l1, sub1, Z, half, seed);
+  const c2 = sampleOrbitalCloud(n2, l2, sub2, Z, count - half, seed + 503);
+  const total = c1.count + c2.count;
+  const buf = new Float32Array(total * 5);
+
+  const writeFrom = (src, offset) => {
+    for (let i = 0; i < src.count; i++) {
+      const x = src.points[i * 4];
+      const y = src.points[i * 4 + 1];
+      const z = src.points[i * 4 + 2];
+      const p1 = evaluateWavefunction(n1, l1, sub1, x, y, z, Z);
+      const p2 = evaluateWavefunction(n2, l2, sub2, x, y, z, Z);
+      const o = (offset + i) * 5;
+      buf[o] = x;
+      buf[o + 1] = y;
+      buf[o + 2] = z;
+      buf[o + 3] = p1;
+      buf[o + 4] = p2;
+    }
+  };
+  writeFrom(c1, 0);
+  writeFrom(c2, c1.count);
+
+  return {
+    points: buf,
+    count: total,
+    extent: Math.max(c1.extent, c2.extent)
+  };
+}
+
+const MODE_EXPLANATIONS = {
+  orbital3d: {
+    kicker: '01 · 3D 전자 확률 밀도 구름 (1s–4f)',
+    title: '전자는 고정된 궤도를 도는 점이 아니라 3차원 파동함수 |ψ|² 확률 구름으로 존재한다',
+    caption: '슈뢰딩거 방정식의 정확한 수소꼴 원자 해 ψ(r,θ,φ) = R(r)·Y(θ,φ)를 몬테카를로 샘플링해 3D 공간에 시각화합니다. 하늘색(+ψ)과 분홍색(−ψ)은 파동함수의 위상 부호를 나타냅니다.',
+    formula: 'ψₙₗₘ(r,θ,φ) = Rₙₗ(r) · Yₗₘ(θ,φ),   ⟨r⟩ = (a₀ / 2Z)[3n² − l(l+1)]',
+    story: '2s, 3s, 3p처럼 안쪽에 구형 방사 마디(n−l−1개)가 숨어 있는 오비탈은 "단면 절개"를 켜면 껍질 내부의 위상 반전 구조를 직접 들여다볼 수 있습니다.'
+  },
+  slice2d: {
+    kicker: '02 · 2D 단면 밀도 & 방사·각 마디 분석',
+    title: '단면을 자르면 전자가 발견될 확률이 0인 마디면(노드)이 기하학적으로 드러난다',
+    caption: '총 마디 수 n−1개는 구형 방사 마디(n−l−1개)와 평면·원뿔형 각 마디(l개)로 나뉩니다. 단면 위 원하는 지점에 마우스를 올리면 정확한 거리 r과 파동함수 ψ 값을 바로 측정합니다.',
+    formula: '방사 마디 = n − l − 1,   각 마디 = l,   전체 마디 = n − 1',
+    story: '예를 들어 3pz 오비탈은 n=3, l=1이므로 총 2개의 마디(구형 방사 마디 1개 + xy 각 마디 평면 1개)를 가지며, 마디를 건널 때마다 ψ의 부호가 바뀝니다.'
+  },
+  spectrum: {
+    kicker: '03 · 보어 에너지 준위 & 광자 선스펙트럼',
+    title: '전자가 높은 준위에서 낮은 준위로 전이할 때 두 준위 차이에 해당하는 특정 파장의 빛을 방출한다',
+    caption: '리드베리 공식으로 라이만·발머·파셴 계열 선스펙트럼을 정밀 계산하며, 전이 도중 두 고유상태의 양자 중첩이 만드는 전자 구름의 쌍극자 진동을 함께 관찰합니다.',
+    formula: 'Eₙ = −13.61·Z² / n² (eV),   1/λ = R∞·Z²(1/n₂² − 1/n₁²)',
+    story: '수소(Z=1)의 발머 계열 n=3→2(656 nm 빨강), 4→2(486 nm 청록), 5→2(434 nm 파랑), 6→2(410 nm 보라)가 방전관에서 관측되는 4개의 가시광선 휘선입니다.'
+  },
+  hybrid: {
+    kicker: '04 · 오비탈 혼성화 (sp · sp² · sp³)',
+    title: 's와 p 파동함수가 선형 중첩되면 보강 간섭 쪽으로 치우친 강한 방향성 결합 로브가 생긴다',
+    caption: '단일 혼성 오비탈은 +위상 쪽에서 2s와 2p가 보강 간섭해 커지고 −위상 쪽에서 상쇄 간섭해 작아집니다. 모든 로브를 함께 켜면 선형(180°)·평면삼각(120°)·정사면체(109.5°) 분자 구조가 나타납니다.',
+    formula: 'ψ(sp³) = ½(ψ2s ± ψ2px ± ψ2py ± ψ2pz),   결합각 109.5°',
+    story: '혼성화는 분자가 중심 원자 주위에서 공유 결합 겹침을 극대화하고 전자쌍 반발을 최소화하는 양자역학적 기저 변환입니다.'
+  },
+  aufbau: {
+    kicker: '05 · 바닥상태 전자 배치 & 3대 원리',
+    title: '쌓음 원리 · 파울리 배타 원리 · 훈트 규칙으로 원소의 바닥상태 전자 배치가 결정된다',
+    caption: '원소(H~Ar 및 Cr·Cu 예외)를 선택해 에너지 준위별 오비탈 상자(↑↓)를 확인하고, 원하는 부껍질(1s, 2p, 3d 등)을 클릭해 해당 3D 오비탈 구름을 즉시 살펴보세요.',
+    formula: '에너지 순서: 1s < 2s < 2p < 3s < 3p < 4s ≤ 3d < 4p',
+    story: '탄소(6번)·질소(7번)·산소(8번)에서 2p 오비탈 3개에 전자가 먼저 홀전자(↑ ↑ ↑)로 채워진 뒤 쌍을 이루는 훈트 규칙과 Cr·Cu의 반채움·완전채움 안정성을 비교해 보세요.'
+  }
+};
+
+const QUIZ_ITEMS = [
+  {
+    q: '주양자수 n = 3, 방위양자수 l = 1인 3p 오비탈의 방사 마디(구형 마디)와 각 마디의 개수는?',
+    options: [
+      '방사 마디 0개, 각 마디 2개',
+      '방사 마디 1개, 각 마디 1개',
+      '방사 마디 2개, 각 마디 1개',
+      '방사 마디 2개, 각 마디 0개'
+    ],
+    answer: 1,
+    explain: '방사 마디 수는 n - l - 1 = 3 - 1 - 1 = 1개, 각 마디 수는 l = 1개, 전체 마디 수는 n - 1 = 2개입니다.'
+  },
+  {
+    q: '수소 원자의 바닥상태 1s 오비탈에서 방사 확률 밀도 P(r) = r²|R₁₀(r)|²가 최대가 되는 거리(최빈 반지름)는?',
+    options: ['0 (원자핵 바로 위)', '0.5 a₀', '1.0 a₀ (보어 반지름)', '1.5 a₀ (평균 거리 ⟨r⟩)'],
+    answer: 2,
+    explain: '파동함수 제곱 |ψ₁s|²는 r=0에서 최대이지만 구껍질 면적 인자 r² 때문에 방사 확률 밀도 P(r)은 r = 1.0 a₀에서 최대이고, 평균 거리는 ⟨r⟩ = 1.5 a₀입니다.'
+  },
+  {
+    q: '수소 원자에서 전자가 n = 3에서 n = 2로 전이할 때 방출되는 광자(Hα선)의 영역과 색은?',
+    options: [
+      '자외선 (약 121.5 nm)',
+      '가시광선 빨강 (약 656 nm)',
+      '가시광선 청록 (약 486 nm)',
+      '적외선 (약 1875 nm)'
+    ],
+    answer: 1,
+    explain: 'ΔE = 13.61 × (1/4 − 1/9) ≈ 1.89 eV이며 λ = hc/ΔE ≈ 656.1 nm로 가시광선 발머 계열의 선명한 붉은색 선입니다.'
+  },
+  {
+    q: '탄소 원자의 sp³ 혼성 오비탈 4개가 이루는 공간 기하 구조와 이상적 결합각은?',
+    options: [
+      '선형 · 180°',
+      '평면 삼각형 · 120°',
+      '정사면체 · 109.5°',
+      '정팔면체 · 90°'
+    ],
+    answer: 2,
+    explain: '2s 1개와 2p 3개가 결합한 4개의 직교 sp³ 오비탈은 정사면체 꼭짓점을 향하며 각도는 arccos(-1/3) ≈ 109.47°입니다.'
+  },
+  {
+    q: '핵전하가 Z = 1(수소 H)에서 Z = 2(헬륨 이온 He⁺)로 2배 커질 때, 1s 오비탈의 평균 반지름 ⟨r⟩과 에너지 E₁은 어떻게 변하는가?',
+    options: [
+      '⟨r⟩는 1/2배로 줄어들고, |E₁|은 4배 커진다',
+      '⟨r⟩는 2배 커지고, |E₁|은 2배 커진다',
+      '⟨r⟩는 1/4배로 줄어들고, |E₁|은 2배 커진다',
+      '⟨r⟩와 E₁ 모두 변하지 않는다'
+    ],
+    answer: 0,
+    explain: '수소꼴 원자에서 ⟨r⟩ ∝ 1/Z이므로 반지름은 절반으로 수축하고, 에너지 Eₙ = −13.61·Z²/n²이므로 결합 에너지 크기는 4배가 됩니다.'
+  }
+];
+
+
+class AtomicOrbitalRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.spriteCache = new Map();
+    this.sliceCacheKey = '';
+    this.sliceMaxAbs = 1;
+    this.sliceCanvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+  }
+
+  getPalette(theme) {
+    if (theme === 'light') {
+      return {
+        bg: '#f4f7fc',
+        bgInner: '#ffffff',
+        grid: 'rgba(20, 32, 88, 0.08)',
+        axisX: '#e11d48',
+        axisY: '#059669',
+        axisZ: '#2563eb',
+        posHex: '#0284c7',
+        negHex: '#db2777',
+        hybridHex: ['#0284c7', '#059669', '#db2777', '#d97706'],
+        nodeStroke: 'rgba(15, 23, 42, 0.36)',
+        nucleus: '#f59e0b',
+        text: '#0f172a',
+        muted: '#475569',
+        panelBg: 'rgba(255, 255, 255, 0.92)',
+        panelBorder: 'rgba(20, 32, 88, 0.2)',
+        useAdditive: false
+      };
+    }
+    return {
+      bg: '#060c1c',
+      bgInner: '#0c1630',
+      grid: 'rgba(96, 165, 223, 0.09)',
+      axisX: '#fb7185',
+      axisY: '#34d399',
+      axisZ: '#60a5fa',
+      posHex: '#38bdf8',
+      negHex: '#f472b6',
+      hybridHex: ['#38bdf8', '#34d399', '#f472b6', '#fbbf24'],
+      nodeStroke: 'rgba(248, 250, 252, 0.34)',
+      nucleus: '#fde047',
+      text: '#f8fafc',
+      muted: '#94a3b8',
+      panelBg: 'rgba(10, 18, 38, 0.88)',
+      panelBorder: 'rgba(96, 165, 223, 0.32)',
+      useAdditive: true
+    };
+  }
+
+  getSprite(hex, isLight) {
+    const key = `${hex}_${isLight ? 'L' : 'D'}`;
+    if (this.spriteCache.has(key)) return this.spriteCache.get(key);
+    const size = 28;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const g = c.getContext('2d');
+    const r = size / 2;
+    const grad = g.createRadialGradient(r, r, 0.5, r, r, r);
+    if (isLight) {
+      grad.addColorStop(0, hex);
+      grad.addColorStop(0.42, hex + 'cc');
+      grad.addColorStop(0.75, hex + '33');
+      grad.addColorStop(1, hex + '00');
+    } else {
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.24, hex + 'ee');
+      grad.addColorStop(0.62, hex + '55');
+      grad.addColorStop(1, hex + '00');
+    }
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    this.spriteCache.set(key, c);
+    return c;
+  }
+
+  resizeIfNeeded() {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const targetW = Math.max(320, Math.round(rect.width * dpr));
+    const targetH = Math.max(280, Math.round(rect.height * dpr));
+    if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+      this.canvas.width = targetW;
+      this.canvas.height = targetH;
+    }
+    return { w: this.canvas.width, h: this.canvas.height, dpr };
+  }
+
+  /**
+   * Right-handed 3D projection: at yaw=0, pitch=0 -> +x right, +z up, +y into screen (det = +1).
+   */
+  projectPoint(x, y, z, yaw, pitch, scale, cx, cy) {
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const x1 = x * cosY - y * sinY;
+    const y1 = x * sinY + y * cosY;
+
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+    const z2 = z * cosP + y1 * sinP;
+    const outDepth = z * sinP - y1 * cosP; // +outDepth points toward viewer
+
+    const fov = 56;
+    const persp = fov / (fov - Math.max(-35, Math.min(35, outDepth * 0.45)));
+    return {
+      sx: cx + x1 * scale * persp,
+      sy: cy - z2 * scale * persp,
+      depth: outDepth,
+      persp
+    };
+  }
+
+  draw3DAxes(ctx, extent, yaw, pitch, scale, cx, cy, pal) {
+    const axisLen = extent * 0.88;
+    const origin = this.projectPoint(0, 0, 0, yaw, pitch, scale, cx, cy);
+    const axes = [
+      { vec: [axisLen, 0, 0], color: pal.axisX, label: 'x' },
+      { vec: [0, axisLen, 0], color: pal.axisY, label: 'y' },
+      { vec: [0, 0, axisLen], color: pal.axisZ, label: 'z' }
+    ];
+    ctx.save();
+    for (const a of axes) {
+      const neg = this.projectPoint(-a.vec[0] * 0.65, -a.vec[1] * 0.65, -a.vec[2] * 0.65, yaw, pitch, scale, cx, cy);
+      const pos = this.projectPoint(a.vec[0], a.vec[1], a.vec[2], yaw, pitch, scale, cx, cy);
+      ctx.strokeStyle = a.color;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(neg.sx, neg.sy);
+      ctx.lineTo(origin.sx, origin.sy);
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.72;
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(origin.sx, origin.sy);
+      ctx.lineTo(pos.sx, pos.sy);
+      ctx.stroke();
+
+      ctx.fillStyle = a.color;
+      ctx.globalAlpha = 0.92;
+      ctx.font = 'bold 12px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(a.label, pos.sx + (pos.sx - origin.sx) * 0.08, pos.sy + (pos.sy - origin.sy) * 0.08);
+    }
+    ctx.restore();
+  }
+
+  drawNodalGuides3D(ctx, props, subKey, yaw, pitch, scale, cx, cy, pal) {
+    ctx.save();
+    ctx.strokeStyle = pal.nodeStroke;
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([4, 4]);
+
+    // Radial node spheres (3 orthogonal great circles per radial node)
+    for (const rNode of props.radialNodes) {
+      const segs = 48;
+      const planes = [
+        (a) => [rNode * Math.cos(a), rNode * Math.sin(a), 0],
+        (a) => [rNode * Math.cos(a), 0, rNode * Math.sin(a)],
+        (a) => [0, rNode * Math.cos(a), rNode * Math.sin(a)]
+      ];
+      for (const fn of planes) {
+        ctx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const [x, y, z] = fn(a);
+          const p = this.projectPoint(x, y, z, yaw, pitch, scale, cx, cy);
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+    }
+
+    const R = props.extentA0 * 0.62;
+    const drawSquarePlane = (corners) => {
+      ctx.beginPath();
+      corners.forEach(([x, y, z], idx) => {
+        const p = this.projectPoint(x, y, z, yaw, pitch, scale, cx, cy);
+        if (idx === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      });
+      ctx.closePath();
+      ctx.fillStyle = pal.nodeStroke;
+      ctx.globalAlpha = 0.07;
+      ctx.fill();
+      ctx.globalAlpha = 0.48;
+      ctx.stroke();
+    };
+
+    const drawNodalCones = (cosTheta) => {
+      const sinTheta = Math.sqrt(Math.max(0, 1 - cosTheta * cosTheta));
+      for (const sgn of [1, -1]) {
+        const zc = sgn * R * cosTheta;
+        const rc = R * sinTheta;
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const a = (i / 40) * Math.PI * 2;
+          const p = this.projectPoint(rc * Math.cos(a), rc * Math.sin(a), zc, yaw, pitch, scale, cx, cy);
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+    };
+
+    const xyPlane = [[-R, -R, 0], [R, -R, 0], [R, R, 0], [-R, R, 0]];
+    const yzPlane = [[0, -R, -R], [0, R, -R], [0, R, R], [0, -R, R]];
+    const xzPlane = [[-R, 0, -R], [R, 0, -R], [R, 0, R], [-R, 0, R]];
+    const diag1 = [[-R * 0.71, -R * 0.71, -R], [R * 0.71, R * 0.71, -R], [R * 0.71, R * 0.71, R], [-R * 0.71, -R * 0.71, R]];
+    const diag2 = [[-R * 0.71, R * 0.71, -R], [R * 0.71, -R * 0.71, -R], [R * 0.71, -R * 0.71, R], [-R * 0.71, R * 0.71, R]];
+
+    if (subKey === 'pz') drawSquarePlane(xyPlane);
+    else if (subKey === 'px') drawSquarePlane(yzPlane);
+    else if (subKey === 'py') drawSquarePlane(xzPlane);
+    else if (subKey === 'dz2') drawNodalCones(Math.sqrt(1 / 3));
+    else if (subKey === 'dxz') {
+      drawSquarePlane(xyPlane);
+      drawSquarePlane(yzPlane);
+    } else if (subKey === 'dyz') {
+      drawSquarePlane(xyPlane);
+      drawSquarePlane(xzPlane);
+    } else if (subKey === 'dxy') {
+      drawSquarePlane(yzPlane);
+      drawSquarePlane(xzPlane);
+    } else if (subKey === 'dx2y2') {
+      drawSquarePlane(diag1);
+      drawSquarePlane(diag2);
+    } else if (subKey === 'fz3') {
+      drawSquarePlane(xyPlane);
+      drawNodalCones(Math.sqrt(3 / 5));
+    } else if (subKey === 'fxyz') {
+      drawSquarePlane(xyPlane);
+      drawSquarePlane(yzPlane);
+      drawSquarePlane(xzPlane);
+    } else if (subKey === 'fz_x2y2') {
+      drawSquarePlane(xyPlane);
+      drawSquarePlane(diag1);
+      drawSquarePlane(diag2);
+    } else if (subKey === 'fxz2') {
+      drawSquarePlane(yzPlane);
+      drawNodalCones(Math.sqrt(1 / 5));
+    } else if (subKey === 'fyz2') {
+      drawSquarePlane(xzPlane);
+      drawNodalCones(Math.sqrt(1 / 5));
+    }
+
+    ctx.restore();
+  }
+
+  render3DCloud(ctx, cssW, cssH, state, props, cloud, pal, theme, centerXRatio = 0.5) {
+    const isLight = theme === 'light';
+    const cx = cssW * centerXRatio;
+    const cy = cssH * 0.51;
+    const extent = cloud.extent || props.extentA0;
+    const scale = (Math.min(cssW * (centerXRatio === 0.5 ? 0.92 : 0.44), cssH * 0.88) / (2.05 * extent)) * state.zoom;
+
+    const bgGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(cssW, cssH) * 0.55);
+    bgGrad.addColorStop(0, pal.bgInner);
+    bgGrad.addColorStop(1, pal.bg);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    if (state.showAxes) {
+      this.draw3DAxes(ctx, extent, state.yaw, state.pitch, scale, cx, cy, pal);
+    }
+    if (state.showNodes && (state.mode === 'orbital3d' || state.mode === 'aufbau')) {
+      this.drawNodalGuides3D(ctx, props, state.sub, state.yaw, state.pitch, scale, cx, cy, pal);
+    }
+
+    const posSprite = this.getSprite(pal.posHex, isLight);
+    const negSprite = this.getSprite(pal.negHex, isLight);
+    const hybSprites = pal.hybridHex.map((hex) => this.getSprite(hex, isLight));
+
+    const pts = cloud.points;
+    const count = cloud.count;
+    const isHybridAll = state.mode === 'hybrid' && state.hybridShowAll;
+    const cutaway = state.cutaway && state.mode !== 'hybrid';
+
+    const drawList = [];
+    for (let i = 0; i < count; i++) {
+      const x = pts[i * 4];
+      const y = pts[i * 4 + 1];
+      const z = pts[i * 4 + 2];
+      const tag = pts[i * 4 + 3];
+
+      if (cutaway && x > 0 && y < 0) continue;
+
+      const proj = this.projectPoint(x, y, z, state.yaw, state.pitch, scale, cx, cy);
+      drawList.push(proj.sx, proj.sy, proj.depth, proj.persp, tag);
+    }
+
+    ctx.save();
+    if (pal.useAdditive) {
+      ctx.globalCompositeOperation = 'lighter';
+    }
+    const baseSize = Math.max(4.5, Math.min(11, 8.2 * Math.sqrt(state.zoom)));
+    const depthSpan = Math.max(1, extent);
+
+    for (let i = 0; i < drawList.length; i += 5) {
+      const sx = drawList[i];
+      const sy = drawList[i + 1];
+      const depth = drawList[i + 2];
+      const persp = drawList[i + 3];
+      const tag = drawList[i + 4];
+
+      const depthFactor = Math.max(0.28, Math.min(1.0, 0.62 + (depth / depthSpan) * 0.42));
+      const sz = baseSize * persp * (0.75 + 0.3 * depthFactor);
+      ctx.globalAlpha = (isLight ? 0.42 : 0.44) * depthFactor;
+
+      let sprite;
+      if (isHybridAll) {
+        sprite = hybSprites[Math.abs(Math.round(tag)) % hybSprites.length];
+      } else {
+        sprite = tag >= 0 ? posSprite : negSprite;
+      }
+      ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+    }
+    ctx.restore();
+
+    // Nucleus core dot at origin
+    const nuc = this.projectPoint(0, 0, 0, state.yaw, state.pitch, scale, cx, cy);
+    ctx.save();
+    ctx.fillStyle = pal.nucleus;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = pal.nucleus;
+    ctx.beginPath();
+    ctx.arc(nuc.sx, nuc.sy, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    if (!state.hideHud) {
+      this.drawOverlayHud(ctx, cssW, cssH, state, extent, scale, pal);
+    }
+  }
+
+  drawOverlayHud(ctx, cssW, cssH, state, extent, scale, pal) {
+    ctx.save();
+    const items =
+      state.mode === 'hybrid' && state.hybridShowAll
+        ? (HYBRID_CONFIGS[state.hybridId] || HYBRID_CONFIGS.sp3).lobes.map((lb, idx) => ({
+            color: pal.hybridHex[idx % pal.hybridHex.length],
+            label: lb.label
+          }))
+        : [
+            { color: pal.posHex, label: '위상 +ψ' },
+            { color: pal.negHex, label: '위상 −ψ' },
+            { color: pal.nucleus, label: `핵 (+${state.Z}e)` }
+          ];
+
+    ctx.font = 'bold 11px "Gmarket Sans", sans-serif';
+    const lx = 14;
+    const ly = 14;
+    const pillH = 26;
+    let totalW = 14;
+    for (const it of items) totalW += ctx.measureText(it.label).width + 24;
+    ctx.fillStyle = pal.panelBg;
+    ctx.strokeStyle = pal.panelBorder;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(lx, ly, Math.min(cssW - 28, totalW), pillH, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    let curX = lx + 12;
+    for (const it of items) {
+      if (curX > cssW - 44) break;
+      ctx.fillStyle = it.color;
+      ctx.beginPath();
+      ctx.arc(curX, ly + pillH / 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = pal.text;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(it.label, curX + 9, ly + pillH / 2 + 0.5);
+      curX += ctx.measureText(it.label).width + 24;
+    }
+
+    const barUnits = extent > 24 ? 10 : extent > 12 ? 5 : 2;
+    const barPx = barUnits * scale;
+    const bx = 16;
+    const by = cssH - 18;
+    ctx.strokeStyle = pal.muted;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(bx + barPx, by);
+    ctx.moveTo(bx, by - 4);
+    ctx.lineTo(bx, by + 4);
+    ctx.moveTo(bx + barPx, by - 4);
+    ctx.lineTo(bx + barPx, by + 4);
+    ctx.stroke();
+    ctx.fillStyle = pal.muted;
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${barUnits} a₀ (${(barUnits * BOHR_RADIUS_ANGSTROM).toFixed(2)} Å)`, bx + barPx + 8, by);
+
+    if (state.cutaway && (state.mode === 'orbital3d' || state.mode === 'aufbau')) {
+      ctx.fillStyle = pal.posHex;
+      ctx.font = 'bold 11px "Gmarket Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(cssW < 420 ? '단면 절개 활성' : '단면 절개 활성 (전면 1/4 제거)', cssW - 14, cssH - 18);
+    }
+    ctx.restore();
+  }
+
+  renderSlice2D(ctx, cssW, cssH, state, props, pal, theme) {
+    const isLight = theme === 'light';
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const extent = props.extentA0 / state.zoom;
+    const size = Math.min(cssW - 36, cssH - 36);
+    const ox = (cssW - size) / 2;
+    const oy = (cssH - size) / 2;
+
+    const cacheKey = `${state.n}_${state.l}_${state.sub}_${state.Z}_${state.slicePlane}_${extent.toFixed(2)}_${theme}`;
+    const res = 220;
+    if (this.sliceCacheKey !== cacheKey && this.sliceCanvas) {
+      this.sliceCacheKey = cacheKey;
+      this.sliceCanvas.width = res;
+      this.sliceCanvas.height = res;
+      const sctx = this.sliceCanvas.getContext('2d');
+      const imgData = sctx.createImageData(res, res);
+      const vals = new Float32Array(res * res);
+      let maxAbs = 0;
+
+      for (let py = 0; py < res; py++) {
+        const v = (1 - (py / (res - 1)) * 2) * extent;
+        for (let px = 0; px < res; px++) {
+          const u = ((px / (res - 1)) * 2 - 1) * extent;
+          let x = 0;
+          let y = 0;
+          let z = 0;
+          if (state.slicePlane === 'xz') {
+            x = u;
+            z = v;
+          } else if (state.slicePlane === 'xy') {
+            x = u;
+            y = v;
+          } else {
+            y = u;
+            z = v;
+          }
+          const psi = evaluateWavefunction(state.n, state.l, state.sub, x, y, z, state.Z);
+          vals[py * res + px] = psi;
+          if (Math.abs(psi) > maxAbs) maxAbs = Math.abs(psi);
+        }
+      }
+
+      this.sliceMaxAbs = maxAbs;
+      const safeMax = maxAbs > 1e-10 ? maxAbs : 1;
+      const d = imgData.data;
+      for (let i = 0; i < vals.length; i++) {
+        const norm = vals[i] / safeMax;
+        const mag = maxAbs > 1e-10 ? Math.pow(Math.min(1, Math.abs(norm)), 0.56) : 0;
+        const o = i * 4;
+        if (isLight) {
+          if (norm >= 0) {
+            d[o] = Math.round(244 - mag * 238);
+            d[o + 1] = Math.round(247 - mag * 115);
+            d[o + 2] = Math.round(252 - mag * 48);
+          } else {
+            d[o] = Math.round(244 - mag * 22);
+            d[o + 1] = Math.round(247 - mag * 204);
+            d[o + 2] = Math.round(252 - mag * 130);
+          }
+          d[o + 3] = 255;
+        } else {
+          if (norm >= 0) {
+            d[o] = Math.round(6 + mag * 74);
+            d[o + 1] = Math.round(12 + mag * 198);
+            d[o + 2] = Math.round(28 + mag * 226);
+          } else {
+            d[o] = Math.round(6 + mag * 240);
+            d[o + 1] = Math.round(12 + mag * 104);
+            d[o + 2] = Math.round(28 + mag * 158);
+          }
+          d[o + 3] = 255;
+        }
+      }
+      sctx.putImageData(imgData, 0, 0);
+    }
+
+    if (this.sliceCanvas) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, size, size, 8);
+      ctx.clip();
+      ctx.drawImage(this.sliceCanvas, ox, oy, size, size);
+
+      const cx = ox + size / 2;
+      const cy = oy + size / 2;
+      const pxPerA0 = size / (2 * extent);
+
+      ctx.strokeStyle = pal.nodeStroke;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(ox, cy);
+      ctx.lineTo(ox + size, cy);
+      ctx.moveTo(cx, oy);
+      ctx.lineTo(cx, oy + size);
+      ctx.stroke();
+
+      if (state.showNodes) {
+        ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.65)' : 'rgba(253, 224, 71, 0.72)';
+        ctx.lineWidth = 1.4;
+        for (const rNode of props.radialNodes) {
+          const rr = rNode * pxPerA0;
+          if (rr < size * 0.7) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        // Angular nodal lines on 2D slices
+        if (state.sub === 'dz2' && state.slicePlane !== 'xy') {
+          const slope = Math.sqrt(1 / 2);
+          ctx.beginPath();
+          ctx.moveTo(ox, cy - (size / 2) * slope);
+          ctx.lineTo(ox + size, cy + (size / 2) * slope);
+          ctx.moveTo(ox, cy + (size / 2) * slope);
+          ctx.lineTo(ox + size, cy - (size / 2) * slope);
+          ctx.stroke();
+        } else if (state.sub === 'dx2y2' && state.slicePlane === 'xy') {
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ox + size, oy + size);
+          ctx.moveTo(ox + size, oy);
+          ctx.lineTo(ox, oy + size);
+          ctx.stroke();
+        } else if (state.sub === 'fz3' && state.slicePlane !== 'xy') {
+          const slope = Math.sqrt(3 / 2); // cos^2(theta)=3/5 -> z/x = sqrt(3/2)
+          const halfX = (size / 2) / slope;
+          ctx.beginPath();
+          ctx.moveTo(cx - halfX, oy);
+          ctx.lineTo(cx + halfX, oy + size);
+          ctx.moveTo(cx + halfX, oy);
+          ctx.lineTo(cx - halfX, oy + size);
+          ctx.stroke();
+        }
+      }
+
+      if (this.sliceMaxAbs <= 1e-10) {
+        ctx.setLineDash([]);
+        const bw = Math.min(size - 24, 300);
+        const bh = 54;
+        ctx.fillStyle = pal.panelBg;
+        ctx.strokeStyle = pal.panelBorder;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = pal.text;
+        ctx.font = 'bold 12px "Gmarket Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('선택한 단면은 각 마디 평면 (ψ ≡ 0)입니다', cx, cy - 9);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px "Gmarket Sans", sans-serif';
+        ctx.fillText('다른 절단 평면(xz / xy / yz)을 선택해 보세요', cx, cy + 11);
+      }
+
+      if (state.sliceProbe && state.sliceProbe.inside) {
+        const px = cx + state.sliceProbe.u * pxPerA0;
+        const py = cy - state.sliceProbe.v * pxPerA0;
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      ctx.strokeStyle = pal.panelBorder;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, size, size, 8);
+      ctx.stroke();
+
+      const hAxis = state.slicePlane === 'yz' ? 'y' : 'x';
+      const vAxis = state.slicePlane === 'xy' ? 'y' : 'z';
+      ctx.fillStyle = pal.text;
+      ctx.font = 'bold 12px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`+${hAxis} (${extent.toFixed(1)} a₀)`, ox + size - 8, oy + size / 2 - 8);
+      ctx.textAlign = 'left';
+      ctx.fillText(`+${vAxis}`, ox + size / 2 + 8, oy + 16);
+
+      if (state.sliceProbe && state.sliceProbe.inside) {
+        const pr = state.sliceProbe;
+        const txt = `r=${pr.r.toFixed(2)}a₀ | ψ=${pr.psi >= 0 ? '+' : ''}${pr.psi.toExponential(2)} | |ψ|²=${(pr.psi * pr.psi).toExponential(2)}`;
+        ctx.font = '11px ui-monospace, Consolas, monospace';
+        const pillW = Math.min(cssW - 28, ctx.measureText(txt).width + 20);
+        ctx.fillStyle = pal.panelBg;
+        ctx.strokeStyle = pal.panelBorder;
+        ctx.beginPath();
+        ctx.roundRect(14, cssH - 34, pillW, 24, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = pal.text;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, 24, cssH - 22);
+      }
+    }
+  }
+
+  renderSpectrumStage(ctx, cssW, cssH, state, transitionCloud, pal, theme) {
+    const isLight = theme === 'light';
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const tr = computeTransition(state.nInit, state.nFinal, state.Z);
+    const stacked = cssW < 560;
+
+    // Region rects for Left/Top (3D quantum superposition) & Right/Bottom (Energy levels + Spectrum bar)
+    const cloudRect = stacked
+      ? { x: 0, y: 0, w: cssW, h: cssH * 0.42 }
+      : { x: 0, y: 0, w: cssW * 0.46, h: cssH };
+    const diagRect = stacked
+      ? { x: 0, y: cssH * 0.43, w: cssW, h: cssH * 0.57 }
+      : { x: cssW * 0.46, y: 0, w: cssW * 0.54, h: cssH };
+
+    // 1) 3D Quantum Superposition Cloud
+    const cx = cloudRect.x + cloudRect.w * (stacked ? 0.38 : 0.5);
+    const cy = cloudRect.y + cloudRect.h * 0.48;
+    const extent = transitionCloud.extent || 18;
+    const scale =
+      (Math.min(cloudRect.w * (stacked ? 0.72 : 0.86), cloudRect.h * 0.8) / (2.05 * extent)) * state.zoom;
+
+    const posSprite = this.getSprite(pal.posHex, isLight);
+    const negSprite = this.getSprite(pal.negHex, isLight);
+    // Freeze phase at 1 when n_i === n_f (stationary state: zero oscillation)
+    const phase = tr.isZero ? 1 : Math.cos(state.animTime * 4.5);
+    const buf = transitionCloud.points;
+    const nPts = transitionCloud.count;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cloudRect.x, cloudRect.y, cloudRect.w, cloudRect.h);
+    ctx.clip();
+    if (pal.useAdditive) ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < nPts; i++) {
+      const o = i * 5;
+      const x = buf[o];
+      const y = buf[o + 1];
+      const z = buf[o + 2];
+      const p1 = buf[o + 3];
+      const p2 = buf[o + 4];
+      const dens = 0.5 * (p1 * p1 + p2 * p2) + p1 * p2 * phase;
+      const baseD = 0.5 * (p1 * p1 + p2 * p2) + 1e-12;
+      const weight = tr.isZero ? 1 : Math.max(0.05, Math.min(1.6, dens / baseD));
+      const proj = this.projectPoint(x, y, z, state.yaw, state.pitch, scale, cx, cy);
+      const sz = (stacked ? 4.8 : 6.2) * proj.persp * Math.sqrt(weight);
+      ctx.globalAlpha = Math.min(0.85, (isLight ? 0.36 : 0.42) * weight);
+      const sign = p1 + p2 * phase >= 0;
+      ctx.drawImage(sign ? posSprite : negSprite, proj.sx - sz / 2, proj.sy - sz / 2, sz, sz);
+    }
+    ctx.restore();
+
+    // Animated emitted/absorbed photon wave packet
+    if (!tr.isZero) {
+      const cycle = (state.animTime * 0.75) % 1;
+      const startX = tr.isEmission ? cx + 26 : cloudRect.x + cloudRect.w - 22;
+      const endX = tr.isEmission ? cloudRect.x + cloudRect.w - 22 : cx + 26;
+      const px = startX + (endX - startX) * cycle;
+      const py = cy - (stacked ? 12 : 38);
+      ctx.save();
+      ctx.strokeStyle = tr.rgbHex;
+      ctx.lineWidth = 2.4;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = tr.rgbHex;
+      ctx.beginPath();
+      const waveLen = Math.max(7, Math.min(18, tr.wavelengthNm / 40));
+      for (let dx = -22; dx <= 22; dx += 2) {
+        const env = Math.exp(-(dx * dx) / 220);
+        const yOff = Math.sin((dx / waveLen) * Math.PI * 2 - state.animTime * 14) * 8 * env;
+        if (dx === -22) ctx.moveTo(px + dx, py + yOff);
+        else ctx.lineTo(px + dx, py + yOff);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = tr.rgbHex;
+      ctx.font = `bold ${stacked ? 10 : 11}px ui-monospace, Consolas, monospace`;
+      ctx.textAlign = 'center';
+      const labelX = Math.max(66, Math.min(cloudRect.w - 66, (startX + endX) / 2));
+      ctx.fillText(
+        `${tr.isEmission ? '방출' : '흡수'} ${tr.wavelengthNm.toFixed(1)} nm`,
+        labelX,
+        py - 14
+      );
+      ctx.restore();
+    }
+
+    ctx.fillStyle = pal.muted;
+    ctx.font = `bold ${stacked ? 10 : 11}px "Gmarket Sans", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      tr.isZero ? '정상 상태 (전이 없음)' : stacked ? '전이 중 양자 중첩 진동' : '전이 중 양자 중첩 진동 |ψ₁ + ψ₂e⁻ⁱωᵗ|²',
+      cloudRect.x + cloudRect.w * 0.5,
+      cloudRect.y + cloudRect.h - 10
+    );
+
+    // Divider line
+    ctx.strokeStyle = pal.panelBorder;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (stacked) {
+      ctx.moveTo(14, diagRect.y);
+      ctx.lineTo(cssW - 14, diagRect.y);
+    } else {
+      ctx.moveTo(diagRect.x, 16);
+      ctx.lineTo(diagRect.x, cssH - 16);
+    }
+    ctx.stroke();
+
+    // 2) Bohr Energy Levels (n = 1..6) with monotonic, non-crushed visual spacing
+    const padL = diagRect.x + (stacked ? 40 : 48);
+    const padR = diagRect.x + diagRect.w - (stacked ? 14 : 22);
+    const topY = diagRect.y + (stacked ? 18 : 28);
+    const botY = diagRect.y + diagRect.h - (stacked ? 60 : 78);
+    const e1 = -13.6057 * state.Z * state.Z;
+
+    // Monotonic blend: preserves large n=1->2 jump while keeping n=3,4,5,6 clearly legible!
+    const energyToY = (n) => {
+      const eFrac = 1 - 1 / (n * n);
+      const linFrac = (n - 1) / 5;
+      const blended = 0.42 * eFrac + 0.58 * linFrac;
+      return botY - blended * (botY - topY);
+    };
+
+    ctx.save();
+    for (let lv = 1; lv <= 6; lv++) {
+      const yy = energyToY(lv);
+      const isActive = lv === state.nInit || lv === state.nFinal;
+      ctx.strokeStyle = isActive ? pal.posHex : pal.muted;
+      ctx.globalAlpha = isActive ? 1 : 0.45;
+      ctx.lineWidth = isActive ? 2.2 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(padL, yy);
+      ctx.lineTo(padR, yy);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = isActive ? pal.text : pal.muted;
+      ctx.font = `${isActive ? 'bold ' : ''}${stacked ? 10 : 11}px ui-monospace, Consolas, monospace`;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`n=${lv}`, padL - 7, yy);
+
+      ctx.textAlign = 'right';
+      ctx.fillText(`${(e1 / (lv * lv)).toFixed(2)} eV`, padR, yy - 8);
+    }
+
+    // Transition arrow & readout pill
+    if (!tr.isZero) {
+      const yStart = energyToY(state.nInit);
+      const yEnd = energyToY(state.nFinal);
+      const ax = padL + (padR - padL) * 0.34;
+      ctx.strokeStyle = tr.rgbHex;
+      ctx.fillStyle = tr.rgbHex;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(ax, yStart);
+      ctx.lineTo(ax, yEnd);
+      ctx.stroke();
+
+      const dir = Math.sign(yEnd - yStart);
+      ctx.beginPath();
+      ctx.moveTo(ax, yEnd);
+      ctx.lineTo(ax - 5.5, yEnd - dir * 9);
+      ctx.lineTo(ax + 5.5, yEnd - dir * 9);
+      ctx.closePath();
+      ctx.fill();
+
+      const midY = (yStart + yEnd) / 2;
+      const pillTxt = `ΔE=${tr.absDeltaE.toFixed(2)}eV · ${tr.wavelengthNm.toFixed(1)}nm`;
+      ctx.font = `bold ${stacked ? 10 : 11}px ui-monospace, Consolas, monospace`;
+      const tw = ctx.measureText(pillTxt).width + 14;
+      const tx = Math.min(padR - tw - 4, ax + 10);
+      ctx.fillStyle = pal.panelBg;
+      ctx.strokeStyle = tr.rgbHex;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(tx, midY - 12, tw, 24, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = tr.rgbHex;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pillTxt, tx + 7, midY);
+    }
+
+    // 3) Visible Line Spectrum Bar (380 - 750 nm)
+    const barX = padL;
+    const barW = padR - padL;
+    const barY = diagRect.y + diagRect.h - (stacked ? 42 : 50);
+    const barH = stacked ? 20 : 24;
+    ctx.fillStyle = '#050814';
+    ctx.fillRect(barX, barY, barW, barH);
+    ctx.strokeStyle = pal.panelBorder;
+    ctx.strokeRect(barX, barY, barW, barH);
+
+    for (let nf = 1; nf <= 4; nf++) {
+      for (let ni = nf + 1; ni <= 7; ni++) {
+        const line = computeTransition(ni, nf, state.Z);
+        if (line.wavelengthNm >= 380 && line.wavelengthNm <= 750) {
+          const lx = barX + ((line.wavelengthNm - 380) / (750 - 380)) * barW;
+          const isCurrent =
+            Math.min(state.nInit, state.nFinal) === nf && Math.max(state.nInit, state.nFinal) === ni;
+          ctx.strokeStyle = line.rgbHex;
+          ctx.lineWidth = isCurrent ? 3.5 : 1.6;
+          ctx.globalAlpha = isCurrent ? 1 : 0.72;
+          ctx.beginPath();
+          ctx.moveTo(lx, barY + 1);
+          ctx.lineTo(lx, barY + barH - 1);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.muted;
+    ctx.font = `${stacked ? 9.5 : 10}px ui-monospace, Consolas, monospace`;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText(stacked ? '380nm' : '380 nm (보라)', barX, barY + barH + 5);
+    ctx.textAlign = 'center';
+    ctx.fillText(stacked ? '가시광선 선스펙트럼' : '가시광선 선스펙트럼 (380–750 nm)', barX + barW / 2, barY + barH + 5);
+    ctx.textAlign = 'right';
+    ctx.fillText(stacked ? '750nm' : '750 nm (빨강)', barX + barW, barY + barH + 5);
+    ctx.restore();
+  }
+
+  render(state, props, cloud, transitionCloud, theme = 'dark') {
+    const { w, h, dpr } = this.resizeIfNeeded();
+    const ctx = this.ctx;
+    const pal = this.getPalette(theme);
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const cssW = w / dpr;
+    const cssH = h / dpr;
+
+    if (state.mode === 'slice2d') {
+      this.renderSlice2D(ctx, cssW, cssH, state, props, pal, theme);
+    } else if (state.mode === 'spectrum') {
+      this.renderSpectrumStage(ctx, cssW, cssH, state, transitionCloud, pal, theme);
+    } else {
+      this.render3DCloud(ctx, cssW, cssH, state, props, cloud, pal, theme);
+    }
+
+    ctx.restore();
+  }
+}
+
+/**
+ * Mode-aware Radial Distribution Plot:
+ * - orbital3d / slice2d / aufbau: P_{n,l}(r) + R_{n,l}(r) + radial nodes + <r>
+ * - hybrid: 2s vs 2p radial probability comparison (n=2)
+ * - spectrum: initial nInit vs final nFinal shell radial probability comparison
+ */
+function renderRadialPlot(canvas, state, props, theme = 'dark') {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(260, Math.round(rect.width * dpr));
+  const h = Math.max(150, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+
+  const isLight = theme === 'light';
+  const bg = isLight ? '#f8fafc' : '#081022';
+  const grid = isLight ? 'rgba(20, 32, 88, 0.09)' : 'rgba(96, 165, 223, 0.12)';
+  const pColor = isLight ? '#0284c7' : '#38bdf8';
+  const rColor = isLight ? '#db2777' : '#f472b6';
+  const meanColor = isLight ? '#059669' : '#34d399';
+  const text = isLight ? '#0f172a' : '#e2e8f0';
+  const muted = isLight ? '#64748b' : '#94a3b8';
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const cssW = w / dpr;
+  const cssH = h / dpr;
+  const narrow = cssW < 450;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  const padL = narrow ? 32 : 42;
+  const padR = 14;
+  const padT = 24;
+  const padB = 24;
+  const pw = cssW - padL - padR;
+  const ph = cssH - padT - padB;
+  const samples = 220;
+
+  ctx.strokeStyle = grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const yy = padT + (ph * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(padL, yy);
+    ctx.lineTo(padL + pw, yy);
+    ctx.stroke();
+  }
+
+  if (state.mode === 'spectrum' || state.mode === 'hybrid') {
+    const isSpec = state.mode === 'spectrum';
+    const n1 = isSpec ? state.nInit : 2;
+    const l1 = 0;
+    const n2 = isSpec ? state.nFinal : 2;
+    const l2 = isSpec ? Math.min(1, n2 - 1) : 1;
+    const maxR = Math.max(getOrbitalProperties(n1, l1, state.Z).extentA0, getOrbitalProperties(n2, l2, state.Z).extentA0);
+
+    const a1 = new Float64Array(samples + 1);
+    const a2 = new Float64Array(samples + 1);
+    let maxP = 1e-9;
+    for (let i = 0; i <= samples; i++) {
+      const r = (i / samples) * maxR;
+      a1[i] = radialProbabilityDensity(n1, l1, r, state.Z);
+      a2[i] = radialProbabilityDensity(n2, l2, r, state.Z);
+      if (a1[i] > maxP) maxP = a1[i];
+      if (a2[i] > maxP) maxP = a2[i];
+    }
+
+    const baseY = padT + ph;
+    const drawCurve = (arr, color, dashed, fillAlpha) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(padL, baseY);
+      for (let i = 0; i <= samples; i++) {
+        ctx.lineTo(padL + (i / samples) * pw, baseY - (arr[i] / maxP) * (ph * 0.88));
+      }
+      ctx.lineTo(padL + pw, baseY);
+      ctx.closePath();
+      ctx.fillStyle = fillAlpha;
+      ctx.fill();
+
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const px = padL + (i / samples) * pw;
+        const py = baseY - (arr[i] / maxP) * (ph * 0.88);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    drawCurve(a1, pColor, false, isLight ? 'rgba(2, 132, 199, 0.14)' : 'rgba(56, 189, 248, 0.16)');
+    drawCurve(a2, rColor, true, isLight ? 'rgba(219, 39, 119, 0.1)' : 'rgba(244, 114, 182, 0.12)');
+
+    ctx.fillStyle = muted;
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('0', padL, cssH - 7);
+    ctx.textAlign = 'center';
+    ctx.fillText(`${(maxR * 0.5).toFixed(1)} a₀`, padL + pw * 0.5, cssH - 7);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${maxR.toFixed(1)} a₀`, padL + pw, cssH - 7);
+
+    ctx.fillStyle = text;
+    ctx.font = `bold ${narrow ? 10 : 10.5}px "Gmarket Sans", sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.fillText(
+      isSpec ? `실선: 초기 n=${n1} 분포   점선: 나중 n=${n2} 분포` : '실선: 2s 방사 확률 분포   점선: 2p 방사 확률 분포',
+      padL + 2,
+      14
+    );
+    ctx.restore();
+    return;
+  }
+
+  // Standard P(r) + signed R(r) plot for orbital3d / slice2d / aufbau
+  const maxR = props.extentA0;
+  const pArr = new Float64Array(samples + 1);
+  const rArr = new Float64Array(samples + 1);
+  let pMax = 1e-9;
+  let rPosMax = 1e-9;
+  let rNegMin = 0;
+
+  for (let i = 0; i <= samples; i++) {
+    const r = (i / samples) * maxR;
+    const R = radialWavefunction(state.n, state.l, r, state.Z);
+    const P = radialProbabilityDensity(state.n, state.l, r, state.Z);
+    pArr[i] = P;
+    rArr[i] = R;
+    if (P > pMax) pMax = P;
+    if (R > rPosMax) rPosMax = R;
+    if (R < rNegMin) rNegMin = R;
+  }
+
+  // Dynamically reserve exact room below zeroY so negative dips of R(r) (e.g. 4d) never clip!
+  const negRatio = Math.abs(rNegMin) / Math.max(rPosMax, Math.abs(rNegMin));
+  const belowFrac = rNegMin < -1e-6 ? Math.min(0.32, Math.max(0.18, negRatio * 0.45)) : 0.04;
+  const zeroY = padT + ph * (1 - belowFrac);
+  const aboveH = zeroY - padT - 4;
+  const belowH = padT + ph - zeroY - 2;
+  const rScale = Math.min(
+    (aboveH * 0.72) / Math.max(1e-9, rPosMax),
+    rNegMin < -1e-6 ? (belowH * 0.92) / Math.abs(rNegMin) : Infinity
+  );
+
+  ctx.strokeStyle = muted;
+  ctx.globalAlpha = 0.4;
+  ctx.beginPath();
+  ctx.moveTo(padL, zeroY);
+  ctx.lineTo(padL + pw, zeroY);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Filled P(r)
+  ctx.beginPath();
+  ctx.moveTo(padL, zeroY);
+  for (let i = 0; i <= samples; i++) {
+    ctx.lineTo(padL + (i / samples) * pw, zeroY - (pArr[i] / pMax) * (aboveH * 0.92));
+  }
+  ctx.lineTo(padL + pw, zeroY);
+  ctx.closePath();
+  ctx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.16)' : 'rgba(56, 189, 248, 0.18)';
+  ctx.fill();
+
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i++) {
+    const px = padL + (i / samples) * pw;
+    const py = zeroY - (pArr[i] / pMax) * (aboveH * 0.92);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = pColor;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Dashed R(r)
+  ctx.save();
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i++) {
+    const px = padL + (i / samples) * pw;
+    const py = zeroY - rArr[i] * rScale;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = rColor;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+
+  // Expectation radius <r> dashed line + non-overlapping top-right readout
+  const meanX = padL + (props.meanRadiusA0 / maxR) * pw;
+  if (meanX >= padL && meanX <= padL + pw) {
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = meanColor;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(meanX, padT);
+    ctx.lineTo(meanX, zeroY);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (const rn of props.radialNodes) {
+    const nx = padL + (rn / maxR) * pw;
+    if (nx > padL && nx < padL + pw) {
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(nx, zeroY, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = muted;
+  ctx.font = '10px ui-monospace, Consolas, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('0', padL, cssH - 7);
+  ctx.textAlign = 'center';
+  ctx.fillText(`${(maxR * 0.5).toFixed(1)} a₀`, padL + pw * 0.5, cssH - 7);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${maxR.toFixed(1)} a₀`, padL + pw, cssH - 7);
+
+  // Header legend (responsive compact wording on mobile) + right-aligned <r>
+  ctx.fillStyle = text;
+  ctx.font = `bold ${narrow ? 9.5 : 10.5}px "Gmarket Sans", sans-serif`;
+  ctx.textAlign = 'left';
+  ctx.fillText(
+    narrow ? '실선 P(r) · 점선 R(r) · ● 마디' : '실선: 방사 확률 P(r)=r²|R|²  점선: R(r)  ●: 방사 마디',
+    padL + 2,
+    14
+  );
+  ctx.fillStyle = meanColor;
+  ctx.font = `bold ${narrow ? 9.5 : 10.5}px ui-monospace, Consolas, monospace`;
+  ctx.textAlign = 'right';
+  ctx.fillText(`⟨r⟩=${props.meanRadiusA0.toFixed(1)}a₀`, padL + pw, 14);
+
+  ctx.restore();
+}
+
+
+const $ = (id) => document.getElementById(id);
+
+const canvas = $('orbital-canvas');
+const plotCanvas = $('radial-plot');
+const renderer = new AtomicOrbitalRenderer(canvas);
+
+const NOTE_STORAGE_KEY = 'arcadia_atomic_orbital_notes_v1';
+
+const SUPERSCRIPTS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const toSuperscript = (num) =>
+  String(num)
+    .split('')
+    .map((ch) => SUPERSCRIPTS[ch] || ch)
+    .join('');
+
+const escapeHtml = (str) =>
+  String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+const isThumbMode =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('thumb') === '1';
+
+const state = {
+  mode: 'orbital3d',
+  n: 3,
+  l: 2,
+  sub: 'dz2',
+  Z: 1,
+  pointCount: 4200,
+  zoom: 1.0,
+  yaw: 0.62,
+  pitch: 0.36,
+  autoRotate: true,
+  cutaway: false,
+  showNodes: true,
+  showAxes: true,
+  hideHud: isThumbMode,
+  slicePlane: 'xz',
+  sliceProbe: null,
+  nInit: 3,
+  nFinal: 2,
+  hybridId: 'sp3',
+  hybridShowAll: true,
+  elementZ: 6,
+  animTime: 0
+};
+
+let theme = 'dark';
+let currentCloud = null;
+let currentTransitionCloud = null;
+let currentProps = null;
+let rafId = null;
+let lastTs = null;
+let isDragging = false;
+let lastPointer = { x: 0, y: 0 };
+
+function rebuildClouds() {
+  currentProps = getOrbitalProperties(state.n, state.l, state.Z);
+  if (state.mode === 'hybrid') {
+    currentCloud = sampleHybridCloud(state.hybridId, state.hybridShowAll, state.Z, state.pointCount);
+  } else {
+    currentCloud = sampleOrbitalCloud(state.n, state.l, state.sub, state.Z, state.pointCount);
+  }
+
+  // Exact unclamped hydrogenic dipole pair (nLo s <-> nHi pz) for n = 1..6
+  const nLo = Math.min(state.nInit, state.nFinal);
+  const nHi = Math.max(state.nInit, state.nFinal);
+  if (nLo === nHi) {
+    currentTransitionCloud = sampleTransitionCloud(nLo, 0, 's', nLo, 0, 's', state.Z, 2800);
+  } else {
+    currentTransitionCloud = sampleTransitionCloud(nLo, 0, 's', nHi, 1, 'pz', state.Z, 3200);
+  }
+}
+
+function getOrbitalDisplayName() {
+  if (state.mode === 'spectrum') {
+    return `전이 n=${state.nInit} → n=${state.nFinal}`;
+  }
+  if (state.mode === 'hybrid') {
+    return (HYBRID_CONFIGS[state.hybridId] || HYBRID_CONFIGS.sp3).name;
+  }
+  const subInfo = (SUBORBITALS[state.l] || SUBORBITALS[0]).find((o) => o.key === state.sub);
+  return `${state.n}${subInfo ? subInfo.label : L_LETTERS[state.l]}`;
+}
+
+function syncPrincipleText() {
+  const info = MODE_EXPLANATIONS[state.mode];
+  $('principle-kicker').textContent = info.kicker;
+  $('principle-title').textContent = info.title;
+  $('principle-caption').textContent = info.caption;
+  $('main-formula').textContent = info.formula;
+  $('story').textContent = info.story;
+  $('stage-title-bar').textContent = `${info.kicker} · ${getOrbitalDisplayName()}`;
+}
+
+function syncQuantumSelectors() {
+  document.querySelectorAll('#n-seg button').forEach((b) => {
+    b.setAttribute('aria-pressed', Number(b.dataset.n) === state.n ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('#l-seg button').forEach((b) => {
+    const lv = Number(b.dataset.l);
+    b.disabled = lv >= state.n;
+    b.setAttribute('aria-pressed', lv === state.l ? 'true' : 'false');
+  });
+
+  const subSelect = $('ctrl-sub');
+  const list = SUBORBITALS[state.l] || SUBORBITALS[0];
+  subSelect.innerHTML = list
+    .map(
+      (item) =>
+        `<option value="${item.key}">${state.n}${item.label} (${item.mDesc}) — ${item.angularNodes}</option>`
+    )
+    .join('');
+  if (!list.some((item) => item.key === state.sub)) {
+    state.sub = list[0].key;
+  }
+  subSelect.value = state.sub;
+
+  $('ctrl-z').value = String(state.Z);
+  $('ctrl-points').value = String(state.pointCount);
+  $('out-points').textContent = `${state.pointCount.toLocaleString()}개`;
+  $('ctrl-zoom').value = String(state.zoom);
+  $('out-zoom').textContent = `${state.zoom.toFixed(2)}×`;
+
+  $('chk-cutaway').checked = state.cutaway;
+  $('chk-nodes').checked = state.showNodes;
+  $('chk-axes').checked = state.showAxes;
+  $('chk-rotate').checked = state.autoRotate;
+
+  // Enable/disable controls according to active mode
+  const is3DOrbital = state.mode === 'orbital3d' || state.mode === 'aufbau';
+  const isSlice = state.mode === 'slice2d';
+  const isSpec = state.mode === 'spectrum';
+
+  $('chk-cutaway').disabled = !is3DOrbital;
+  $('chk-nodes').disabled = isSpec || state.mode === 'hybrid';
+  $('chk-axes').disabled = isSlice || isSpec;
+  $('chk-rotate').disabled = isSlice;
+
+  $('rotate-btn').hidden = isSlice;
+  $('cutaway-btn').hidden = !is3DOrbital;
+  $('cutaway-btn').setAttribute('aria-pressed', state.cutaway ? 'true' : 'false');
+  $('stage').classList.toggle('is-spectrum', isSpec);
+
+  document.querySelectorAll('#slice-seg button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.plane === state.slicePlane ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('#hybrid-seg button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.hybrid === state.hybridId ? 'true' : 'false');
+  });
+  $('btn-hybrid-mode').setAttribute('aria-pressed', state.hybridShowAll ? 'true' : 'false');
+  $('btn-hybrid-mode').textContent = state.hybridShowAll
+    ? '전체 기하 구조 (모든 로브)'
+    : '단일 로브 (위상 +/− 비교)';
+
+  $('ctrl-n-init').value = String(state.nInit);
+  $('out-n-init').textContent = `n = ${state.nInit}`;
+  $('ctrl-n-final').value = String(state.nFinal);
+  $('out-n-final').textContent = `n = ${state.nFinal}`;
+  $('ctrl-element').value = String(state.elementZ);
+
+  $('grp-orbital').hidden = state.mode === 'hybrid' || state.mode === 'spectrum';
+  $('grp-slice').hidden = state.mode !== 'slice2d';
+  $('grp-spectrum').hidden = state.mode !== 'spectrum';
+  $('grp-hybrid').hidden = state.mode !== 'hybrid';
+  $('grp-aufbau').hidden = state.mode !== 'aufbau';
+}
+
+function syncElementValenceOrbital() {
+  const el = ELEMENTS_DATA.find((item) => item.Z === state.elementZ);
+  if (!el) return;
+  const subshells = el.config.map(([s]) => ({ n: Number(s[0]), l: L_LETTERS.indexOf(s[1]) }));
+  const matchesCurrent = subshells.some((s) => s.n === state.n && s.l === state.l);
+  if (!matchesCurrent) {
+    const last = subshells[subshells.length - 1];
+    state.n = Math.min(4, last.n);
+    state.l = Math.max(0, last.l);
+    state.sub = (SUBORBITALS[state.l] || SUBORBITALS[0])[0].key;
+  }
+}
+
+function renderAufbauBoxes() {
+  const el = ELEMENTS_DATA.find((item) => item.Z === state.elementZ) || ELEMENTS_DATA[5];
+  const wrap = $('aufbau-boxes');
+  const note = $('aufbau-note');
+  const capMap = { s: 1, p: 3, d: 5, f: 7 };
+
+  wrap.innerHTML = el.config
+    .map(([subName, electrons]) => {
+      const nVal = Number(subName[0]);
+      const lChar = subName[1];
+      const lVal = L_LETTERS.indexOf(lChar);
+      const boxCount = capMap[lChar] || 1;
+      const slots = Array.from({ length: boxCount }, (_, i) => {
+        const hasUp = electrons > i;
+        const hasDown = electrons > i + boxCount;
+        const txt = hasUp && hasDown ? '↑↓' : hasUp ? '↑' : '';
+        return `<span class="spin-slot">${txt}</span>`;
+      }).join('');
+      const isCurrent = state.n === nVal && state.l === lVal;
+      return `<button type="button" class="subshell-btn" data-sub-n="${nVal}" data-sub-l="${lVal}" aria-pressed="${isCurrent ? 'true' : 'false'}"><strong>${subName}<sup>${electrons}</sup></strong><span class="spin-slots">${slots}</span></button>`;
+    })
+    .join('');
+
+  wrap.querySelectorAll('button.subshell-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.n = Number(btn.dataset.subN);
+      state.l = Number(btn.dataset.subL);
+      state.sub = (SUBORBITALS[state.l] || SUBORBITALS[0])[0].key;
+      rebuildClouds();
+      syncQuantumSelectors();
+      renderAufbauBoxes();
+      updateUI();
+    });
+  });
+
+  const unpaired = el.config.reduce((acc, [subName, electrons]) => {
+    const boxes = capMap[subName[1]] || 1;
+    const up = Math.min(electrons, boxes);
+    const down = Math.max(0, electrons - boxes);
+    return acc + (up - down);
+  }, 0);
+  const configStr = el.config.map(([s, e]) => `${s}${toSuperscript(e)}`).join(' ');
+  note.textContent = `${el.name} (${el.sym}, Z=${el.Z}): ${configStr} · 홀전자 ${unpaired}개${el.note ? ' — ' + el.note : ''}`;
+}
+
+function renderQuantumTable() {
+  const tbody = $('quantum-tbody');
+  const head = $('table-subtitle');
+
+  if (state.mode === 'spectrum') {
+    head.textContent = `원자번호 Z = ${state.Z} 기준 주요 전자 전이(라이만·발머·파셴 계열)`;
+    const pairs = [
+      [2, 1],
+      [3, 1],
+      [3, 2],
+      [4, 2],
+      [5, 2],
+      [6, 2],
+      [4, 3]
+    ];
+    tbody.innerHTML = pairs
+      .map(([ni, nf]) => {
+        const t = computeTransition(ni, nf, state.Z);
+        return `<tr><td>n=${ni} → n=${nf}</td><td class="num">${t.absDeltaE.toFixed(3)} eV</td><td class="num">${t.wavelengthNm.toFixed(1)} nm</td><td class="num">${t.freqTHz.toFixed(1)} THz</td><td>${t.series}</td><td><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${t.rgbHex};vertical-align:middle;margin-right:6px;"></span>${t.region}</td></tr>`;
+      })
+      .join('');
+    return;
+  }
+
+  if (state.mode === 'hybrid') {
+    const e2 = getOrbitalProperties(2, 0, state.Z).energyEv;
+    head.textContent = `원자가 껍질 n = 2 (Z = ${state.Z}) 기준 sp · sp² · sp³ 혼성 오비탈 비교`;
+    tbody.innerHTML = Object.values(HYBRID_CONFIGS)
+      .map(
+        (h) =>
+          `<tr><td><strong>${h.id}</strong></td><td class="num">${e2.toFixed(2)} eV (n=2)</td><td class="num">${h.angleDeg.toFixed(1)}°</td><td class="num">s ${h.sChar} / p ${h.pChar}</td><td class="num">${h.lobes.length}개</td><td>${h.geometry}</td></tr>`
+      )
+      .join('');
+    return;
+  }
+
+  head.textContent = `주양자수 n = ${state.n}, 핵전하 Z = ${state.Z} 부껍질별 양자수·마디·반지름 요약`;
+  const rows = [];
+  for (let lv = 0; lv < state.n; lv++) {
+    const pr = getOrbitalProperties(state.n, lv, state.Z);
+    const deg = 2 * lv + 1;
+    rows.push(
+      `<tr><td><strong>${state.n}${L_LETTERS[lv]}</strong> (l=${lv})</td><td class="num">${pr.energyEv.toFixed(2)} eV</td><td class="num">${pr.meanRadiusA0.toFixed(2)} a₀ (${pr.meanRadiusAngstrom.toFixed(2)} Å)</td><td class="num">${pr.radialNodesCount} / ${pr.angularNodesCount} (총 ${pr.totalNodesCount})</td><td class="num">${deg}개 (최대 ${deg * 2}e⁻)</td><td>${pr.radialNodes.length ? pr.radialNodes.map((r) => r.toFixed(2) + 'a₀').join(', ') : '없음'}</td></tr>`
+    );
+  }
+  tbody.innerHTML = rows.join('');
+}
+
+function updateUI() {
+  const props = currentProps || getOrbitalProperties(state.n, state.l, state.Z);
+
+  if (state.mode === 'spectrum') {
+    const tr = computeTransition(state.nInit, state.nFinal, state.Z);
+    $('m1-label').textContent = '전이 에너지 ΔE';
+    $('m1-val').textContent = `${tr.absDeltaE.toFixed(3)} eV`;
+    $('m2-label').textContent = '광자 파장 λ';
+    $('m2-val').textContent = tr.isZero ? '전이 없음' : `${tr.wavelengthNm.toFixed(1)} nm`;
+    $('m3-label').textContent = '스펙트럼 계열';
+    $('m3-val').textContent = tr.isZero ? '변화 없음' : `${tr.series.split(' ')[0]} · ${tr.region}`;
+    $('m4-label').textContent = '전이 방향';
+    $('m4-val').textContent = tr.isZero ? '동일 준위' : tr.isEmission ? '방출 (Emission)' : '흡수 (Absorption)';
+    $('plot-title').textContent = `전이 전·후 방사 확률 비교 (n=${state.nInit} vs n=${state.nFinal})`;
+    $('plot-sub').textContent = '주양자수 변화에 따른 전자 껍질 반지름의 팽창·수축';
+  } else if (state.mode === 'hybrid') {
+    const h = HYBRID_CONFIGS[state.hybridId] || HYBRID_CONFIGS.sp3;
+    $('m1-label').textContent = '혼성화 유형';
+    $('m1-val').textContent = `${h.id} (${h.lobes.length}로브)`;
+    $('m2-label').textContent = '이상적 결합각';
+    $('m2-val').textContent = `${h.angleDeg.toFixed(1)}°`;
+    $('m3-label').textContent = 's / p 기여 비율';
+    $('m3-val').textContent = `s ${h.sChar} : p ${h.pChar}`;
+    $('m4-label').textContent = '분자 기하';
+    $('m4-val').textContent = h.geometry.split('·')[0].trim();
+    $('plot-title').textContent = '혼성화 기저 2s · 2p 방사 확률 분포 비교';
+    $('plot-sub').textContent = 'n = 2 원자가 껍질에서 2s와 2p가 겹쳐 방향성 로브 형성';
+  } else {
+    $('m1-label').textContent = '에너지 준위 Eₙ';
+    $('m1-val').textContent = `${props.energyEv.toFixed(2)} eV`;
+    $('m2-label').textContent = '평균 반지름 ⟨r⟩';
+    $('m2-val').textContent = `${props.meanRadiusA0.toFixed(2)} a₀ (${props.meanRadiusAngstrom.toFixed(2)} Å)`;
+    $('m3-label').textContent = '마디 수 (방사 / 각)';
+    $('m3-val').textContent = `${props.radialNodesCount} / ${props.angularNodesCount} (총 ${props.totalNodesCount})`;
+    $('m4-label').textContent = '최빈 반지름 rₘₐₓ';
+    $('m4-val').textContent = `${props.mostProbableRadiusA0.toFixed(2)} a₀`;
+    $('plot-title').textContent = '방사 확률 분포 P(r) = r²|Rₙₗ(r)|² 및 파동함수 Rₙₗ(r)';
+    $('plot-sub').textContent = '노란 점: 방사 마디 위치 · 녹색 점선: 기대값 ⟨r⟩';
+  }
+
+  $('camera-out').textContent =
+    state.mode === 'slice2d'
+      ? `단면: ${state.slicePlane.toUpperCase()} 평면 · 범위 ±${(props.extentA0 / state.zoom).toFixed(1)} a₀`
+      : `시야각 yaw=${Math.round((state.yaw * 180) / Math.PI)}° · pitch=${Math.round((state.pitch * 180) / Math.PI)}°`;
+
+  syncPrincipleText();
+  renderQuantumTable();
+  renderer.render(state, props, currentCloud, currentTransitionCloud, theme);
+  renderRadialPlot(plotCanvas, state, props, theme);
+}
+
+function setMode(modeId) {
+  state.mode = modeId;
+  document.querySelectorAll('.tabs button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.mode === modeId ? 'true' : 'false');
+  });
+  if (modeId === 'aufbau') {
+    syncElementValenceOrbital();
+  }
+  rebuildClouds();
+  syncQuantumSelectors();
+  if (modeId === 'aufbau') renderAufbauBoxes();
+  updateUI();
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
+  document.querySelectorAll('#n-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.n = Number(btn.dataset.n);
+      if (state.l >= state.n) state.l = state.n - 1;
+      state.sub = (SUBORBITALS[state.l] || SUBORBITALS[0])[0].key;
+      rebuildClouds();
+      syncQuantumSelectors();
+      if (state.mode === 'aufbau') renderAufbauBoxes();
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('#l-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lv = Number(btn.dataset.l);
+      if (lv >= state.n) return;
+      state.l = lv;
+      state.sub = (SUBORBITALS[state.l] || SUBORBITALS[0])[0].key;
+      rebuildClouds();
+      syncQuantumSelectors();
+      if (state.mode === 'aufbau') renderAufbauBoxes();
+      updateUI();
+    });
+  });
+
+  $('ctrl-sub').addEventListener('change', (e) => {
+    state.sub = e.target.value;
+    rebuildClouds();
+    updateUI();
+  });
+
+  $('ctrl-z').addEventListener('change', (e) => {
+    state.Z = Number(e.target.value);
+    rebuildClouds();
+    updateUI();
+  });
+
+  $('ctrl-points').addEventListener('input', (e) => {
+    state.pointCount = Number(e.target.value);
+    $('out-points').textContent = `${state.pointCount.toLocaleString()}개`;
+    rebuildClouds();
+    updateUI();
+  });
+
+  $('ctrl-zoom').addEventListener('input', (e) => {
+    state.zoom = Number(e.target.value);
+    $('out-zoom').textContent = `${state.zoom.toFixed(2)}×`;
+    updateUI();
+  });
+
+  $('chk-cutaway').addEventListener('change', (e) => {
+    state.cutaway = e.target.checked;
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  $('cutaway-btn').addEventListener('click', () => {
+    state.cutaway = !state.cutaway;
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  $('chk-nodes').addEventListener('change', (e) => {
+    state.showNodes = e.target.checked;
+    updateUI();
+  });
+
+  $('chk-axes').addEventListener('change', (e) => {
+    state.showAxes = e.target.checked;
+    updateUI();
+  });
+
+  $('chk-rotate').addEventListener('change', (e) => {
+    state.autoRotate = e.target.checked;
+    $('rotate-btn').setAttribute('aria-pressed', state.autoRotate ? 'true' : 'false');
+    $('rotate-btn').textContent = state.autoRotate ? 'Ⅱ 자동 회전' : '▶ 자동 회전';
+  });
+
+  $('rotate-btn').addEventListener('click', () => {
+    state.autoRotate = !state.autoRotate;
+    $('chk-rotate').checked = state.autoRotate;
+    $('rotate-btn').setAttribute('aria-pressed', state.autoRotate ? 'true' : 'false');
+    $('rotate-btn').textContent = state.autoRotate ? 'Ⅱ 자동 회전' : '▶ 자동 회전';
+  });
+
+  $('reset-view-btn').addEventListener('click', () => {
+    state.yaw = 0.62;
+    state.pitch = 0.36;
+    state.zoom = 1.0;
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  document.querySelectorAll('#slice-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.slicePlane = btn.dataset.plane;
+      syncQuantumSelectors();
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('#hybrid-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.hybridId = btn.dataset.hybrid;
+      rebuildClouds();
+      syncQuantumSelectors();
+      updateUI();
+    });
+  });
+
+  $('btn-hybrid-mode').addEventListener('click', () => {
+    state.hybridShowAll = !state.hybridShowAll;
+    rebuildClouds();
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  $('ctrl-n-init').addEventListener('input', (e) => {
+    state.nInit = Number(e.target.value);
+    rebuildClouds();
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  $('ctrl-n-final').addEventListener('input', (e) => {
+    state.nFinal = Number(e.target.value);
+    rebuildClouds();
+    syncQuantumSelectors();
+    updateUI();
+  });
+
+  document.querySelectorAll('[data-trans]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [ni, nf] = btn.dataset.trans.split(',').map(Number);
+      state.nInit = ni;
+      state.nFinal = nf;
+      rebuildClouds();
+      syncQuantumSelectors();
+      updateUI();
+    });
+  });
+
+  const elSel = $('ctrl-element');
+  elSel.innerHTML = ELEMENTS_DATA.map((item) => `<option value="${item.Z}">${item.Z}. ${item.name} (${item.sym})</option>`).join('');
+  elSel.addEventListener('change', (e) => {
+    state.elementZ = Number(e.target.value);
+    const el = ELEMENTS_DATA.find((item) => item.Z === state.elementZ);
+    if (el) {
+      const lastSub = el.config[el.config.length - 1][0];
+      state.n = Math.min(4, Number(lastSub[0]));
+      state.l = Math.max(0, L_LETTERS.indexOf(lastSub[1]));
+      state.sub = (SUBORBITALS[state.l] || SUBORBITALS[0])[0].key;
+    }
+    rebuildClouds();
+    syncQuantumSelectors();
+    renderAufbauBoxes();
+    updateUI();
+  });
+
+  const presetGrid = $('preset-grid');
+  presetGrid.innerHTML = ORBITAL_PRESETS.map(
+    (p) => `<button type="button" data-preset="${p.id}">${p.label}</button>`
+  ).join('');
+  presetGrid.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = ORBITAL_PRESETS.find((item) => item.id === btn.dataset.preset);
+      if (!p) return;
+      state.n = p.n;
+      state.l = p.l;
+      state.sub = p.sub;
+      state.Z = p.Z;
+      state.cutaway = p.cutaway;
+      if (state.mode === 'hybrid' || state.mode === 'spectrum') {
+        state.mode = 'orbital3d';
+        document.querySelectorAll('.tabs button').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.mode === 'orbital3d' ? 'true' : 'false');
+        });
+      }
+      rebuildClouds();
+      syncQuantumSelectors();
+      updateUI();
+    });
+  });
+
+  canvas.addEventListener('pointerdown', (evt) => {
+    if (state.mode === 'slice2d') return;
+    isDragging = true;
+    lastPointer = { x: evt.clientX, y: evt.clientY };
+    canvas.setPointerCapture?.(evt.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (evt) => {
+    if (state.mode === 'slice2d') {
+      const rect = canvas.getBoundingClientRect();
+      const size = Math.min(rect.width - 36, rect.height - 36);
+      const ox = (rect.width - size) / 2;
+      const oy = (rect.height - size) / 2;
+      const px = evt.clientX - rect.left;
+      const py = evt.clientY - rect.top;
+      if (px >= ox && px <= ox + size && py >= oy && py <= oy + size) {
+        const extent = (currentProps?.extentA0 || 12) / state.zoom;
+        const u = ((px - ox) / size * 2 - 1) * extent;
+        const v = (1 - (py - oy) / size * 2) * extent;
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        if (state.slicePlane === 'xz') {
+          x = u;
+          z = v;
+        } else if (state.slicePlane === 'xy') {
+          x = u;
+          y = v;
+        } else {
+          y = u;
+          z = v;
+        }
+        const psi = evaluateWavefunction(state.n, state.l, state.sub, x, y, z, state.Z);
+        state.sliceProbe = { inside: true, u, v, r: Math.hypot(x, y, z), psi };
+        updateUI();
+      } else if (state.sliceProbe?.inside) {
+        state.sliceProbe = { inside: false };
+        updateUI();
+      }
+      return;
+    }
+
+    if (!isDragging) return;
+    const dx = evt.clientX - lastPointer.x;
+    const dy = evt.clientY - lastPointer.y;
+    lastPointer = { x: evt.clientX, y: evt.clientY };
+    state.yaw += dx * 0.01;
+    state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.01));
+    updateUI();
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
+
+  canvas.addEventListener(
+    'wheel',
+    (evt) => {
+      evt.preventDefault();
+      state.zoom = Math.max(0.55, Math.min(2.0, state.zoom - evt.deltaY * 0.001));
+      syncQuantumSelectors();
+      updateUI();
+    },
+    { passive: false }
+  );
+
+  $('theme').addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.body.dataset.theme = theme;
+    const nextLabel = theme === 'dark' ? '밝은 테마' : '어두운 테마';
+    $('theme').textContent = nextLabel;
+    $('theme').setAttribute('aria-label', `${nextLabel}로 전환`);
+    updateUI();
+  });
+}
+
+function loadNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(NOTE_STORAGE_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveNotes(list) {
+  try {
+    localStorage.setItem(NOTE_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage quota
+  }
+}
+
+function renderNotes() {
+  const list = loadNotes();
+  const tbody = $('note-tbody');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6">아직 기록된 관찰이 없습니다. 현재 오비탈·스펙트럼 데이터를 저장해 보세요.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list
+    .map(
+      (n) =>
+        `<tr><td>${escapeHtml(n.orbital)}</td><td class="num">Z=${escapeHtml(n.Z)}</td><td class="num">${escapeHtml(n.energy)}</td><td class="num">${escapeHtml(n.nodes)}</td><td>${escapeHtml(n.memo)}</td><td><button type="button" data-del="${escapeHtml(n.id)}">삭제</button></td></tr>`
+    )
+    .join('');
+  tbody.querySelectorAll('button[data-del]').forEach((b) => {
+    b.addEventListener('click', () => {
+      saveNotes(loadNotes().filter((item) => item.id !== b.dataset.del));
+      renderNotes();
+    });
+  });
+}
+
+function initNotebook() {
+  $('note-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const props = currentProps || getOrbitalProperties(state.n, state.l, state.Z);
+    const memo = $('note-input').value.trim() || '관찰 기록';
+
+    let orbitalLabel = getOrbitalDisplayName();
+    let energyText = `${props.energyEv.toFixed(2)} eV`;
+    let detailText = `${props.radialNodesCount} / ${props.angularNodesCount}`;
+
+    if (state.mode === 'spectrum') {
+      const tr = computeTransition(state.nInit, state.nFinal, state.Z);
+      orbitalLabel = `전이 n=${state.nInit}→n=${state.nFinal}`;
+      energyText = `ΔE ${tr.absDeltaE.toFixed(2)} eV`;
+      detailText = tr.isZero ? '전이 없음' : `λ=${tr.wavelengthNm.toFixed(1)} nm (${tr.region})`;
+    } else if (state.mode === 'hybrid') {
+      const h = HYBRID_CONFIGS[state.hybridId] || HYBRID_CONFIGS.sp3;
+      const e2 = getOrbitalProperties(2, 0, state.Z).energyEv;
+      orbitalLabel = `${h.id} 혼성 (n=2)`;
+      energyText = `${e2.toFixed(2)} eV`;
+      detailText = `결합각 ${h.angleDeg.toFixed(1)}°`;
+    }
+
+    const next = [
+      {
+        id: String(Date.now()),
+        orbital: orbitalLabel,
+        Z: state.Z,
+        energy: energyText,
+        nodes: detailText,
+        memo
+      },
+      ...loadNotes()
+    ];
+    saveNotes(next);
+    $('note-input').value = '';
+    renderNotes();
+  });
+
+  $('csv-btn').addEventListener('click', () => {
+    const list = loadNotes();
+    if (!list.length) return;
+    const lines = [['항목', '핵전하Z', '에너지', '마디/파장/각도', '관찰 메모'].join(',')];
+    list.forEach((n) => {
+      lines.push(
+        [
+          `"${String(n.orbital).replaceAll('"', '""')}"`,
+          n.Z,
+          `"${String(n.energy).replaceAll('"', '""')}"`,
+          `"${String(n.nodes).replaceAll('"', '""')}"`,
+          `"${String(n.memo).replaceAll('"', '""')}"`
+        ].join(',')
+      );
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'atomic-orbital-observations.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderNotes();
+}
+
+function initQuiz() {
+  let qIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQ() {
+    answered = false;
+    const item = QUIZ_ITEMS[qIdx];
+    $('quiz-progress').textContent = `문제 ${qIdx + 1} / ${QUIZ_ITEMS.length} · 점수 ${score}`;
+    $('quiz-q').textContent = item.q;
+    $('quiz-feedback').textContent = '';
+    $('quiz-next').hidden = true;
+
+    const wrap = $('quiz-options');
+    wrap.innerHTML = item.options
+      .map((opt, idx) => `<button type="button" data-idx="${idx}">${idx + 1}. ${opt}</button>`)
+      .join('');
+
+    wrap.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const picked = Number(btn.dataset.idx);
+        if (picked === item.answer) {
+          score += 1;
+          btn.classList.add('correct');
+          $('quiz-feedback').textContent = `정답입니다! ${item.explain}`;
+        } else {
+          btn.classList.add('wrong');
+          wrap.querySelector(`button[data-idx="${item.answer}"]`)?.classList.add('correct');
+          $('quiz-feedback').textContent = `오답입니다. ${item.explain}`;
+        }
+        $('quiz-progress').textContent = `문제 ${qIdx + 1} / ${QUIZ_ITEMS.length} · 점수 ${score}`;
+        $('quiz-next').hidden = false;
+        $('quiz-next').textContent = qIdx + 1 < QUIZ_ITEMS.length ? '다음 문제 →' : '처음부터 다시 풀기';
+      });
+    });
+  }
+
+  $('quiz-next').addEventListener('click', () => {
+    if (qIdx + 1 < QUIZ_ITEMS.length) qIdx += 1;
+    else {
+      qIdx = 0;
+      score = 0;
+    }
+    renderQ();
+  });
+
+  renderQ();
+}
+
+function loop(ts) {
+  if (lastTs === null) lastTs = ts;
+  const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+  lastTs = ts;
+
+  let dirty = false;
+  if (state.mode === 'spectrum') {
+    state.animTime += dt;
+    if (state.autoRotate && !isDragging) state.yaw += dt * 0.25;
+    dirty = true;
+  } else if (state.mode !== 'slice2d' && state.autoRotate && !isDragging) {
+    state.yaw += dt * 0.34;
+    dirty = true;
+  }
+
+  if (dirty) {
+    const props = currentProps || getOrbitalProperties(state.n, state.l, state.Z);
+    renderer.render(state, props, currentCloud, currentTransitionCloud, theme);
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+rebuildClouds();
+bindEvents();
+initNotebook();
+initQuiz();
+syncQuantumSelectors();
+renderAufbauBoxes();
+updateUI();
+rafId = requestAnimationFrame(loop);
+
+window.addEventListener('beforeunload', () => {
+  if (rafId) cancelAnimationFrame(rafId);
+});
+</script>
+</body>
+</html>

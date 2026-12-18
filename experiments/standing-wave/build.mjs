@@ -36,7 +36,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../../assets/arcadia.css">
   <link rel="stylesheet" href="../../assets/arcadia-instrument.css">
   <style>${read('style.css')}</style><link rel="stylesheet" href="../../assets/arcadia-focused-labs.css">
-</head>
+<script defer src="../../assets/observation.js"></script></head>
 <body class="arcadia-instrument focused-lab sw-lab" data-theme="light">
   <div class="wrap">
     <nav class="instrument-nav" aria-label="아르카디아 실험실">
