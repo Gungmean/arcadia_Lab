@@ -138,14 +138,14 @@ button:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']),
 .arcadia-experiment button.theme-toggle,
 .arcadia-instrument button.theme-toggle,
 button.theme-toggle {
+  display: inline-grid;
+  place-items: center;
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 7px 10px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--ar-input-border);
   border-radius: 4px;
-  font-size: 12px;
-  line-height: 1.5;
-  white-space: nowrap;
   cursor: pointer;
 }
 

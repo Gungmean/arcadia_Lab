@@ -23,8 +23,15 @@
     if (document.body?.hasAttribute('data-theme')) document.body.dataset.theme = theme;
     if (themeColor) themeColor.content = dark ? '#191919' : '#ffffff';
     if (button) {
-      button.textContent = dark ? '밝은 테마' : '어두운 테마';
-      button.setAttribute('aria-label', dark ? '밝은 테마로 전환' : '어두운 테마로 전환');
+      const label = dark ? '밝은 테마로 전환' : '어두운 테마로 전환';
+      const icon = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>'
+        : '<path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>';
+      button.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true" focusable="false">${icon}</svg>`;
+      button.title = label;
+      button.setAttribute('aria-label', label);
     }
     document.dispatchEvent(new Event('arcadia-theme-change'));
   }
